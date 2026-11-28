@@ -255,8 +255,8 @@ test('rejects malformed precautions', () => {
     [{ precautions: ['backup', 'sandbox', 'human-approval', 'least-privilege'] }, /one to three/],
     [{ precautions: ['backup', 'backup'] }, /must not repeat/],
     [{ precautions: ['prayer'] }, /unsupported entry: prayer/],
-    [{ preventable: false, precautions: ['backup'] }, /absent unless preventable is true/],
-    [{ preventable: null, precautions: ['backup'] }, /absent unless preventable is true/]
+    [{ preventable: false, precautions: [] }, /one to three/],
+    [{ preventable: null, precautions: ['prayer'] }, /unsupported entry: prayer/]
   ];
   for (const [patch, expected] of cases) {
     const result = validateDataset({ schemaVersion: 1, updatedAt: '2026-08-08', incidents: [{ ...incident, ...patch }] });
@@ -288,6 +288,19 @@ test('every preventable incident in the archive names its precautions', () => {
   const result = validateDataset(dataset);
   assert.equal(result.ok, true, result.errors.slice(0, 5).join('\n'));
   for (const item of dataset.incidents) {
-    assert.equal(Array.isArray(item.precautions), item.preventable === true, item.id);
+    if (item.preventable === true) assert.ok(Array.isArray(item.precautions) && item.precautions.length >= 1, item.id);
   }
+});
+
+test('accepts precautions on incidents that are unclear or not preventable, and their absence', () => {
+  for (const preventable of [false, null]) {
+    const tagged = { ...incident, preventable, precautions: ['sandbox'] };
+    const result = validateDataset({ schemaVersion: 1, updatedAt: '2026-08-08', incidents: [tagged] });
+    assert.equal(result.ok, true, result.errors.join('\n'));
+    const bare = { ...incident, preventable };
+    delete bare.precautions;
+    assert.equal(validateDataset({ schemaVersion: 1, updatedAt: '2026-08-08', incidents: [bare] }).ok, true);
+  }
+  const stats = deriveStats([{ ...incident, preventable: false, precautions: ['sandbox'] }]);
+  assert.deepEqual(stats.precautionCounts.map((entry) => [entry.id, entry.count]), [['sandbox', 1]]);
 });

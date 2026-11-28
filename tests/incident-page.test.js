@@ -106,7 +106,7 @@ test('document title follows the load state', async () => {
 
 test('preventable incidents list their precautions by label, others omit the row', async () => {
   const tagged = dataset.incidents.find((item) => item.preventable === true);
-  const untagged = dataset.incidents.find((item) => item.preventable !== true);
+  const untagged = dataset.incidents.find((item) => !item.precautions);
   const first = component('?id=' + tagged.id);
   await first.instance.loadIncident();
   const view = first.instance.renderVals();

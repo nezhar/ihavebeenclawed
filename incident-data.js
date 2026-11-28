@@ -99,10 +99,8 @@
       if (![true, false, null].includes(item.preventable)) {
         errors.push(`${at}.preventable must be true, false, or null`);
       }
+      // Required on preventable incidents; optional elsewhere, where it names what would have limited the damage.
       if (item.precautions !== undefined) {
-        if (item.preventable !== true) {
-          errors.push(`${at}.precautions must be absent unless preventable is true`);
-        }
         if (!Array.isArray(item.precautions)) {
           errors.push(`${at}.precautions must be an array`);
         } else {
