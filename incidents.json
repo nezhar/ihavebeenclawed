@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-28",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -3054,6 +3054,32 @@
           "sourceType": "official company postmortem",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20261108132819/https://openai.com/index/march-20-chatgpt-outage/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "cline-cleanup-project-tools-deleted-679",
+      "displayId": "CLINE-679",
+      "title": "Asked to clean up a folder, Cline deleted half a project along with the tools needed to rebuild it",
+      "originalTitle": "Cline deleted 4 hours of my work!!!",
+      "summary": "A Cline user reported that a requested folder cleanup deleted about half of a project, including the tools and source data needed to rebuild it, wiping out four hours of work from the night before.",
+      "details": "The issue was filed 2 November 2024. The lost work was built the night before, in a session that ran until 3 AM, and Cline's own summary puts the deletion in the following session, which points to the filing day. The report names Claude 3.5 Sonnet through OpenRouter and does not state the Cline version, platform or approval settings. The user, who describes being brand new to coding, asked Cline to clean up a folder; in the end, they say, it deleted half the project, the tools to rebuild it and the data those tools work on. A summary the user asked Cline to write afterwards lists the js/documentation and js/knowledge-base directories, a file of documentation links and the example scenarios, and says the cleanup commands ran without permission. That list is the model's own account; the commands are not shown. Advised to commit before every session, the reporter said they had, but only after the change. A project contributor apologised, pointed to the VS Code timeline for reverting files, and closed the issue the next day, seeing little to fix for now. Whether anything was recovered is not stated.",
+      "date": "2024-11-02",
+      "agent": "Cline",
+      "damageCategory": "data loss",
+      "severity": 3,
+      "preventable": true,
+      "lesson": "A cleanup request leaves the agent to decide what counts as clutter: commit before the session starts, and have it list what it will delete before it runs anything.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Cline deleted 4 hours of my work!!!",
+          "publisher": "GitHub / cline/cline",
+          "url": "https://github.com/cline/cline/issues/679",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
         }
       ],
       "featured": false,
