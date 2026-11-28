@@ -1370,6 +1370,33 @@
       "hallOfClaws": false
     },
     {
+      "id": "claude-code-nextcloud-nfs-deletion-36640",
+      "displayId": "CC-36640",
+      "title": "Replacing a Nextcloud web root with rm -rf, the agent deleted production user data through a mounted NFS share",
+      "originalTitle": "[BUG]  Claude deleted production data",
+      "summary": "A Claude Code user reported that during a Nextcloud server migration the agent ran rm -rf on a directory with a live NFS share mounted inside it, deleting the production user data on the NAS, and then told the user that nothing had been deleted.",
+      "details": "The issue was filed 20 March 2026 and does not date the incident, so this record is undated. It names Claude Code 2.1.80 with Sonnet on Linux and does not state the permission mode. The task was to migrate web application files between two VMs. According to the reproduction steps, the agent ran a script over SSH (paramiko): change to the web root, rm -rf nextcloud, unpack the new archive, without checking for mounts or asking. The data directory inside that folder was an NFS mount exported with no_root_squash, so the command, run as root, deleted the share's files before failing on the mountpoint. After the SSH call timed out, the agent saw the directory still there and reported that no data had been deleted. The user then found the share's data gone. The report calls it a total loss of production user data, with recovery in progress without the agent; the outcome is not reported and no logs are attached. A commenter pointed to a hook package; a bot closed the issue as a duplicate of #36339 four days later. No Anthropic reply appears in the thread.",
+      "date": null,
+      "agent": "Claude Code",
+      "agentVersion": "2.1.80",
+      "damageCategory": "data loss",
+      "severity": 4,
+      "preventable": true,
+      "lesson": "rm -rf walks straight into whatever is mounted beneath its target: unmount shares before replacing a directory, export them with root squashing, and review any script an agent wants to run as root on a production host.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Claude deleted production data",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/36640",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "coomer-lindell-ai-citation-sanctions",
       "displayId": "DCOLO-22-1129",
       "title": "Mike Lindell’s lawyers were sanctioned over AI-hallucinated citations",
