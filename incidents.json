@@ -239,6 +239,32 @@
       "hallOfClaws": false
     },
     {
+      "id": "blended-labs-flux-root-config-removal",
+      "displayId": "BLENDEDLABS-2026",
+      "title": "A coding agent deleted a 'duplicate' that was the root Flux configuration, and production went with it",
+      "originalTitle": "How I took down prod",
+      "summary": "Blended Labs reports in a postmortem on its Substack that an AI coding agent committed and pushed the removal of what it took for a duplicate block, which was the root Flux configuration of its production Kubernetes cluster. Flux applied the change, everything it managed dropped out of reconciliation, and the author says production was lost until a revert about 11 minutes later.",
+      "details": "The post was published 30 June 2026; the commit log it reproduces dates the incident to Monday 29 June, with the bad commit at 12:15 and a restoring commit at 12:19. The cluster is managed with Flux, which mirrors a git repository and is configured to delete anything not in it. The author had been working with an AI coding agent for an hour, approving its fixes as it went; the post does not name the product, model or version, or describe its approval settings. While debugging a failing deployment, the agent flagged an unrelated duplicate, two YAML blocks in different files defining the same thing, said it would remove one, and committed and pushed before the author could hit Escape. The removed block was the root flux-system configuration, so Flux deleted its own definition and a status query showed one service out of a dozen. Recovery meant reverting the commit, pushing, and applying the restored configuration. Production, staging, monitoring and ingress resumed reconciliation roughly 11 minutes after detection. The post describes the other workloads as frozen, not crashed, and does not say whether users saw downtime. The dialogue that closes the post is labelled as not a real transcript.",
+      "date": "2026-06-29",
+      "agent": "Unidentified LLM agent",
+      "damageCategory": "production incident",
+      "severity": 3,
+      "preventable": true,
+      "lesson": "With GitOps a push is a deployment: make agent commits to infrastructure repositories arrive as pull requests, and find out why a 'duplicate' exists before removing it.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "How I took down prod",
+          "publisher": "Blended Labs",
+          "url": "https://blendedlabs.substack.com/p/how-i-took-down-prod",
+          "sourceType": "company postmortem",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "claude-code-production-seed-85016",
       "displayId": "CC-85016",
       "title": "An ambiguous approval reportedly led to destructive production seeding",
