@@ -30,7 +30,7 @@ Single test file: `node --test tests/incident-data.test.js`. Single test case: `
 
 **Data is the source of truth.** `incidents.json` (`schemaVersion: 1`, `updatedAt`, `incidents[]`) is the only incident store. Nothing may hardcode a second copy — `tests/page-contract.test.js` fails the build if `index.html` declares `const DATA|FEATURED|HALL`.
 
-**One validator, two runtimes.** `incident-data.js` is a UMD-ish module exporting `validateDataset` and `deriveStats`. It runs in Node (via `scripts/validate-incidents.js` and tests) and in the browser (as `window.IncidentData`, called inside `loadIncidents()` after the fetch). Schema changes go here first; the CLI, the tests, and the page all inherit them. `validUrl` deliberately rejects non-http(s)/non-relative URLs (e.g. `javascript:`), so it is a security boundary, not just a lint.
+**One validator, two runtimes.** `incident-data.js` is a UMD-ish module exporting `validateDataset`, `deriveStats` and the `PRECAUTIONS` vocabulary (id, label, advice line), which the incident page and the homepage prevention list both read. It runs in Node (via `scripts/validate-incidents.js` and tests) and in the browser (as `window.IncidentData`, called inside `loadIncidents()` after the fetch). Schema changes go here first; the CLI, the tests, and the page all inherit them. `validUrl` deliberately rejects non-http(s)/non-relative URLs (e.g. `javascript:`), so it is a security boundary, not just a lint.
 
 **The pages are DC components, not vanilla DOM.** `index.html` is the canonical archive template; `incident.html` renders individual records at `incident.html?id=<slug>`. Both use `archive.css` for shared styles and `archive-navigation.js` for search, filter URLs, and theme persistence. Each template contains:
 - a `<x-dc>` template using `{{ expr }}` interpolation plus the control-flow elements `<sc-for list="{{ … }}" as="x">` and `<sc-if value="{{ … }}">`. The `hint-placeholder-count` / `hint-placeholder-val` attributes only drive the pre-hydration placeholder render.
@@ -57,7 +57,7 @@ Two-space indent in HTML/CSS/JS/JSON. `const`/`let`, semicolons, single quotes i
 
 ## Incident data & sources
 
-Lowercase slug `id`, ISO `YYYY-MM-DD` dates (`date` may be `null`), severity 1–5, `preventable` true/false/null, and only schema-supported `damageCategory` / `evidenceLevel` values. Every incident needs at least one source with `title`, `publisher`, `url`, `sourceType`, `accessedAt`; `featured` incidents additionally require `imageCaption`.
+Lowercase slug `id`, ISO `YYYY-MM-DD` dates (`date` may be `null`), severity 1–5, `preventable` true/false/null, and only schema-supported `damageCategory` / `evidenceLevel` values. Every incident needs at least one source with `title`, `publisher`, `url`, `sourceType`, `accessedAt`; `featured` incidents additionally require `imageCaption`, and incidents with `preventable: true` additionally require `precautions`.
 
 Summarize sources rather than copying long passages, prefer primary artifacts, include access dates. Never imply that illustrative artwork is incident evidence.
 
@@ -71,6 +71,7 @@ Field semantics the validator cannot enforce — apply them by hand:
 - **`agent`** — the product name only, spelled one way across the whole dataset (`Claude Code`, not also `Claude CLI`; `Codex`, not also `Codex CLI`). Every distinct string becomes its own filter chip and counts toward the "agents implicated" stat, so a variant spelling silently inflates the headline number. Put the tool version in `agentVersion`; a model name is not a version — say it in `details`.
 - **`displayId`** — the upstream identifier where one exists (`COD-35707`, `CLINE-8422`, `REDDIT-1PGXCKK`, `BCCRT-149`). Do not invent sequence numbers; they imply a register that does not exist.
 - **`preventable`** — scored from the *victim's* side: `true` only when the person or organization running the tool could realistically have prevented the outcome with known precautions (sandboxing, backups, spend caps, version control, reviewing output). A vendor bug or supply-chain compromise the user had no way to see is `false`; when it depends on whose prevention you count, use `null`. Every lesson-shaped hindsight is not `true` — a dataset that is 100% preventable is asserting nothing.
+- **`precautions`** — required when `preventable` is `true`, absent otherwise (the validator enforces both). One to three tag ids from `PRECAUTIONS` in `incident-data.js`, most direct measure first. A tag names a measure the person or organization running the tool could have taken beforehand and that would have prevented the outcome in `details` or kept it small. Take it from the source and the lesson; it is not a list of everything that would have been nice to have. The vocabulary is fixed: every tag is a line in the homepage prevention section with its incident count, so a new tag means a new vocabulary entry with label and advice line, not a free-text value.
 
 `featured` incidents should not all come from one evidence tier or one product category — the carousel is the archive's credibility argument, so keep at least one `verified` record in it.
 

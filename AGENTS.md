@@ -44,6 +44,7 @@ Apply these field rules by hand; the validator cannot check them:
 - `agent`: product name only, spelled one way dataset-wide — each distinct string becomes a filter chip and inflates the "agents implicated" counter. Tool version goes in `agentVersion`; a model name is not a version.
 - `displayId`: use the upstream identifier (`COD-35707`, `REDDIT-1PGXCKK`, `BCCRT-149`); do not invent sequence numbers.
 - `preventable`: scored from the victim's side — `true` only when the tool's operator could realistically have prevented the outcome with known precautions; vendor bugs and supply-chain compromises invisible to the user are `false`; `null` when it depends on whose prevention counts. Hindsight lessons alone do not make an incident `true`.
+- `precautions`: required when `preventable` is `true`, absent otherwise (validator-enforced). One to three tag ids from `PRECAUTIONS` in `incident-data.js`, most direct measure first: what the tool's operator could have done beforehand that would have prevented the outcome in `details` or kept it small. Fixed vocabulary; each tag is a counted line in the homepage prevention section.
 
 Keep at least one `verified` record among the `featured` incidents, and do not let the carousel collapse into a single product or damage category.
 
