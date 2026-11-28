@@ -111,6 +111,7 @@ test('preventable incidents list their precautions by label, others omit the row
   await first.instance.loadIncident();
   const view = first.instance.renderVals();
   assert.equal(view.incident.hasPrecautions, true);
+  assert.equal(view.incident.precautionsLabel, 'Precautions');
   assert.deepEqual(Array.from(view.incident.precautionLabels, (entry) => entry.id), tagged.precautions);
   for (const entry of Array.from(view.incident.precautionLabels)) {
     assert.equal(entry.label, data.PRECAUTIONS.find((candidate) => candidate.id === entry.id).label);
@@ -118,4 +119,12 @@ test('preventable incidents list their precautions by label, others omit the row
   const second = component('?id=' + untagged.id);
   await second.instance.loadIncident();
   assert.equal(second.instance.renderVals().incident.hasPrecautions, false);
+  for (const verdict of [false, null]) {
+    const limited = dataset.incidents.find((item) => item.preventable === verdict && item.precautions);
+    const third = component('?id=' + limited.id);
+    await third.instance.loadIncident();
+    const other = third.instance.renderVals().incident;
+    assert.equal(other.hasPrecautions, true, limited.id);
+    assert.equal(other.precautionsLabel, 'Would have limited the damage', limited.id);
+  }
 });

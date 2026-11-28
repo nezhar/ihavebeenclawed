@@ -97,6 +97,6 @@ test('archive pager is a labeled navigation landmark below a focusable heading',
 
 test('incident page names the precautions under the preventable verdict', () => {
   assert.match(detailHtml, /<dt>Preventable\?<\/dt><dd>{{ incident\.preventability }}<\/dd>\s*<sc-if value="{{ incident\.hasPrecautions }}"/);
-  assert.match(detailHtml, /<dt>Precautions<\/dt><dd><ul class="precaution-tags">/);
+  assert.match(detailHtml, /<dt>{{ incident\.precautionsLabel }}<\/dt><dd><ul class="precaution-tags">/);
   assert.match(detailHtml, /<sc-for list="{{ incident\.precautionLabels }}" as="p"/);
 });
