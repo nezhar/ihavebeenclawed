@@ -1152,7 +1152,7 @@
       "agent": "AI coding CLIs",
       "damageCategory": "leaked secrets",
       "severity": 4,
-      "preventable": true,
+      "preventable": false,
       "precautions": [
         "sandbox",
         "dependency-vetting"
@@ -1330,7 +1330,7 @@
       "agent": "Lovable",
       "damageCategory": "leaked secrets",
       "severity": 4,
-      "preventable": true,
+      "preventable": null,
       "precautions": [
         "access-control",
         "output-review"
@@ -1400,7 +1400,7 @@
       "agent": "McHire",
       "damageCategory": "leaked secrets",
       "severity": 4,
-      "preventable": true,
+      "preventable": null,
       "precautions": [
         "access-control"
       ],
@@ -1684,7 +1684,7 @@
       "agent": "Unidentified LLM agent",
       "damageCategory": "leaked secrets",
       "severity": 4,
-      "preventable": true,
+      "preventable": null,
       "precautions": [
         "access-control"
       ],
@@ -1714,7 +1714,7 @@
       "agent": "postmark-mcp",
       "damageCategory": "leaked secrets",
       "severity": 4,
-      "preventable": true,
+      "preventable": false,
       "precautions": [
         "dependency-vetting"
       ],
@@ -2844,7 +2844,7 @@
       "agent": "ARTEX",
       "damageCategory": "leaked secrets",
       "severity": 4,
-      "preventable": true,
+      "preventable": null,
       "precautions": [
         "sandbox",
         "access-control"
@@ -4147,7 +4147,7 @@
       "agent": "DeepSeek",
       "damageCategory": "leaked secrets",
       "severity": 4,
-      "preventable": true,
+      "preventable": null,
       "precautions": [
         "access-control"
       ],
