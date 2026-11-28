@@ -2430,7 +2430,7 @@
       "damageCategory": "data loss",
       "severity": 4,
       "preventable": true,
-      "lesson": "Untracked files sit outside every undo the repository offers: commit or stash before an agent session starts, and require confirmation for reset and delete commands.",
+      "lesson": "Untracked files sit outside every undo the repository offers: commit before an agent session starts, or stash with --include-untracked, and require confirmation for reset and delete commands.",
       "evidenceLevel": "reported",
       "sources": [
         {
