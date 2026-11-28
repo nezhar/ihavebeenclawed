@@ -28,6 +28,23 @@
     'lesson',
     'evidenceLevel'
   ];
+  // Order matters: it is the homepage order before data loads and the tie-break for counts.
+  const PRECAUTIONS = [
+    { id: 'human-approval', label: 'Human approval', advice: 'Keep a human confirmation in front of destructive or irreversible actions.' },
+    { id: 'backup', label: 'Backups', advice: 'Keep backups the agent cannot reach, and test the restore.' },
+    { id: 'sandbox', label: 'Sandbox', advice: 'Run agents in a container, VM or throwaway copy, not on the real machine.' },
+    { id: 'least-privilege', label: 'Least privilege', advice: 'Give the agent the narrowest credentials that work, and keep production out of reach.' },
+    { id: 'output-review', label: 'Output review', advice: 'Have a person check changes, citations and deliverables before they ship.' },
+    { id: 'release-testing', label: 'Release testing', advice: 'Test bots, prompts and migrations adversarially before they go live.' },
+    { id: 'version-control', label: 'Version control', advice: 'Commit before the session and protect the main branch.' },
+    { id: 'bot-guardrails', label: 'Bot guardrails', advice: 'Limit what a public bot may promise or accept, and keep a human handoff.' },
+    { id: 'access-control', label: 'Access control', advice: 'Put authentication and authorization on every service and generated app.' },
+    { id: 'secret-hygiene', label: 'Secret hygiene', advice: 'Keep secrets out of prompts, command lines, repositories and agent folders.' },
+    { id: 'spend-limit', label: 'Spend limits', advice: 'Cap budget, retries and loop count before walking away.' },
+    { id: 'dependency-vetting', label: 'Vetted dependencies', advice: 'Pin and review packages, MCP servers, skills and instruction files.' }
+  ];
+  const PRECAUTION_IDS = new Set(PRECAUTIONS.map((entry) => entry.id));
+  const MAX_PRECAUTIONS = 3;
   const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
   const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -81,6 +98,24 @@
       }
       if (![true, false, null].includes(item.preventable)) {
         errors.push(`${at}.preventable must be true, false, or null`);
+      }
+      // Required on preventable incidents; optional elsewhere, where it names what would have limited the damage.
+      if (item.precautions !== undefined) {
+        if (!Array.isArray(item.precautions)) {
+          errors.push(`${at}.precautions must be an array`);
+        } else {
+          if (item.precautions.length < 1 || item.precautions.length > MAX_PRECAUTIONS) {
+            errors.push(`${at}.precautions must hold one to three entries`);
+          }
+          if (new Set(item.precautions).size !== item.precautions.length) {
+            errors.push(`${at}.precautions must not repeat an entry`);
+          }
+          for (const id of item.precautions) {
+            if (!PRECAUTION_IDS.has(id)) errors.push(`${at}.precautions has an unsupported entry: ${String(id)}`);
+          }
+        }
+      } else if (item.preventable === true) {
+        errors.push(`${at}.precautions is required when preventable is true`);
       }
       if (!EVIDENCE_LEVELS.has(item.evidenceLevel)) {
         errors.push(`${at}.evidenceLevel is unsupported`);
@@ -143,12 +178,21 @@
   function deriveStats(incidents) {
     const known = incidents.filter((item) => item.preventable !== null);
     const preventable = known.filter((item) => item.preventable).length;
+    const counts = new Map();
+    for (const item of incidents) {
+      for (const id of item.precautions || []) counts.set(id, (counts.get(id) || 0) + 1);
+    }
     return {
       incidentCount: incidents.length,
       agentCount: new Set(incidents.map((item) => item.agent)).size,
-      preventablePercent: known.length ? Math.round((preventable / known.length) * 100) : 0
+      preventablePercent: known.length ? Math.round((preventable / known.length) * 100) : 0,
+      // Array.prototype.sort is stable, so equal counts keep the vocabulary order.
+      precautionCounts: PRECAUTIONS
+        .filter((entry) => counts.has(entry.id))
+        .map((entry) => ({ ...entry, count: counts.get(entry.id) }))
+        .sort((a, b) => b.count - a.count)
     };
   }
 
-  return { validateDataset, deriveStats };
+  return { validateDataset, deriveStats, PRECAUTIONS };
 });

@@ -78,6 +78,7 @@
               <dt>Impact</dt><dd>{{ incident.severity }} / 5</dd>
               <dt>Evidence</dt><dd><span class="{{ incident.evidenceClass }}">{{ incident.evidenceLevel }}</span></dd>
               <dt>Preventable?</dt><dd>{{ incident.preventability }}</dd>
+              <sc-if value="{{ incident.hasPrecautions }}" hint-placeholder-val="{{ false }}"><dt>{{ incident.precautionsLabel }}</dt><dd><ul class="precaution-tags"><sc-for list="{{ incident.precautionLabels }}" as="p" hint-placeholder-count="2"><li>{{ p.label }}</li></sc-for></ul></dd></sc-if>
             </dl>
             <p class="evidence-note">{{ incident.evidenceNote }}</p>
             <button class="button" type="button" onClick="{{ copyLink }}">Copy incident link ↗</button>
@@ -162,6 +163,9 @@ class Component extends DCLogic {
       evidenceClass: "evidence evidence-" + item.evidenceLevel,
       evidenceNote: evidenceNotes[item.evidenceLevel],
       preventability: item.preventable === null ? "Unclear" : item.preventable ? "Yes, with known precautions" : "Not realistically by the operator",
+      precautionLabels: (item.precautions || []).map(id => window.IncidentData.PRECAUTIONS.find(entry => entry.id === id)).filter(Boolean).map(entry => ({ id: entry.id, label: entry.label })),
+      hasPrecautions: Boolean(item.precautions && item.precautions.length),
+      precautionsLabel: item.preventable === true ? "Precautions" : "Would have limited the damage",
       sources: item.sources.map(source => ({
         ...source,
         target: /^https?:\/\//i.test(source.url) ? "_blank" : "_self",

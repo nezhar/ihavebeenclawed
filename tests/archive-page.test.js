@@ -153,3 +153,29 @@ test('document title names archive pages beyond the first', async () => {
   instance.syncTitle();
   assert.match(context.document.title, /^Archive, page 2 of \d+ — ihavebeenclawed$/);
 });
+
+test('prevention list shows the vocabulary without counts until data arrives', () => {
+  const { instance } = component();
+  const view = instance.renderVals();
+  const vocabulary = require('../incident-data.js').PRECAUTIONS;
+  assert.deepEqual(Array.from(view.precautions, (entry) => entry.id), vocabulary.map((entry) => entry.id));
+  assert.ok(Array.from(view.precautions).every((entry) => entry.countLabel === '—' && entry.countText === ''));
+  assert.equal(view.preventSummary, 'Precautions that reduce the risk:');
+});
+
+test('prevention list ranks precautions by incident count once data is loaded', async () => {
+  const { instance } = component();
+  await instance.loadIncidents();
+  const view = instance.renderVals();
+  const counts = Array.from(view.precautions, (entry) => Number(entry.countLabel));
+  assert.ok(counts.length >= 1 && counts.every((count) => Number.isInteger(count) && count >= 1));
+  assert.deepEqual(counts, [...counts].sort((a, b) => b - a));
+  const expected = new Map();
+  for (const item of dataset.incidents) for (const id of item.precautions || []) expected.set(id, (expected.get(id) || 0) + 1);
+  for (const entry of Array.from(view.precautions)) {
+    assert.equal(Number(entry.countLabel), expected.get(entry.id), entry.id);
+    assert.match(entry.countText, /^\d+ incidents?: $/);
+    assert.ok(entry.advice.endsWith('.'));
+  }
+  assert.match(view.preventSummary, /^About \d+% of incidents with a known assessment are marked preventable\. What would have helped, by number of incidents:$/);
+});
