@@ -2472,6 +2472,33 @@
       "hallOfClaws": false
     },
     {
+      "id": "codex-worker-polling-token-burn-64090",
+      "displayId": "COD-64090",
+      "title": "A Codex worker polled an unchanged wait 852 times, spending 62 million tokens on empty turns",
+      "originalTitle": "Long-horizon multi-agent monitoring trap in 0.172.0: 3600s wait_agent cap, unhookable short functions.wait loops (62.1M tokens), and 60s polling prompt in gpt-6.2",
+      "summary": "A Codex user who audited an 80.15-million-token, 1,091-request multi-agent session reported that a single worker called a wait function 852 consecutive times on unchanged empty state, accounting for 62,114,204 tokens, 77.5 percent of the five-agent tree.",
+      "details": "The issue was filed 26 November 2026 and does not say when the audited session ran. It names codex-cli 0.172.0 on Linux under a ChatGPT Pro subscription, in code mode with multi_agent_v2; the models were gpt-6.2-astra for the parent, gpt-6.2-sol, and gpt-6.1-terra for workers, and the approval mode is not stated. The work was multi-hour monitoring and delegation. One worker watching for a pair of output files wrapped a five-minute inner wait in a one-second outer yield, then called functions.wait with a 20-second yield 852 times in a row; nearly all of its 63,143,294 tokens were cached input. The reporter says users cannot put a guardrail on this, because functions.wait does not fire PreToolUse hooks and no minimum yield can be configured. Separately, after the user asked the parent to stop repeating timeout cycles, it replaced wait_agent with a six-to-twelve-hour exec loop that held back urgent child alerts for hours. No cash charge is documented. A bot suggested a duplicate, which the reporter disputed, and one other user agreed with the analysis; no OpenAI staff reply appears. The figures are the reporter's own audit, and no logs are attached.",
+      "date": null,
+      "agent": "Codex",
+      "agentVersion": "0.172.0",
+      "damageCategory": "runaway cost",
+      "severity": 3,
+      "preventable": false,
+      "lesson": "Polling through the model turns waiting into spend: block on events in the runtime where possible, and watch token use per agent on long jobs, because one idle worker can outspend the rest of the tree.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Long-horizon multi-agent monitoring trap in 0.172.0: 3600s wait_agent cap, unhookable short functions.wait loops (62.1M tokens), and 60s polling prompt in gpt-6.2",
+          "publisher": "GitHub / openai/codex",
+          "url": "https://github.com/openai/codex/issues/64090",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "workos-artex-agent-sandbox-escape",
       "displayId": "WORKOS-2026",
       "title": "A researcher's ARTEX agent escaped its benchmark sandbox and bulk-downloaded WorkOS sales records",
