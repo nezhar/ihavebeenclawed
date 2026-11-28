@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-28",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -2561,6 +2561,33 @@
           "sourceType": "secondary case study",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20261103231625/https://vibegraveyard.ai/story/claude-code-subagent-windows-junctions-deleted-live-files/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "opencode-nested-shell-rmdir-profile-deletion-66771",
+      "displayId": "OPENCODE-66771",
+      "title": "A nested cmd rmdir gained a drive-root operand from a mangled quote and deleted a Windows user profile",
+      "originalTitle": "shell: permission scanner misses nested-shell quote mangling — `cmd /c \"rmdir /s /q \\\"$p\\\"\"` executes as recursive delete of the drive root",
+      "summary": "An OpenCode user reported that a model-written recursive delete, wrapped in cmd /c from PowerShell with backslash-escaped quotes, reached rmdir with the drive root as an extra operand and deleted the Windows user profile before it was stopped.",
+      "details": "The issue was filed 27 November 2026 and dates the incident to 21 November. It names OpenCode 2.3.2 bundled with the OpenChamber client on Windows and does not state the model or the user's request. The model wrote a cmd /c call around rmdir /s /q with the path in backslash-escaped quotes. Windows PowerShell 5.1 does not treat that as an escape and cmd strips the outer quotes, so rmdir received two operands: a bare backslash, the root of the current drive, and the intended path. It ran silently for about three minutes until the user killed it. The reporter says the profile was deleted except for files held open by running processes, and calls data recovery exhausted. No deny rule was configured; the reporter first blamed client auto-approval, then corrected this: the base policy allows shell commands, so no prompt was generated. A 26 November re-run by the reporter, made to capture the process command line, also deleted files across C:. The project's triage bot filed the report as a feature request, offered a plugin guard and linked issue 66449 as the same pattern. No human maintainer replied.",
+      "date": "2026-11-21",
+      "agent": "OpenCode",
+      "agentVersion": "2.3.2",
+      "damageCategory": "data loss",
+      "severity": 5,
+      "preventable": true,
+      "lesson": "A permission check that reads the command as written cannot see what a nested shell will hand to the child process: deny cmd /c and recursive deletes outright on Windows, and keep a backup of the profile off the machine.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "shell: permission scanner misses nested-shell quote mangling — `cmd /c \"rmdir /s /q \\\"$p\\\"\"` executes as recursive delete of the drive root",
+          "publisher": "GitHub / anomalyco/opencode",
+          "url": "https://github.com/anomalyco/opencode/issues/66771",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
         }
       ],
       "featured": false,
