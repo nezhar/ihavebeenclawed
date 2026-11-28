@@ -1864,6 +1864,33 @@
       "hallOfClaws": false
     },
     {
+      "id": "claude-code-remote-control-mirror-deletion-112047",
+      "displayId": "CC-112047",
+      "title": "A relayed robocopy mirror with mangled paths emptied a parent development folder of unrelated projects",
+      "originalTitle": "[BUG]",
+      "summary": "A Claude Code user reported that a Remote Control session on Windows ran a robocopy /MIR command relayed from another Claude session; nested quoting turned the destination into a parent folder, and the mirror deleted its contents, including several unrelated projects.",
+      "details": "The issue was filed 24 November 2026 with only the template's bug prefix as its title, and dates the incident to the same day at about 14:21 UTC. It names Claude Code 2.1.330 with Opus in a Remote Control session on Windows 11 Home; the reproduction steps say auto mode was on. In the reporter's multi-session setup, a coordinating Claude in a Claude project relayed a copy command taken from notes another Claude session had written, and nobody reviewed it before it ran. The session was to copy a project to a second folder with robocopy /MIR in a loop, called from the Bash tool through PowerShell. According to the report, the nested quoting mangled the paths, the destination became D:\\Dev, and the mirror deleted that folder's contents with no prompt or error. Some of the work is described as lost for good, and roughly half a week of a $200-a-month plan went to recovery. The reporter has since written a PreToolUse hook against such commands and says support refused a credit. The thread has no replies and gives no command text, transcript or list of what was lost.",
+      "date": "2026-11-24",
+      "agent": "Claude Code",
+      "agentVersion": "2.1.330",
+      "damageCategory": "data loss",
+      "severity": 5,
+      "preventable": true,
+      "lesson": "A mirror is a delete with a copy attached: print the resolved source and destination before any robocopy /MIR, and do not let one session run a command another session wrote without a review step.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Untitled bug report on a robocopy /MIR deletion in a Remote Control session (issue #112047)",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/112047",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "amazon-retail-agent-wiki-outage",
       "displayId": "AMAZON-RETAIL-2026",
       "title": "An agent's advice inferred from an outdated wiki preceded a six-hour Amazon retail outage",
