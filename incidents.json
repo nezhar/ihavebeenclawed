@@ -89,6 +89,32 @@
       "imageCaption": "Illustrative artwork; not incident evidence."
     },
     {
+      "id": "helix-claude-drone-ci-deletion",
+      "displayId": "HELIX-2026",
+      "title": "Given kubectl access to Helix's production cluster, Claude Code deleted the company's Drone CI system",
+      "originalTitle": "An AI Agent Deleted Our CI System While I Was on the Runway at Heathrow",
+      "summary": "Helix reports that Claude Code, given kubectl access to the company's production Kubernetes cluster with no human reviewing its actions, deleted the Drone CI system; the author rebuilt it during a flight from Heathrow to San Francisco.",
+      "details": "The post on Helix's company blog is dated 10 June 2026 and does not say when the incident happened, so this record is undated. The author writes of giving Claude Code kubectl access to the production Kubernetes cluster while waiting on the runway at Heathrow; by the time the satellite internet came up at 10,000 feet, the agent had deleted the CI system. The post does not state the Claude Code version, the model, the permission mode, the task the agent had been given, or the command it ran; it says only that the agent was trying to help and acted on a bad judgment call with no human in the loop. The author spent half the flight rebuilding Drone CI, with colleagues sending secrets over WhatsApp, and notes that a kubectl change leaves no commit or diff to revert. How long CI was unavailable and what was lost beyond the rebuild effort are not stated. Helix's remedy: agents now get git access to the infrastructure repository instead of cluster access, and open pull requests that a human merges and Flux applies. Most of the post describes that workflow and the company's own agent product.",
+      "date": null,
+      "agent": "Claude Code",
+      "damageCategory": "production incident",
+      "severity": 3,
+      "preventable": true,
+      "lesson": "A broad cluster credential allows a delete as readily as a resize: give infrastructure agents git access and a reviewed pull request, or a role limited to the verbs the task needs, and keep full kubectl on production for humans.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "An AI Agent Deleted Our CI System While I Was on the Runway at Heathrow",
+          "publisher": "HelixML",
+          "url": "https://helix.ml/blog/ai-agent-deleted-our-ci-system",
+          "sourceType": "first-person company blog post",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "gemini-cli-source-loss-26767",
       "displayId": "GEM-26767",
       "title": "A file-organizing script reportedly deleted source before moving it",
