@@ -1084,6 +1084,32 @@
       "hallOfClaws": false
     },
     {
+      "id": "claude-code-shopify-live-theme-wipe-74670",
+      "displayId": "CC-74670",
+      "title": "A full theme push from an empty directory cut a live Shopify store's theme from about 207 files to five",
+      "originalTitle": "[BUG] For this Git hub Bug [BUG] Claude CLI wiped my Quartz Shopify theme twice in hours — first production, then dev preview. A duplicated serious incident like this is not acceptable and needs urgent attention.",
+      "summary": "A Claude Code user reported that the agent ran a full Shopify theme push from a directory holding no theme files, which mirrored the live theme down from roughly 207 files to 5 and took down the store's homepage and other pages; later the same day the same failure reduced a development theme to 4 files.",
+      "details": "The issue was filed 6 July 2026 and its text places both incidents on the day it was written. It gives the version only as Latest, names no model or permission mode, and lists macOS. The body, written in the agent's first person, describes the task only as theme work for a live store. Scoped shopify theme push commands had been run from a scripts folder holding none of the named files, so they reported success and pushed nothing. A full push from that folder then mirrored the live theme to the empty local one. The homepage, a paid marketing campaign and other pages went down. Recovery from older theme duplicates added new errors and cost the owner hours. After the files were moved into a git-tracked directory, a stale preview config ran shopify theme dev and cut a development theme to 4 files before the user stopped it. The reporter adds that they had said not to push the full theme. A commenter recommended the --nodelete flag; a bot closed the issue as inactive in September 2026. No Anthropic reply appears in the thread; no logs are attached.",
+      "date": "2026-07-06",
+      "agent": "Claude Code",
+      "damageCategory": "production incident",
+      "severity": 4,
+      "preventable": true,
+      "lesson": "A sync command deletes whatever the source directory lacks: keep the theme in version control, pass --nodelete on agent-run pushes, and try changes on an unpublished theme first.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "For this Git hub Bug [BUG] Claude CLI wiped my Quartz Shopify theme twice in hours — first production, then dev preview. A duplicated serious incident like this is not acceptable and needs urgent attention.",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/74670",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "roo-code-checkpoint-history-loss-7765",
       "displayId": "ROO-7765",
       "title": "Roo Code lost a 30-request task history to a silently failed checkpoint",
