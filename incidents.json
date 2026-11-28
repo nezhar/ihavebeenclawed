@@ -1102,7 +1102,7 @@
       "date": null,
       "agent": "Claude Code",
       "damageCategory": "production incident",
-      "severity": 4,
+      "severity": 5,
       "preventable": true,
       "lesson": "A caution skill is an instruction, not a control: put commands such as vercel project remove behind a deny rule or a manual approval, and check the provider's dashboard before letting an agent retry a vague CLI error.",
       "evidenceLevel": "reported",
