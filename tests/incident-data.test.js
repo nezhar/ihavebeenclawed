@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { validateDataset, deriveStats } = require('../incident-data.js');
+const { validateDataset, deriveStats, PRECAUTIONS } = require('../incident-data.js');
 
 const incident = {
   id: 'claude-code-root-rm-10077',
@@ -16,6 +16,7 @@ const incident = {
   damageCategory: 'data loss',
   severity: 5,
   preventable: true,
+  precautions: ['human-approval', 'sandbox'],
   lesson: 'Resolve and review deletion targets before execution.',
   evidenceLevel: 'reported',
   sources: [{
@@ -33,12 +34,12 @@ const incident = {
 
 test('accepts a valid dataset and derives statistics', () => {
   const result = validateDataset({ schemaVersion: 1, updatedAt: '2026-08-08', incidents: [incident] });
-  assert.equal(result.ok, true);
-  assert.deepEqual(deriveStats(result.data.incidents), {
-    incidentCount: 1,
-    agentCount: 1,
-    preventablePercent: 100
-  });
+  assert.equal(result.ok, true, result.errors.join('\n'));
+  const stats = deriveStats(result.data.incidents);
+  assert.equal(stats.incidentCount, 1);
+  assert.equal(stats.agentCount, 1);
+  assert.equal(stats.preventablePercent, 100);
+  assert.deepEqual(stats.precautionCounts.map((entry) => [entry.id, entry.count]), [['human-approval', 1], ['sandbox', 1]]);
 });
 
 test('rejects duplicate IDs and unsupported evidence levels', () => {
@@ -235,4 +236,41 @@ test('publishes at least 93 externally sourced incidents including both Reddit r
     assert.equal(item.evidenceLevel, 'reported');
     assert.ok(item.sources.some((source) => source.url === sourceUrl));
   }
+});
+
+test('publishes a twelve-entry precaution vocabulary with labels and advice', () => {
+  assert.equal(PRECAUTIONS.length, 12);
+  assert.equal(new Set(PRECAUTIONS.map((entry) => entry.id)).size, 12);
+  for (const entry of PRECAUTIONS) {
+    assert.match(entry.id, /^[a-z]+(?:-[a-z]+)*$/);
+    assert.ok(entry.label.trim(), entry.id);
+    assert.match(entry.advice, /\.$/, entry.id);
+  }
+});
+
+test('rejects malformed precautions', () => {
+  const cases = [
+    [{ precautions: 'backup' }, /precautions must be an array/],
+    [{ precautions: [] }, /one to three/],
+    [{ precautions: ['backup', 'sandbox', 'human-approval', 'least-privilege'] }, /one to three/],
+    [{ precautions: ['backup', 'backup'] }, /must not repeat/],
+    [{ precautions: ['prayer'] }, /unsupported entry: prayer/],
+    [{ preventable: false, precautions: ['backup'] }, /absent unless preventable is true/],
+    [{ preventable: null, precautions: ['backup'] }, /absent unless preventable is true/]
+  ];
+  for (const [patch, expected] of cases) {
+    const result = validateDataset({ schemaVersion: 1, updatedAt: '2026-08-08', incidents: [{ ...incident, ...patch }] });
+    assert.equal(result.ok, false, JSON.stringify(patch));
+    assert.match(result.errors.join('\n'), expected);
+  }
+});
+
+test('counts precautions across incidents, most frequent first, ties in vocabulary order', () => {
+  const second = { ...incident, id: 'second-incident', precautions: ['sandbox', 'backup'] };
+  const third = { ...incident, id: 'third-incident', preventable: null };
+  delete third.precautions;
+  const stats = deriveStats([incident, second, third]);
+  assert.deepEqual(stats.precautionCounts.map((entry) => [entry.id, entry.count]), [['sandbox', 2], ['human-approval', 1], ['backup', 1]]);
+  assert.equal(stats.precautionCounts[0].label, 'Sandbox');
+  assert.match(stats.precautionCounts[0].advice, /container/);
 });
