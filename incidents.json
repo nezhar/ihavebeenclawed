@@ -3462,7 +3462,7 @@
       "date": null,
       "agent": "Gemini CLI",
       "damageCategory": "data loss",
-      "severity": 3,
+      "severity": 5,
       "preventable": true,
       "lesson": "An agent can act on a remark as if it were an order: keep the project committed and pushed somewhere the agent cannot reach, and do not run it unsandboxed on a real filesystem.",
       "evidenceLevel": "reported",
