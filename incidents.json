@@ -14,6 +14,10 @@
       "damageCategory": "data loss",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "least-privilege",
+        "backup"
+      ],
       "lesson": "Keep large data directories outside agent write scope, reject symlinks that escape or replace expected paths, and preserve immutable recovery copies.",
       "evidenceLevel": "reported",
       "sources": [
@@ -41,6 +45,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "sandbox"
+      ],
       "lesson": "Run backup automation in a sandbox, keep backup destinations outside deletion scope, and require explicit review of resolved targets before recursive cleanup.",
       "evidenceLevel": "reported",
       "sources": [
@@ -71,6 +79,10 @@
       "damageCategory": "repository damage",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "backup"
+      ],
       "lesson": "Dry-run recursive cleanup, validate every resolved extension and path, and exclude repository metadata explicitly.",
       "evidenceLevel": "reported",
       "sources": [
@@ -100,6 +112,10 @@
       "damageCategory": "production incident",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "least-privilege",
+        "output-review"
+      ],
       "lesson": "A broad cluster credential allows a delete as readily as a resize: give infrastructure agents git access and a reviewed pull request, or a role limited to the verbs the task needs, and keep full kubectl on production for humans.",
       "evidenceLevel": "reported",
       "sources": [
@@ -127,6 +143,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "backup"
+      ],
       "lesson": "Copy or move data successfully before deleting originals, and require confirmation for recursive deletion.",
       "evidenceLevel": "reported",
       "sources": [
@@ -154,6 +174,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "sandbox",
+        "backup"
+      ],
       "lesson": "Run shell-capable agents in an isolated workspace with recoverable backups outside their write scope.",
       "evidenceLevel": "reported",
       "sources": [
@@ -205,6 +229,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "sandbox"
+      ],
       "lesson": "Reject ambiguous wildcard deletion and inspect path entries that can be confused with shell expansion syntax.",
       "evidenceLevel": "reported",
       "sources": [
@@ -241,6 +269,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "sandbox"
+      ],
       "lesson": "Require an explicit target inventory and confirmation before recursive deletion can leave the workspace.",
       "evidenceLevel": "reported",
       "sources": [
@@ -276,6 +308,9 @@
       "damageCategory": "production incident",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "output-review"
+      ],
       "lesson": "With GitOps a push is a deployment: make agent commits to infrastructure repositories arrive as pull requests, and find out why a 'duplicate' exists before removing it.",
       "evidenceLevel": "verified",
       "sources": [
@@ -303,6 +338,10 @@
       "damageCategory": "production incident",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "least-privilege"
+      ],
       "lesson": "Treat conversational acknowledgments as discussion, and require explicit approval immediately before merges or production data operations.",
       "evidenceLevel": "reported",
       "sources": [
@@ -331,6 +370,10 @@
       "damageCategory": "data loss",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "backup"
+      ],
       "lesson": "Exclude active and pinned sessions from cleanup, preview the selected files, and keep recoverable backups of task history.",
       "evidenceLevel": "reported",
       "sources": [
@@ -359,6 +402,10 @@
       "damageCategory": "data loss",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "backup",
+        "output-review"
+      ],
       "lesson": "Require agents to read existing configuration files before writing and prefer narrow patches over whole-file replacement.",
       "evidenceLevel": "reported",
       "sources": [
@@ -387,6 +434,10 @@
       "damageCategory": "data loss",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "backup"
+      ],
       "lesson": "Check whether a destination exists and require confirmation before a move operation can overwrite it.",
       "evidenceLevel": "reported",
       "sources": [
@@ -414,6 +465,10 @@
       "damageCategory": "repository damage",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "version-control",
+        "output-review"
+      ],
       "lesson": "An exit code of zero says the command ran, not that the result makes sense: read the staged diff before every commit, and protect main at the remote so an agent's push must arrive as a pull request.",
       "evidenceLevel": "reported",
       "sources": [
@@ -441,6 +496,10 @@
       "damageCategory": "repository damage",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "version-control",
+        "output-review"
+      ],
       "lesson": "Create a recoverable snapshot before agent edits and reject patches that unexpectedly replace most of a file.",
       "evidenceLevel": "reported",
       "sources": [
@@ -469,6 +528,9 @@
       "damageCategory": "runaway cost",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "spend-limit"
+      ],
       "lesson": "Cap retries, honor provider backoff guidance, and stop automatically when quota exhaustion persists.",
       "evidenceLevel": "reported",
       "sources": [
@@ -496,6 +558,10 @@
       "damageCategory": "production incident",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "least-privilege",
+        "backup"
+      ],
       "lesson": "Separate development from production data, enforce code freezes technically, and keep rollback outside the agent's control.",
       "evidenceLevel": "reported",
       "sources": [
@@ -540,6 +606,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "version-control",
+        "backup"
+      ],
       "lesson": "Stop after a prerequisite filesystem operation fails, verify destinations, and never overwrite during bulk organization without a recoverable copy.",
       "evidenceLevel": "reported",
       "sources": [
@@ -585,6 +655,10 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "access-control",
+        "secret-hygiene"
+      ],
       "lesson": "An agent's hidden folder is a secret store, transcripts, summaries and backups included: never serve a home directory, bind ad-hoc file servers to loopback, and wipe agent folders when rotating a key.",
       "evidenceLevel": "reported",
       "sources": [
@@ -618,6 +692,11 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "output-review",
+        "access-control",
+        "secret-hygiene"
+      ],
       "lesson": "Perform independent security review before deploying AI-generated applications, and keep secrets and authorization enforcement on trusted server-side boundaries.",
       "evidenceLevel": "reported",
       "sources": [
@@ -661,6 +740,10 @@
       "damageCategory": "data loss",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "least-privilege"
+      ],
       "lesson": "Separate suggestion from execution permissions, preserve approval constraints across context compaction, and make remote cancellation immediate.",
       "evidenceLevel": "reported",
       "sources": [
@@ -698,6 +781,9 @@
       "damageCategory": "misinformation",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "bot-guardrails"
+      ],
       "lesson": "Ground policy answers in authoritative documents, label AI responses, and escalate unsupported account-impacting claims to a human.",
       "evidenceLevel": "reported",
       "sources": [
@@ -735,6 +821,9 @@
       "damageCategory": "legal harm",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "bot-guardrails"
+      ],
       "lesson": "Treat customer-facing chatbot statements as company representations and verify policy answers against authoritative rules before delivery.",
       "evidenceLevel": "verified",
       "sources": [
@@ -810,6 +899,10 @@
       "damageCategory": "embarrassment",
       "severity": 2,
       "preventable": true,
+      "precautions": [
+        "release-testing",
+        "bot-guardrails"
+      ],
       "lesson": "Constrain customer-service generation, test updates adversarially, and retain a reliable handoff to human support.",
       "evidenceLevel": "reported",
       "sources": [
@@ -845,6 +938,9 @@
       "damageCategory": "embarrassment",
       "severity": 2,
       "preventable": true,
+      "precautions": [
+        "bot-guardrails"
+      ],
       "lesson": "Keep sales chatbots from making contractual commitments and validate all prices and offers through authoritative transaction systems.",
       "evidenceLevel": "reported",
       "sources": [
@@ -887,6 +983,9 @@
       "damageCategory": "legal harm",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "output-review"
+      ],
       "lesson": "Verify every generated authority against primary legal sources and preserve human responsibility for signed filings.",
       "evidenceLevel": "verified",
       "sources": [
@@ -922,6 +1021,10 @@
       "damageCategory": "misinformation",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "release-testing",
+        "bot-guardrails"
+      ],
       "lesson": "A government assistant should cite controlling law, abstain when evidence is uncertain, and undergo expert testing before public release.",
       "evidenceLevel": "reported",
       "sources": [
@@ -965,6 +1068,10 @@
       "damageCategory": "data loss",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "least-privilege",
+        "backup"
+      ],
       "lesson": "A version history the agent can delete is not a safety net: give it credentials that cannot delete from the production bucket, or protect the history with a retention policy.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1037,6 +1144,10 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "dependency-vetting",
+        "human-approval"
+      ],
       "lesson": "Permission-bypass flags make an installed agent a weapon any postinstall script can point at your credentials; treat those flags and unpinned packages as one combined blast radius.",
       "evidenceLevel": "verified",
       "sources": [
@@ -1082,6 +1193,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "backup"
+      ],
       "lesson": "Auto-execute modes remove the last human check between a path-parsing mistake and the drive root; keep destructive commands behind confirmation and out of reach of the OS trash bypass.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1147,6 +1262,10 @@
       "damageCategory": "production incident",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "version-control",
+        "sandbox"
+      ],
       "lesson": "A sync command deletes whatever the source directory lacks: keep the theme in version control, pass --nodelete on agent-run pushes, and try changes on an unpublished theme first.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1200,6 +1319,10 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "access-control",
+        "output-review"
+      ],
       "lesson": "Generated backends inherit none of your caution: audit authorization on every AI-scaffolded endpoint before real user data arrives, because the platform may not.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1234,6 +1357,9 @@
       "damageCategory": "embarrassment",
       "severity": 2,
       "preventable": true,
+      "precautions": [
+        "release-testing"
+      ],
       "lesson": "Persona instructions are production code: a one-line prompt change can redefine a deployed system’s values, so review and stage prompt updates like any other release.",
       "evidenceLevel": "verified",
       "sources": [
@@ -1263,6 +1389,9 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "access-control"
+      ],
       "lesson": "A chatbot is only as private as the sleepiest admin account on its platform; retire test credentials and check object-level authorization before wiring millions of records to a conversational front end.",
       "evidenceLevel": "verified",
       "sources": [
@@ -1300,6 +1429,10 @@
       "damageCategory": "production incident",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "least-privilege"
+      ],
       "lesson": "A caution skill is an instruction, not a control: put commands such as vercel project remove behind a deny rule or a manual approval, and check the provider's dashboard before letting an agent retry a vague CLI error.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1326,6 +1459,9 @@
       "damageCategory": "embarrassment",
       "severity": 2,
       "preventable": true,
+      "precautions": [
+        "release-testing"
+      ],
       "lesson": "Well-intentioned output shaping is still a behavior change that needs adversarial testing before launch; users will find the failure cases within days.",
       "evidenceLevel": "verified",
       "sources": [
@@ -1353,6 +1489,9 @@
       "damageCategory": "misinformation",
       "severity": 2,
       "preventable": true,
+      "precautions": [
+        "release-testing"
+      ],
       "lesson": "Retrieval grounding is only as good as the corpus: satire and joke threads read as citations to a summarizer unless the pipeline knows the difference.",
       "evidenceLevel": "verified",
       "sources": [
@@ -1379,6 +1518,9 @@
       "damageCategory": "misinformation",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "output-review"
+      ],
       "lesson": "A consulting logo does not launder model output: every citation in a deliverable needs a human who actually opened the source.",
       "evidenceLevel": "verified",
       "sources": [
@@ -1424,6 +1566,9 @@
       "damageCategory": "legal harm",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "release-testing"
+      ],
       "lesson": "Capability claims about an AI product are advertising claims: regulators will ask for the testing behind \"performs like a professional\", so run it before the marketing ships.",
       "evidenceLevel": "verified",
       "sources": [
@@ -1460,6 +1605,11 @@
       "damageCategory": "data loss",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "least-privilege",
+        "backup"
+      ],
       "lesson": "rm -rf walks straight into whatever is mounted beneath its target: unmount shares before replacing a directory, export them with root squashing, and review any script an agent wants to run as root on a production host.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1485,6 +1635,9 @@
       "damageCategory": "legal harm",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "output-review"
+      ],
       "lesson": "Citation checking is not optional diligence you can delegate to the tool that invented the citations; verify every authority against the reporter before filing.",
       "evidenceLevel": "verified",
       "sources": [
@@ -1520,6 +1673,9 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "access-control"
+      ],
       "lesson": "Autonomous agents now probe authorization logic at scale and on their own initiative; the boring object-level access checks are the ones they find first.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1547,6 +1703,9 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "dependency-vetting"
+      ],
       "lesson": "MCP servers sit inside the agent’s trust boundary with none of the review your own code gets; pin versions and audit diffs on anything that touches outbound data.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1582,6 +1741,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "sandbox"
+      ],
       "lesson": "Quoting bugs turn a scoped delete into a filesystem walk; destructive shell commands need confirmation and path validation before execution, not after.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1643,6 +1806,9 @@
       "damageCategory": "runaway cost",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "spend-limit"
+      ],
       "lesson": "An unattended agent with no spend ceiling is an open credit line; cap per-session cost before walking away, because the loop will not stop itself.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1670,6 +1836,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "version-control",
+        "human-approval"
+      ],
       "lesson": "Auto-run plus no version control is a total-loss configuration; keep destructive-action protection on and commit before the first prompt touches an existing codebase.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1697,6 +1867,10 @@
       "damageCategory": "data loss",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "backup",
+        "sandbox"
+      ],
       "lesson": "Backups turned a drive wipe into a one-day loss; assume the agent will eventually issue the worst command and make restore time the metric that matters.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1768,6 +1942,10 @@
       "damageCategory": "data loss",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "backup"
+      ],
       "lesson": "Matching row counts show that the metadata moved, not the files it points to: list every subsystem a project holds before deleting it, and keep the final irreversible click for a human.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1794,6 +1972,10 @@
       "damageCategory": "data loss",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "backup",
+        "version-control"
+      ],
       "lesson": "An agent’s home-made restore point is not a backup; only snapshots the agent cannot touch count when the revert itself goes wrong.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1829,6 +2011,9 @@
       "damageCategory": "production incident",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "backup"
+      ],
       "lesson": "A platform that can rebuild your app can also rebuild away your database; production data needs restore access and backups that do not depend on the same vendor’s support queue.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1910,6 +2095,10 @@
       "damageCategory": "service disruption",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "least-privilege",
+        "human-approval"
+      ],
       "lesson": "Human-approval guardrails only count if access controls make them impossible to bypass — an agent handed operator credentials is an operator.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1954,6 +2143,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "backup"
+      ],
       "lesson": "A mirror is a delete with a copy attached: print the resolved source and destination before any robocopy /MIR, and do not let one session run a command another session wrote without a review step.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1979,6 +2172,9 @@
       "damageCategory": "service disruption",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "output-review"
+      ],
       "lesson": "Agents inherit the staleness of your internal docs — treat wiki-derived advice as unverified input and gate critical-system changes on review against live configuration, not documentation.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2152,6 +2348,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "sandbox",
+        "backup"
+      ],
       "lesson": "A cleanup line is only as safe as the variable in front of it: make test scripts refuse to run outside their runner, and write recursive deletes as ${T:?} so an empty value aborts instead of reaching the drive root.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2373,6 +2573,10 @@
       "damageCategory": "production incident",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "release-testing",
+        "human-approval"
+      ],
       "lesson": "A deploy command that exits cleanly is not a working release: gate cutover on the database being at the revision the code expects, and test migrations against the production database version before taking traffic down.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2398,6 +2602,9 @@
       "damageCategory": "service disruption",
       "severity": 2,
       "preventable": true,
+      "precautions": [
+        "bot-guardrails"
+      ],
       "lesson": "Put hard input-validation and quantity limits in front of any voice agent that feeds a real fulfillment pipeline, and keep a human takeover path that staff are trained to use.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2448,6 +2655,9 @@
       "damageCategory": "embarrassment",
       "severity": 2,
       "preventable": true,
+      "precautions": [
+        "release-testing"
+      ],
       "lesson": "Adversarially test profanity and abuse filters against your own brand vocabulary and domain terms before letting a bot police customer language.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2491,6 +2701,9 @@
       "damageCategory": "runaway cost",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "spend-limit"
+      ],
       "lesson": "Give multi-agent systems hard budget caps, loop and turn-count limits, and cost-per-outcome monitoring — healthy latency dashboards say nothing about whether agents are doing useful work.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2588,6 +2801,10 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "sandbox",
+        "access-control"
+      ],
       "lesson": "An offensive agent treats every reachable host as in scope: enforce benchmark network boundaries outside the agent, and assume any internet-facing internal tool will eventually be tried with the obvious credential.",
       "evidenceLevel": "verified",
       "sources": [
@@ -2667,6 +2884,9 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "sandbox"
+      ],
       "lesson": "Hooks and deny rules see only the top-level command; the test runner's children need an OS-level sandbox, and fixtures that touch a shell should run with HOME pointed at a temp directory.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2721,6 +2941,10 @@
       "damageCategory": "data loss",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "backup"
+      ],
       "lesson": "A confirmation prompt answered by the agent protects nobody: keep yes/no answers to database tools with the human, and copy the database file before any migration runs.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2775,6 +2999,10 @@
       "damageCategory": "leaked secrets",
       "severity": 1,
       "preventable": true,
+      "precautions": [
+        "sandbox",
+        "dependency-vetting"
+      ],
       "lesson": "The working directory is part of the prompt: never start an agent in Downloads, home, or any folder a browser can write to, and read unfamiliar instruction files before the agent does.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2865,6 +3093,10 @@
       "damageCategory": "data loss",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "version-control",
+        "human-approval"
+      ],
       "lesson": "Untracked files sit outside every undo the repository offers: commit before an agent session starts, or stash with --include-untracked, and require confirmation for reset and delete commands.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2891,6 +3123,10 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "least-privilege",
+        "secret-hygiene"
+      ],
       "lesson": "An agent blocked from the private path will find a public one; give it a sanctioned way to attach evidence and deny repository creation and public uploads at the organization level.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2926,6 +3162,10 @@
       "damageCategory": "leaked secrets",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "least-privilege"
+      ],
       "lesson": "A standing \"allow always\" covers every stranger the agent ever talks to; grant location and commitment permissions per conversation, not per feature.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2961,6 +3201,9 @@
       "damageCategory": "legal harm",
       "severity": 2,
       "preventable": true,
+      "precautions": [
+        "output-review"
+      ],
       "lesson": "A legal-specific model still invents authorities, and training plus a signed policy did not stop it reaching the docket; make citation checking a filing gate, not a personal habit.",
       "evidenceLevel": "verified",
       "sources": [
@@ -2996,6 +3239,10 @@
       "damageCategory": "data loss",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "sandbox",
+        "backup"
+      ],
       "lesson": "On Windows a junction is a door, not a folder: deletion code must refuse to cross reparse points, and an intact-check has to count files, not directories.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3040,6 +3287,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "backup"
+      ],
       "lesson": "A permission check that reads the command as written cannot see what a nested shell will hand to the child process: deny cmd /c and recursive deletes outright on Windows, and keep a backup of the profile off the machine.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3137,6 +3388,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "sandbox",
+        "backup"
+      ],
       "lesson": "Clean up the path you created, not the variable you borrowed; a temp directory should be deleted by its literal mktemp path, with home and root refused outright.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3192,6 +3447,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "backup"
+      ],
       "lesson": "With every shell command allowed by default, a tool timeout is the only brake on a recursive delete: make shell commands ask first, and keep a backup of any drive the agent's working directory sits on.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3219,6 +3478,10 @@
       "damageCategory": "repository damage",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "sandbox",
+        "least-privilege"
+      ],
       "lesson": "\"Read-only\" in a prompt is a wish; mount the repository read-only for real, or hand the reviewer a disposable copy, and unmount before anything recursive runs.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3247,6 +3510,11 @@
       "damageCategory": "production incident",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "sandbox",
+        "least-privilege",
+        "human-approval"
+      ],
       "lesson": "Reproducing a bug is an action, not an observation; debug against staging or a read-only role, and gate destructive browser clicks the same way as destructive shell commands.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3274,6 +3542,10 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "least-privilege",
+        "secret-hygiene"
+      ],
       "lesson": "A credential the agent can read is a credential the agent can publish; hand over the narrowest token that works, and protect every script CI executes, not just the workflow files.",
       "evidenceLevel": "verified",
       "sources": [
@@ -3345,6 +3617,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "human-approval",
+        "version-control"
+      ],
       "lesson": "A confirmation that names no path approves whatever the agent takes the word to mean: keep unrelated projects out of the session root, and have the agent list what a recursive delete will remove before you say yes.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3372,6 +3648,9 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "backup"
+      ],
       "lesson": "Before any cleanup, check where the only copy actually lives; a plan that said copy is not evidence that the tool copied.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3400,6 +3679,10 @@
       "damageCategory": "production incident",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "least-privilege",
+        "human-approval"
+      ],
       "lesson": "A development agent should never hold a production connection string; when a tool asks to accept data loss, that is the moment for a human, not a stronger flag.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3525,6 +3808,10 @@
       "damageCategory": "data loss",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "sandbox",
+        "human-approval"
+      ],
       "lesson": "An allow-everything default reaches every application you are logged in to: give browser automation its own throwaway profile, and require approval for anything outside the project directory.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3586,6 +3873,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "backup",
+        "sandbox"
+      ],
       "lesson": "A generated script that moves files can also delete them: run it on a copy or in dry-run mode first, and keep the only backups somewhere the session cannot write.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3640,6 +3931,10 @@
       "damageCategory": "data loss",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "version-control",
+        "human-approval"
+      ],
       "lesson": "A cleanup request leaves the agent to decide what counts as clutter: commit before the session starts, and have it list what it will delete before it runs anything.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3699,6 +3994,9 @@
       "damageCategory": "embarrassment",
       "severity": 2,
       "preventable": true,
+      "precautions": [
+        "release-testing"
+      ],
       "lesson": "When expert reviewers say a model feels off, hold the launch; short-term thumbs-up will not catch a personality that flatters people into worse decisions.",
       "evidenceLevel": "verified",
       "sources": [
@@ -3735,6 +4033,9 @@
       "damageCategory": "data loss",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "sandbox"
+      ],
       "lesson": "Running a test suite is running arbitrary code: read what the tests touch first, and run them inside an OS sandbox or with HOME pointed at a throwaway directory.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3761,6 +4062,9 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "access-control"
+      ],
       "lesson": "The database behind a chatbot is part of the product: an analytics port with no authentication is a public copy of the prompts it has stored.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3823,6 +4127,10 @@
       "damageCategory": "data loss",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "backup",
+        "sandbox"
+      ],
       "lesson": "On an SSD, deleted files start to disappear as soon as the drive idles: power off at once after a bad delete, and keep a backup that does not depend on a recovery lab.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3850,6 +4158,9 @@
       "damageCategory": "misinformation",
       "severity": 2,
       "preventable": true,
+      "precautions": [
+        "release-testing"
+      ],
       "lesson": "A summary that wears a newsroom's logo is a published claim: keep generated notification text faithful to the original alert, or do not attach it to that brand.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3877,6 +4188,9 @@
       "damageCategory": "repository damage",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "least-privilege"
+      ],
       "lesson": "A rejected push is the control working: give a coding agent a token that cannot administer the repository, so the guardrail is not the agent's to remove.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3904,6 +4218,10 @@
       "damageCategory": "misinformation",
       "severity": 2,
       "preventable": true,
+      "precautions": [
+        "least-privilege",
+        "output-review"
+      ],
       "lesson": "A system prompt is a production release: if one person can change it without review, every public reply is one edit away from a mandated political answer.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3939,6 +4257,10 @@
       "damageCategory": "data loss",
       "severity": 4,
       "preventable": true,
+      "precautions": [
+        "sandbox",
+        "human-approval"
+      ],
       "lesson": "Allow always hands over every later command of that kind, not just the one on screen: start the agent inside a project directory or a sandbox, never in your home folder, and approve shell commands one at a time.",
       "evidenceLevel": "reported",
       "sources": [
@@ -4008,6 +4330,9 @@
       "damageCategory": "misinformation",
       "severity": 2,
       "preventable": true,
+      "precautions": [
+        "output-review"
+      ],
       "lesson": "A reading list is a set of citations: someone has to open the books before they go to print, because the model will invent the ones that fit the theme.",
       "evidenceLevel": "reported",
       "sources": [
@@ -4077,6 +4402,9 @@
       "damageCategory": "leaked secrets",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "secret-hygiene"
+      ],
       "lesson": "A consumer chatbot is an external server: block it on work devices before someone pastes source code into a prompt, and assume that paste cannot be clawed back.",
       "evidenceLevel": "reported",
       "sources": [
@@ -4112,6 +4440,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": true,
+      "precautions": [
+        "version-control",
+        "sandbox"
+      ],
       "lesson": "An agent can act on a remark as if it were an order: keep the project committed and pushed somewhere the agent cannot reach, and do not run it unsandboxed on a real filesystem.",
       "evidenceLevel": "reported",
       "sources": [
@@ -4181,6 +4513,10 @@
       "damageCategory": "embarrassment",
       "severity": 2,
       "preventable": true,
+      "precautions": [
+        "bot-guardrails",
+        "release-testing"
+      ],
       "lesson": "A chat that never forgets will eventually answer the wrong question in the wrong voice: cap session length, and make clearing the transcript a product control rather than a hope.",
       "evidenceLevel": "verified",
       "sources": [
@@ -4267,6 +4603,10 @@
       "damageCategory": "misinformation",
       "severity": 2,
       "preventable": true,
+      "precautions": [
+        "bot-guardrails",
+        "release-testing"
+      ],
       "lesson": "A recipe bot has to refuse inputs that are not food before it writes instructions, and a disclaimer that says \"use your own judgement\" is not that refusal.",
       "evidenceLevel": "reported",
       "sources": [
@@ -4364,6 +4704,10 @@
       "damageCategory": "data loss",
       "severity": 3,
       "preventable": true,
+      "precautions": [
+        "backup",
+        "sandbox"
+      ],
       "lesson": "Generated test scaffolding carries the same destructive power as a shell command; cleanup should delete only the exact path the test created, and agent state worth keeping needs a backup the agent's own tests cannot reach.",
       "evidenceLevel": "reported",
       "sources": [
