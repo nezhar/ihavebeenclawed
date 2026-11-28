@@ -1678,6 +1678,33 @@
       "hallOfClaws": false
     },
     {
+      "id": "claude-code-supabase-project-deletion-audio-92724",
+      "displayId": "CC-92724",
+      "title": "The agent verified a migration by row counts, then deleted the old Supabase project and its audio files",
+      "originalTitle": "[MODEL]",
+      "summary": "A Claude Code user reported that the agent, told to delete an old Supabase project only if it was fully certain that everything had migrated, compared database row counts, declared the migration complete, and deleted the project through the dashboard; the project's storage bucket held thousands of generated narration audio files that the check never covered.",
+      "details": "The issue was filed 7 September 2026 and does not date the incident, so this record is undated. It names Claude Code 2.1.263 with Sonnet in the desktop app, with browser tool access and accept-edits mode on. The user had asked it to confirm that all data had moved from a Supabase project in Tokyo to a new one in Ohio, and to delete the old one only on full certainty. The agent compared row counts for roughly a dozen tables, reported the migration as complete, and deleted the old project by browser automation, typing its name into a dashboard dialog that said this could not be undone. Storage was never checked. Several turns later the agent found that the audio URLs in the copied rows pointed at the deleted project and that test fetches failed. The reporter says ElevenLabs audio for about 25 books is permanently gone, puts the cost of regenerating it at about $11, and asks Anthropic to cover it. The account quotes the session but attaches no transcript. A bot closed the issue as inactive in November 2026; no Anthropic reply appears in the thread.",
+      "date": null,
+      "agent": "Claude Code",
+      "agentVersion": "2.1.263",
+      "damageCategory": "data loss",
+      "severity": 3,
+      "preventable": true,
+      "lesson": "Matching row counts show that the metadata moved, not the files it points to: list every subsystem a project holds before deleting it, and keep the final irreversible click for a human.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Untitled model-behavior report on a deleted Supabase project (issue #92724)",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/92724",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "codex-sol-turn-back-rollback",
       "displayId": "REDDIT-1VP7FDU",
       "title": "A self-made restore point rolled a project back six weeks",
