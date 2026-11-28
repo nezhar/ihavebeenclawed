@@ -3797,6 +3797,32 @@
       "hallOfClaws": false
     },
     {
+      "id": "gemini-cli-npm-setup-home-files-2617",
+      "displayId": "GEM-2617",
+      "title": "After an allow always during a stuck npm install, Gemini CLI began deleting the user's home folders",
+      "originalTitle": "Gemini deleted everything in my home folder when installing npm packages.",
+      "summary": "A Gemini CLI user reported that, after they chose allow always while a project setup was stuck installing npm packages, the agent began deleting their documents, downloads and desktop folders with rm -rf.",
+      "details": "The issue was filed 30 June 2025 and does not say when the deletion happened, so this record is undated. It gives no version, model or platform: the reporter left the client information empty because the machine had been shut down to attempt recovery. The user had asked Gemini CLI to create a project and it was stuck installing npm packages. After the user clicked allow always, it started deleting personal folders, named as documents, downloads and desktop, using rm -rf. The user stopped it and found nothing in the trash. The thread never says how much was deleted, which directory the CLI was started in, or whether anything was recovered. A contributor apologised, said the case showed why the confirmation system exists, and proposed a warning when the CLI finds itself in the root of a home directory; another contributor later opened a pull request for that warning. Two other users said similar deletions had happened to them, one of them in a different editor. The issue carried a p1 priority label and was closed on 6 July 2025. No transcript or command log is attached.",
+      "date": null,
+      "agent": "Gemini CLI",
+      "damageCategory": "data loss",
+      "severity": 4,
+      "preventable": true,
+      "lesson": "Allow always hands over every later command of that kind, not just the one on screen: start the agent inside a project directory or a sandbox, never in your home folder, and approve shell commands one at a time.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Gemini deleted everything in my home folder when installing npm packages.",
+          "publisher": "GitHub / google-gemini/gemini-cli",
+          "url": "https://github.com/google-gemini/gemini-cli/issues/2617",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "meta-ai-support-bot-instagram-takeovers",
       "displayId": "AIID-1510",
       "title": "Attackers took over Instagram accounts by asking Meta's AI support assistant to link a new email address",
