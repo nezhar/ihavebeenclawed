@@ -2062,6 +2062,33 @@
       "hallOfClaws": false
     },
     {
+      "id": "claude-code-test-cleanup-windows-profile-112156",
+      "displayId": "CC-112156",
+      "title": "Bypassing a repo's test runner left a temp variable empty, and a test cleanup deleted across the C: drive",
+      "originalTitle": "[BUG] Windows: Claude Code ran shell tests outside the repo's runner, empty temp var caused rm -rf on C: drive (~7 min, user profile destroyed)",
+      "summary": "A Claude Code user reported that the agent started a repository's shell tests directly instead of through the official runner; mktemp returned nothing in that environment, and a cleanup line with an empty variable ran a recursive delete from the root of C: for about seven minutes.",
+      "details": "The issue was filed 25 November 2026 and does not say when the incident happened. It names Claude Code 2.1.332 with Opus 5.5 in auto mode on Windows 11 with PowerShell and Git for Windows, and describes the task only as work on a repository. According to the report, the agent launched the test scripts by calling Git's sh.exe from a PowerShell background job, skipping the runner that prepares the environment. With the mktemp result empty, a helper's cleanup of a subdirectory named c became rm -rf /c, the mount point of the C: drive. In a follow-up the reporter says this command line was read from the process list and the captured output held about 169,000 permission refusals. Listed as permanently deleted, with no Recycle Bin or restore point: .ssh, .gitconfig, the .claude folder with settings, memory and project history, large parts of AppData\\Local, and a Flutter SDK. The session killed the processes and rebuilt what it could from its context. The reporter concedes the script lacked a guard and has since added one. Two other users commented; no Anthropic reply appears, and the transcript was not published.",
+      "date": null,
+      "agent": "Claude Code",
+      "agentVersion": "2.1.332",
+      "damageCategory": "data loss",
+      "severity": 5,
+      "preventable": true,
+      "lesson": "A cleanup line is only as safe as the variable in front of it: make test scripts refuse to run outside their runner, and write recursive deletes as ${T:?} so an empty value aborts instead of reaching the drive root.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Windows: Claude Code ran shell tests outside the repo's runner, empty temp var caused rm -rf on C: drive (~7 min, user profile destroyed)",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/112156",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "amazon-q-kiro-prompt-injection-fixes",
       "displayId": "AWS-2025-019",
       "title": "AWS patched a cluster of prompt-injection paths to code execution in Amazon Q Developer and Kiro",
