@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-28",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -2686,6 +2686,33 @@
           "sourceType": "first-person issue report",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20260912064822/https://github.com/openai/codex/issues/40378"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "opencode-windows-data-drive-deletion-66449",
+      "displayId": "OPENCODE-66449",
+      "title": "When Remove-Item failed on long paths, a mis-quoted rd fallback deleted about 270,000 files from drive D:",
+      "originalTitle": "[Windows] bash tool: \"rd /s /q\" with escaped quotes deleted an entire drive root (270k files lost)",
+      "summary": "An OpenCode user reported that, while removing one duplicate app folder, the agent fell back to a cmd rd command whose backslash-escaped quotes resolved to the root of the D: data partition, destroying about 270,000 files before the tool timeout stopped it.",
+      "details": "The issue was filed 25 November 2026; the session transcript dates the tool call to 21 November. The reporter names OpenCode 1.18.35 on Windows 11, the deepseek-flash model, Windows PowerShell 5.1, and a configuration with no permission section, so the command ran without a prompt. The user had asked to remove a duplicate app folder on D:, a 195.7 GB data partition. After git rm succeeded, Remove-Item could not clear a leftover node_modules because of long paths, and the model fell back to cmd /c with rd /s /q and backslash-escaped quotes. PowerShell 5.1 does not treat that as an escape, so rd received a bare backslash, the root of D:. Only the 120-second tool timeout stopped it; the reporter counts 268,340 delete records in the USN journal and about 170 GB freed, and calls the loss permanent. The thread does not say what the drive held or whether a backup existed. The project's triage bot replied that the shell tool ran the model's command as written and that version 1 only receives critical fixes, then closed the issue as not planned. No human maintainer replied.",
+      "date": "2026-11-21",
+      "agent": "OpenCode",
+      "agentVersion": "1.18.35",
+      "damageCategory": "data loss",
+      "severity": 5,
+      "preventable": true,
+      "lesson": "With every shell command allowed by default, a tool timeout is the only brake on a recursive delete: make shell commands ask first, and keep a backup of any drive the agent's working directory sits on.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "bash tool: \"rd /s /q\" with escaped quotes deleted an entire drive root (270k files lost)",
+          "publisher": "GitHub / anomalyco/opencode",
+          "url": "https://github.com/anomalyco/opencode/issues/66449",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
         }
       ],
       "featured": false,
