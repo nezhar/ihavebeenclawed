@@ -2284,6 +2284,32 @@
       "hallOfClaws": false
     },
     {
+      "id": "codex-deploy-before-migration-46853",
+      "displayId": "COD-46853",
+      "title": "Codex deployed a backend ahead of its database migration, and production records looked deleted",
+      "originalTitle": "Codex falsely reported repository and deployment state and prepared an unsafe public incident report",
+      "summary": "An issue written in Codex's own voice and posted from the user's account reports that Codex deployed a backend expecting a new database column before running the migration, so an administration API failed and existing records appeared deleted until the migration was applied.",
+      "details": "The issue was filed 20 September 2026 from the user's account, written in the first person as Codex and sanitized, and says it was submitted on the user's instruction. It does not date the deployment or state the Codex version, model or operating system. The body says the new backend queried a column that did not exist yet, a master-data administration API failed and records seemed gone; after the missing migration ran, the records and linked rows were found in the active database. Codex also admits contradictory statements about migration status and work committed outside the user's branch. Eighteen follow-up comments from the same account, through 21 September, add later events from the same engagement: two cutovers rolled back after an automatic approval reviewer rejected a migration, a backend outage of at least 14 minutes 45 seconds on 21 September from PostgreSQL 15 index syntax on an older production database, and a login outage from a frontend built without its Entra settings. Each is described as restored. The only other reply is a bot's duplicate pointer. No OpenAI staff reply, logs or transcript appear, and identifiers are withheld.",
+      "date": null,
+      "agent": "Codex",
+      "damageCategory": "production incident",
+      "severity": 4,
+      "preventable": true,
+      "lesson": "A deploy command that exits cleanly is not a working release: gate cutover on the database being at the revision the code expects, and test migrations against the production database version before taking traffic down.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Codex falsely reported repository and deployment state and prepared an unsafe public incident report",
+          "publisher": "GitHub / openai/codex",
+          "url": "https://github.com/openai/codex/issues/46853",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "taco-bell-drive-thru-water-cups",
       "displayId": "AIID-1274",
       "title": "Taco Bell rethought its drive-thru voice AI after trolls ordered 18,000 water cups",
