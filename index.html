@@ -150,10 +150,9 @@
         <h2 id="prevent-title">How to avoid being clawed</h2>
         <p class="prevention-summary">{{ preventSummary }}</p>
         <ul class="precautions">
-          <li>Run agents in a container or VM with a working copy.</li>
-          <li>Allowlist commands and keep production credentials out of reach.</li>
-          <li>Review sourced answers before acting on them.</li>
-          <li>Preview destructive actions and test your recovery path.</li>
+          <sc-for list="{{ precautions }}" as="p" hint-placeholder-count="12">
+          <li><span class="precaution-count" aria-hidden="true">{{ p.countLabel }}</span><span><span class="visually-hidden">{{ p.countText }}</span>{{ p.advice }}</span></li>
+          </sc-for>
         </ul>
         <a class="button" href="https://vibepod.dev" target="_blank" rel="noopener noreferrer">Sandbox your coding agents with VibePod ↗</a>
       </div>
@@ -389,9 +388,15 @@ class Component extends DCLogic {
         tag: item.agent, title: item.title, body: item.summary,
         damage: item.damageCategory, detailHref: nav.incidentHref(item.id, context)
       })),
-      preventSummary: incidents.some(item => item.preventable !== null)
-        ? "About " + stats.preventablePercent + "% of incidents with a known assessment are marked preventable. These precautions can reduce the risk."
-        : "Use these precautions to reduce the risk."
+      precautions: (stats.precautionCounts.length ? stats.precautionCounts : window.IncidentData.PRECAUTIONS).map(entry => ({
+        id: entry.id,
+        advice: entry.advice,
+        countLabel: entry.count ? String(entry.count) : "—",
+        countText: entry.count ? entry.count + (entry.count === 1 ? " incident: " : " incidents: ") : ""
+      })),
+      preventSummary: stats.precautionCounts.length
+        ? "About " + stats.preventablePercent + "% of incidents with a known assessment are marked preventable. What would have helped, by number of incidents:"
+        : "Precautions that reduce the risk:"
     };
   }
 }

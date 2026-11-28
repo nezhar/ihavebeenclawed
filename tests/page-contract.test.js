@@ -72,7 +72,11 @@ test('prevention, reporting and data notes are always visible rather than collap
   assert.match(html, /<section class="container secondary-section" id="prevent" aria-labelledby="prevent-title">/);
   assert.match(html, /<h2 id="prevent-title">How to avoid being clawed<\/h2>/);
   assert.ok(html.indexOf('id="hall"') < html.indexOf('id="prevent"') && html.indexOf('id="prevent"') < html.indexOf('id="submit"'));
-  assert.equal(html.match(/<ul class="precautions">([\s\S]*?)<\/ul>/)[1].split('<li>').length - 1, 4);
+  const precautionList = html.match(/<ul class="precautions">([\s\S]*?)<\/ul>/)[1];
+  assert.match(precautionList, /<sc-for list="{{ precautions }}" as="p" hint-placeholder-count="12">/);
+  assert.match(precautionList, /{{ p\.countLabel }}/);
+  assert.match(precautionList, /{{ p\.advice }}/);
+  assert.doesNotMatch(precautionList, /Run agents in a container or VM/);
   assert.match(html, /<figcaption class="prevention-caption">Illustrative artwork\.<\/figcaption>/);
   assert.match(html, /<h3 id="report-title">What makes a useful report\?<\/h3>/);
   // The footer links to #data.

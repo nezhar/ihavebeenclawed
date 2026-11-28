@@ -131,10 +131,11 @@ button, a, h1, h2, h3, p, dd { overflow-wrap: anywhere; }
 .prevention-copy { padding: 36px 40px; display: flex; flex-direction: column; align-items: start; }
 .prevention-copy h2 { font-size: clamp(25px, 2.6vw, 32px); font-weight: 600; letter-spacing: -0.025em; margin: 14px 0 12px; }
 .prevention-summary { color: var(--muted); font-size: 17px; }
-.precautions { list-style: none; counter-reset: precaution; width: 100%; margin: 24px 0 28px; padding: 0; }
-.precautions li { counter-increment: precaution; display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: baseline; padding: 13px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.precautions { list-style: none; width: 100%; margin: 24px 0 28px; padding: 0; }
+.precautions li { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
 .precautions li:last-child { border-bottom: 1px solid var(--line); }
-.precautions li::before { content: counter(precaution, decimal-leading-zero); font: 12px 'IBM Plex Mono', monospace; color: var(--accent); }
+.precaution-count { font: 12px 'IBM Plex Mono', monospace; color: var(--accent); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .info-card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 28px; }
 .info-card h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; margin-top: 10px; }
