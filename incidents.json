@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-28",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -2938,6 +2938,33 @@
           "sourceType": "researcher disclosure",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20261020175023/https://adnanthekhan.com/posts/clinejection/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "cline-session-restore-ignored-textures-15023",
+      "displayId": "CLINE-15023",
+      "title": "A Cline session restore deleted a gitignored folder of original game textures",
+      "originalTitle": "session.restore permanently deletes gitignored folders — silent data loss",
+      "summary": "A Cline user reported that restoring a session from the desktop app permanently deleted a folder of original game textures that was listed in .gitignore and had never been part of any checkpoint.",
+      "details": "The issue was filed 12 October 2026 and dates the deletion to 00:12 local time that day, in a timeline the reporter attributes to the hub daemon log, the git reflog and NTFS timestamps. It names Cline CLI 3.0.49 on Windows with desktop app 0.0.45, flagged as a beta; the model field says probably Step 5 Preview, while the timeline names the Gemini provider. Approval settings are not stated. The session, created about an hour earlier, had failed on quota without executing a tool call. The user then triggered a session restore: the reflog shows a reset to HEAD and a Cline checkpoint restore, and three seconds later the folder textures_sorted/original was gone. It had been in .gitignore since the repository was initialised, was never committed, and appears in none of the four checkpoint pathspec files. With the Recycle Bin empty and no shadow copies, the reporter calls the original texture sources unrecoverable. No maintainer has replied; the open thread holds a tracker link and one commenter promoting a third-party tool. Log lines are quoted, not attached, the folder's size is not given, and the reproduction steps are unconfirmed.",
+      "date": "2026-10-12",
+      "agent": "Cline",
+      "agentVersion": "3.0.49",
+      "damageCategory": "data loss",
+      "severity": 5,
+      "preventable": false,
+      "lesson": "A rewind built on git can remove files that git was told to ignore: keep irreplaceable ignored assets backed up outside the workspace before trusting any restore button.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "session.restore permanently deletes gitignored folders — silent data loss",
+          "publisher": "GitHub / cline/cline",
+          "url": "https://github.com/cline/cline/issues/15023",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
         }
       ],
       "featured": false,
