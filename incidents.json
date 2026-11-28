@@ -522,6 +522,39 @@
       "image": "assets/images/cat-usb-drive.png"
     },
     {
+      "id": "brandefense-open-file-servers-agent-sessions",
+      "displayId": "ODIN-MONOGRAPH-10",
+      "title": "112 open file servers exposed AI agent folders, and 100 held real sessions, keys and tokens",
+      "originalTitle": "When AI Agents Leak Their Own Memory: 112 Exposed Session Servers",
+      "summary": "Brandefense's Odin Research reports finding 112 servers that published the hidden folders of five AI agents over plain HTTP without a password; 100 held real user files, including full conversations, API keys, cloud tokens and bot tokens.",
+      "details": "Brandefense's Odin Research published the report and a short version on 19 November 2026; the findings come from a two-week observation window ending 18 November. The five agents are Claude Code, OpenAI Codex CLI, Cursor, OpenClaw and Hermes Agent. Each writes transcripts, context summaries, shell output, credential files and backups to a hidden folder in the home directory; the owners, mostly on rented Linux servers, then ran an ad-hoc file server or switched on directory listing from that home folder, most often on port 8080. Excluding bundled examples, the folders held 3,145 secret and session matches, led by 919 AI model keys and including 111 GitHub tokens and 327 Telegram or Discord bot tokens. Twenty-six servers ran two or three agents, often with the same key copied between them. The exposure step was the owners', not the agents': the report says no AI vendor was breached and treats all 112 owners as users who exposed their own data. Matches are not confirmed leaks, credential validity was not tested, ownership is unconfirmed and hosts stay anonymous. The pages do not say whether anyone else downloaded the files or whether owners were notified. Brandefense sells exposure-monitoring products.",
+      "date": "2026-11-18",
+      "agent": "Multiple AI tools",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": true,
+      "lesson": "An agent's hidden folder is a secret store, transcripts, summaries and backups included: never serve a home directory, bind ad-hoc file servers to loopback, and wipe agent folders when rotating a key.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "When AI Agents Leak Their Own Memory: 112 Exposed Session Servers",
+          "publisher": "Brandefense",
+          "url": "https://brandefense.io/odin-research/reports/when-ai-agents-leak-their-own-memory/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-11-28"
+        },
+        {
+          "title": "AI Coding Agents Are Leaking Keys Through Open File Servers",
+          "publisher": "Brandefense",
+          "url": "https://brandefense.io/odin-research/blog/ai-coding-agents-are-leaking-keys-through-open-file-servers/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "enrichlead-cursor-security-shutdown",
       "displayId": "ENRICH-2025",
       "title": "A Cursor-built SaaS reportedly suffered abuse and shut down",
