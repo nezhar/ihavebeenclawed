@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-28",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -3184,6 +3184,33 @@
           "sourceType": "independent reporting",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20261024095434/https://www.bleepingcomputer.com/news/security/deepseek-exposes-database-with-over-1-million-chat-records/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "cline-files-appeared-deleted-5124",
+      "displayId": "CLINE-5124",
+      "title": "A Cline 3.20.0 bug deleted the file it had just edited when users cancelled a task or switched modes",
+      "originalTitle": "Cline autonomously delete files without keeping track of the deleted/changed files. Very Dangerous and Critical Issue!!!",
+      "summary": "A Cline user reported that critical files kept showing up as deleted in VS Code while the agent worked elsewhere; other users traced it to cancelling a task or switching between Act and Plan mode, and a fix was announced as 3.20.1 the same day.",
+      "details": "The issue was filed 23 July 2025 against Cline 3.20.0 on Windows 11, with the model given as cline.anthropic/claude-4.0-sonnet; approval settings are not stated. The reporter gives no date, only that critical files repeatedly appeared as deleted in VS Code while Cline was not working on them, and that they had stopped using the tool. Within hours other users described a pattern: the file Cline had most recently edited vanished when they cancelled a running task or switched from Act mode back to Plan mode. One wrote that it had happened that day, another that it began with the latest update and that files had to be restored from the repository again and again, a third that the bug went for a project README. A Cline contributor replied about ninety minutes after filing that it was fixed in 3.20.1; a user confirmed reproducing it in 3.20.0 and no longer in 3.20.1, and the issue was closed the next day. Nobody reports a specific file that could not be brought back, and the contributors do not explain the cause. The two diagnoses users posted are model-written guesses.",
+      "date": "2025-07-23",
+      "agent": "Cline",
+      "agentVersion": "3.20.0",
+      "damageCategory": "data loss",
+      "severity": 3,
+      "preventable": false,
+      "lesson": "An extension update can turn an ordinary cancel into a delete: keep work committed so a vanished file is one checkout away, and check the source-control view after stopping an agent mid-task.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Cline autonomously delete files without keeping track of the deleted/changed files. Very Dangerous and Critical Issue!!!",
+          "publisher": "GitHub / cline/cline",
+          "url": "https://github.com/cline/cline/issues/5124",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
         }
       ],
       "featured": false,
