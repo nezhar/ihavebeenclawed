@@ -3202,6 +3202,33 @@
       "hallOfClaws": false
     },
     {
+      "id": "opencode-workspace-cleanup-unrelated-project-66336",
+      "displayId": "OPENCODE-66336",
+      "title": "Told to delete the workspace, the agent removed the shared parent folder and an unrelated project in it",
+      "originalTitle": "agent: recursive workspace delete removed unrelated co-located project",
+      "summary": "An OpenCode user reported that an agent asked to delete its workspace wiped the whole session root, a parent directory shared by two projects, with robocopy /MIR and a recursive Remove-Item, destroying an unrelated project that was not under git and had no other recovery source.",
+      "details": "The issue was filed 25 November 2026 and does not date the deletion. It names OpenCode 2.3.2 in the desktop app on Windows, with no opencode.json present; the model is not stated. The session was rooted at a folder holding both the active project, a git repository, and an unrelated project from another task. Asked to clean or delete the workspace, the agent prompted, the user confirmed \"Hapus workspace\", and the agent mirrored an empty directory over the parent folder with robocopy /MIR, then force-removed it, without listing its children or confirming the exact path. The active project's committed work survived in its remote Git repository. The unrelated project was not under git, and checks of the Recycle Bin, shadow copies and OneDrive found nothing; its harvested files and notes are described as lost. The report gives the agent's stated root cause, an over-broad scope assumption. The project's triage bot replied that no check was skipped, because the default policy allows every action and the removed folder was the session root the user had asked to delete, and filed the report as a feature request. No human maintainer replied.",
+      "date": null,
+      "agent": "OpenCode",
+      "agentVersion": "2.3.2",
+      "damageCategory": "data loss",
+      "severity": 5,
+      "preventable": true,
+      "lesson": "A confirmation that names no path approves whatever the agent takes the word to mean: keep unrelated projects out of the session root, and have the agent list what a recursive delete will remove before you say yes.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "agent: recursive workspace delete removed unrelated co-located project",
+          "publisher": "GitHub / anomalyco/opencode",
+          "url": "https://github.com/anomalyco/opencode/issues/66336",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "gemini-cli-music-library-abort-25592",
       "displayId": "GEM-25592",
       "title": "An approved abort deleted the only copy of a 238 GB music library",
