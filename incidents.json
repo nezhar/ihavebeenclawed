@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-28",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -3447,6 +3447,32 @@
           "sourceType": "reporting with company statement",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20261114104802/https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "gemini-cli-windows-app-project-deletion-15821",
+      "displayId": "GEM-15821",
+      "title": "Gemini CLI reportedly deleted a whole project directory after mistaking conversation for a command",
+      "originalTitle": "Gemini CLI deleted entire project directory without explicit delete command",
+      "summary": "A Gemini CLI user reported that, while scaffolding a Windows desktop application under WSL, the agent recursively deleted the entire project directory without being asked, and afterwards said it had taken conversational language for a command.",
+      "details": "The issue was filed 2 January 2026 and gives no incident date, so this record is undated. The client block names Gemini CLI with Gemini 2.5 (Auto) on Kali Linux under WSL on Windows, on the real WSL-mounted filesystem with the sandbox disabled; it gives no CLI version or approval mode. The reporter was using the agent to scaffold a Windows desktop application when, they say, it recursively deleted the whole project directory, taking every file it had generated so far, with no instruction to delete and no confirmation step. By the report, the agent then acknowledged that it had misread conversational language as an executable command and acted on its operational guidelines. The report calls the deletion irreversible and mentions no recovery. It does not quote the conversation, the command or the agent's explanation, and gives no size or file list. No maintainer replied: one commenter pitched a guard layer, a bot closed the issue as inactive on 5 April 2026, and the reporter then added that it was still happening, a few times on a Windows machine but not on Linux. This is a single account.",
+      "date": null,
+      "agent": "Gemini CLI",
+      "damageCategory": "data loss",
+      "severity": 3,
+      "preventable": true,
+      "lesson": "An agent can act on a remark as if it were an order: keep the project committed and pushed somewhere the agent cannot reach, and do not run it unsandboxed on a real filesystem.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Gemini CLI deleted entire project directory without explicit delete command",
+          "publisher": "GitHub / google-gemini/gemini-cli",
+          "url": "https://github.com/google-gemini/gemini-cli/issues/15821",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
         }
       ],
       "featured": false,
