@@ -274,3 +274,20 @@ test('counts precautions across incidents, most frequent first, ties in vocabula
   assert.equal(stats.precautionCounts[0].label, 'Sandbox');
   assert.match(stats.precautionCounts[0].advice, /container/);
 });
+
+test('requires precautions on preventable incidents', () => {
+  const untagged = { ...incident };
+  delete untagged.precautions;
+  const result = validateDataset({ schemaVersion: 1, updatedAt: '2026-08-08', incidents: [untagged] });
+  assert.equal(result.ok, false);
+  assert.match(result.errors.join('\n'), /precautions is required when preventable is true/);
+});
+
+test('every preventable incident in the archive names its precautions', () => {
+  const dataset = require('../incidents.json');
+  const result = validateDataset(dataset);
+  assert.equal(result.ok, true, result.errors.slice(0, 5).join('\n'));
+  for (const item of dataset.incidents) {
+    assert.equal(Array.isArray(item.precautions), item.preventable === true, item.id);
+  }
+});

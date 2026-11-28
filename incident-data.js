@@ -116,6 +116,8 @@
             if (!PRECAUTION_IDS.has(id)) errors.push(`${at}.precautions has an unsupported entry: ${String(id)}`);
           }
         }
+      } else if (item.preventable === true) {
+        errors.push(`${at}.precautions is required when preventable is true`);
       }
       if (!EVIDENCE_LEVELS.has(item.evidenceLevel)) {
         errors.push(`${at}.evidenceLevel is unsupported`);
