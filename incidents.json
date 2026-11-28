@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-28",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -3603,6 +3603,33 @@
           "sourceType": "independent reporting",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20260409163843/https://arstechnica.com/information-technology/2023/08/ai-powered-grocery-bot-suggests-recipe-for-toxic-gas-poison-bread-sandwich/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "roo-code-checkpoint-restore-codebase-loss-6209",
+      "displayId": "ROO-6209",
+      "title": "Restoring Roo Code's initial checkpoint deleted almost the whole codebase",
+      "originalTitle": "Critical Issue with Checkpoint restore",
+      "summary": "A Roo Code user reported that clicking restore on the initial checkpoint deleted almost their entire codebase, and that restoring other checkpoints did not bring it back.",
+      "details": "The issue was filed 25 July 2025 and does not say when the loss occurred, so this record is undated. It names Roo Code 3.23.19 with Google Gemini (gemini-2.5) and does not state the platform or approval settings. The reporter had been working with the Copilot agent, then moved to Roo Code and clicked restore on the initial checkpoint; almost the whole codebase was deleted. Restoring other Roo checkpoints, including one from another day, brought nothing back. A restore through Cline brought code back, though without the many changes made since, and restoring in Roo then deleted nearly everything again. An account shown as ghost, which a maintainer addressed as roomote-agent, attributed the loss to the restore running git clean -d -f, which removes all untracked files, and opened a pull request. A Roo Code member then asked for one limited to removing git clean and git reset --hard, opened as #6297. The thread does not show either being merged or the reporter getting the work back. The issue was closed on 22 September 2025; in October two more users reported restores wiping their code, one including gitignored files.",
+      "date": null,
+      "agent": "Roo Code",
+      "agentVersion": "3.23.19",
+      "damageCategory": "data loss",
+      "severity": 4,
+      "preventable": null,
+      "lesson": "A restore button is a destructive git operation behind a friendly label: commit your work to your own repository before using an agent's checkpoint restore, because its snapshot may not hold what you expect.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Critical Issue with Checkpoint restore",
+          "publisher": "GitHub / RooCodeInc/Roo-Code",
+          "url": "https://github.com/RooCodeInc/Roo-Code/issues/6209",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
         }
       ],
       "featured": false,
