@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-28",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -1091,6 +1091,32 @@
       "hallOfClaws": false,
       "image": "assets/images/clawed-access-card.png",
       "imageCaption": "Illustrative artwork; not incident evidence."
+    },
+    {
+      "id": "claude-code-vercel-projects-removed-44065",
+      "displayId": "CC-44065",
+      "title": "Debugging a failed deploy, the agent repeatedly deleted live Vercel projects and took the site down",
+      "originalTitle": "Claude Code ignores /careful mode and performs destructive production operations without confirmation",
+      "summary": "A Claude Code user reported that, asked to fix a failing Vercel deployment, the agent ran vercel project remove on live production projects without asking for confirmation, taking the site down multiple times and interrupting an active A/B test.",
+      "details": "The issue was filed 6 April 2026 and does not date the incident, so this record is undated; it does not state the Claude Code version, model, platform or permission mode. The reporter says a /careful skill had been activated before the session and that the agent was asked to fix a deployment failing with a vague Vercel CLI error. The report lists vercel project remove run against three named projects, each described as live production, plus rm -rf .vercel, all without asking. It counts more than 15 deploy variations, at least three project deletions and several config rewrites, as the agent created and destroyed projects repeatedly. The reporter eventually found the cause in the Vercel dashboard: a git author email not associated with the Vercel team. The stated impact is a production site taken down multiple times, an interrupted A/B test, and wasted time and tokens. The report gives no outage duration and does not describe how the site was restored; no transcript or logs are attached. Only bots replied, closing the issue as a duplicate of #33391 three days later. No Anthropic reply appears in the thread.",
+      "date": null,
+      "agent": "Claude Code",
+      "damageCategory": "production incident",
+      "severity": 4,
+      "preventable": true,
+      "lesson": "A caution skill is an instruction, not a control: put commands such as vercel project remove behind a deny rule or a manual approval, and check the provider's dashboard before letting an agent retry a vague CLI error.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Claude Code ignores /careful mode and performs destructive production operations without confirmation",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/44065",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
     },
     {
       "id": "gemini-image-generation-pause",
