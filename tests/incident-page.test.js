@@ -103,3 +103,19 @@ test('document title follows the load state', async () => {
   await failed.instance.loadIncident();
   assert.equal(failed.document.title, 'Incident unavailable — ihavebeenclawed');
 });
+
+test('preventable incidents list their precautions by label, others omit the row', async () => {
+  const tagged = dataset.incidents.find((item) => item.preventable === true);
+  const untagged = dataset.incidents.find((item) => item.preventable !== true);
+  const first = component('?id=' + tagged.id);
+  await first.instance.loadIncident();
+  const view = first.instance.renderVals();
+  assert.equal(view.incident.hasPrecautions, true);
+  assert.deepEqual(Array.from(view.incident.precautionLabels, (entry) => entry.id), tagged.precautions);
+  for (const entry of Array.from(view.incident.precautionLabels)) {
+    assert.equal(entry.label, data.PRECAUTIONS.find((candidate) => candidate.id === entry.id).label);
+  }
+  const second = component('?id=' + untagged.id);
+  await second.instance.loadIncident();
+  assert.equal(second.instance.renderVals().incident.hasPrecautions, false);
+});
