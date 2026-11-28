@@ -100,7 +100,7 @@
       "damageCategory": "production incident",
       "severity": 3,
       "preventable": true,
-      "lesson": "A cluster credential cannot tell a resize from a delete: give infrastructure agents git access and a reviewed pull request, and keep kubectl on production for humans.",
+      "lesson": "A broad cluster credential allows a delete as readily as a resize: give infrastructure agents git access and a reviewed pull request, or a role limited to the verbs the task needs, and keep full kubectl on production for humans.",
       "evidenceLevel": "reported",
       "sources": [
         {
