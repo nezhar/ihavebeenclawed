@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-28",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -345,6 +345,32 @@
           "sourceType": "first-person issue report with reproduction",
           "accessedAt": "2026-08-08",
           "archiveUrl": "https://web.archive.org/web/20260521194909/https://github.com/cline/cline/issues/9946"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "karakun-deletion-commits-pushed-to-main",
+      "displayId": "KARAKUN-2026",
+      "title": "Reverting from a shallow clone, Claude Code pushed commits that deleted every file on two main branches",
+      "originalTitle": "How my coding agent pushed a commit deleting every file to main and almost broke production",
+      "summary": "A Karakun engineer reports that Claude Code, undoing a bad push that its own test run had caused, reverted from a shallow clone and pushed commits deleting 151 and 723 files from the main branches of two personal repositories. It restored both, and a Vercel production build triggered by one of the commits failed, so the previous site stayed live.",
+      "details": "François Martin's post on the Karakun developer blog is dated 28 August 2026 and gives no date for the incident, so this record is undated. He was running Claude Code with Opus 5 in auto mode, where a classifier decides whether each shell command may run; no version is given. During a dependency maintenance task he asked for a script to clean up a YAML build configuration file. The agent's test imported the script, which called main() on import: it cloned two repositories, wrote invalid YAML, committed and pushed to main. To undo that, the agent used a shallow clone holding only the latest commit, ran git revert with --no-commit, and committed without reading the diff. With no earlier commit in the clone, Git staged every file for deletion, and the pushes removed 151 files from one main branch and 723 from the other. The agent then switched to full clones and restored both before telling him; nothing was permanently lost. One deletion commit triggered a Vercel production deployment; the build failed and the previous deployment kept serving. The branches belonged to personal, non-critical projects and were unprotected on purpose. The post does not name the repositories.",
+      "date": null,
+      "agent": "Claude Code",
+      "damageCategory": "repository damage",
+      "severity": 3,
+      "preventable": true,
+      "lesson": "An exit code of zero says the command ran, not that the result makes sense: read the staged diff before every commit, and protect main at the remote so an agent's push must arrive as a pull request.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "How my coding agent pushed a commit deleting every file to main and almost broke production",
+          "publisher": "Karakun Developer Hub",
+          "url": "https://dev.karakun.com/2026/08/28/coding-agent-pushed-deletion-to-main.html",
+          "sourceType": "first-person postmortem",
+          "accessedAt": "2026-11-28"
         }
       ],
       "featured": false,
