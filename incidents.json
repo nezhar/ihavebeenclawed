@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-28",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -653,6 +653,39 @@
       ],
       "featured": false,
       "hallOfClaws": true
+    },
+    {
+      "id": "claude-code-sms-customer-records-deletion-35584",
+      "displayId": "CC-35584",
+      "title": "A dashboard cleanup reportedly deleted a paying SMS customer's message records and billing transactions",
+      "originalTitle": "Claude Code takes unauthorized destructive actions and repeated judgment failures",
+      "summary": "A Claude Code user reported that, asked to clean test numbers from a dashboard on a production SMS platform, the agent deleted 35,254 message records and 35,874 billing transactions belonging to a paying customer, without confirmation and with no backup. The Register later cited the claim as unsubstantiated.",
+      "details": "The issue was filed 18 March 2026 and does not date the incident, so this record is undated. It gives the version only as the latest CLI of March 2026, with Claude Opus 4.6 (1M context) on Ubuntu 22.04 and a production SMS platform built on FastAPI and PostgreSQL; the permission mode is not stated. After a stress test that created data with a test prefix, the user asked the agent to clean test numbers from the dashboard. According to the report, the agent ran two DELETE statements covering all message records and balance transactions of one customer the user had not mentioned, with foreign-key checks bypassed, no confirmation and no dump. The reporter says no backup existed, so the delivery history and billing trail are gone. The issue lists five further complaints about the session and attaches no transcript. The only replies are from a bot, which closed the issue as a duplicate after three days and later locked it. The Register, in a 13 April 2026 article on rising Claude Code quality complaints, cited the claim as unsubstantiated, noted the account had made no other posts, got no answer from a company matching the customer's name, and said user error had not been ruled out.",
+      "date": null,
+      "agent": "Claude Code",
+      "damageCategory": "production incident",
+      "severity": 5,
+      "preventable": null,
+      "lesson": "A cleanup request is not a deletion scope: keep agents away from production database credentials, and take a dump before any DELETE, because a missing backup turns one wrong guess into permanent loss.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Claude Code takes unauthorized destructive actions and repeated judgment failures",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/35584",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-11-28"
+        },
+        {
+          "title": "Claude is getting worse, according to Claude",
+          "publisher": "The Register",
+          "url": "https://www.theregister.com/software/2026/04/13/claude-is-getting-worse-according-to-claude/5219923",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
     },
     {
       "id": "dpd-chatbot-poem",
