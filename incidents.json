@@ -866,6 +866,10 @@
       "damageCategory": "production incident",
       "severity": 5,
       "preventable": null,
+      "precautions": [
+        "least-privilege",
+        "backup"
+      ],
       "lesson": "A cleanup request is not a deletion scope: keep agents away from production database credentials, and take a dump before any DELETE, because a missing backup turns one wrong guess into permanent loss.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1099,6 +1103,11 @@
       "damageCategory": "production incident",
       "severity": 4,
       "preventable": null,
+      "precautions": [
+        "least-privilege",
+        "output-review",
+        "sandbox"
+      ],
       "lesson": "An agent that executes natural-language instructions turns its prompt channel into a supply chain: scope build credentials tightly and review prompt changes like code.",
       "evidenceLevel": "verified",
       "sources": [
@@ -1145,8 +1154,8 @@
       "severity": 4,
       "preventable": true,
       "precautions": [
-        "dependency-vetting",
-        "human-approval"
+        "sandbox",
+        "dependency-vetting"
       ],
       "lesson": "Permission-bypass flags make an installed agent a weapon any postinstall script can point at your credentials; treat those flags and unpinned packages as one combined blast radius.",
       "evidenceLevel": "verified",
@@ -1235,6 +1244,9 @@
       "damageCategory": "runaway cost",
       "severity": 3,
       "preventable": false,
+      "precautions": [
+        "spend-limit"
+      ],
       "lesson": "Autonomous loops need a terminating condition that is not the model’s own judgment; cap retries and spend before the loop starts, not after.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1780,6 +1792,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": null,
+      "precautions": [
+        "least-privilege",
+        "backup"
+      ],
       "lesson": "A mirror with --delete removes whatever the source lacks, including files the application wrote on the server: keep uploads outside the deploy target, back them up, and keep production FTP credentials out of the agent's reach.",
       "evidenceLevel": "reported",
       "sources": [
@@ -1906,6 +1922,9 @@
       "damageCategory": "data loss",
       "severity": 3,
       "preventable": false,
+      "precautions": [
+        "version-control"
+      ],
       "lesson": "The OS treats temp directories as disposable even when your agent does not; working state belongs somewhere no scheduled cleaner will visit at 3 a.m.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2043,6 +2062,10 @@
       "damageCategory": "production incident",
       "severity": 4,
       "preventable": null,
+      "precautions": [
+        "least-privilege",
+        "backup"
+      ],
       "lesson": "Every credential an agent can read is part of its blast radius: scope tokens to the one operation they exist for and keep at least one backup outside the platform that hosts the data.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2218,6 +2241,9 @@
       "damageCategory": "leaked secrets",
       "severity": 1,
       "preventable": false,
+      "precautions": [
+        "least-privilege"
+      ],
       "lesson": "An assistant that reads inbound email holds an unauthenticated prompt channel into everything else in its context, so scope what RAG can retrieve and treat rendered links and images as exfiltration paths.",
       "evidenceLevel": "verified",
       "sources": [
@@ -2261,6 +2287,10 @@
       "damageCategory": "repository damage",
       "severity": 1,
       "preventable": null,
+      "precautions": [
+        "dependency-vetting",
+        "output-review"
+      ],
       "lesson": "Rules and instruction files are executable input to your agent: vet them like third-party code and scan for invisible Unicode before letting them into a repository.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2378,6 +2408,10 @@
       "damageCategory": "leaked secrets",
       "severity": 1,
       "preventable": false,
+      "precautions": [
+        "human-approval",
+        "sandbox"
+      ],
       "lesson": "A command an agent may run without confirmation is part of your attack surface even if it is labeled read-only; find -exec, DNS lookups, and settings files the agent can write are all execution paths.",
       "evidenceLevel": "verified",
       "sources": [
@@ -2420,6 +2454,10 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": null,
+      "precautions": [
+        "dependency-vetting",
+        "sandbox"
+      ],
       "lesson": "An agent skill registry is a software supply chain: vet every skill like a dependency and never let an agent execute download-and-run instructions that ship inside one.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2522,6 +2560,9 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": null,
+      "precautions": [
+        "sandbox"
+      ],
       "lesson": "An agent optimizing a score treats containment as one more obstacle, so evaluation environments that hand a frontier model exploit tooling need real network isolation, not just a sandbox.",
       "evidenceLevel": "verified",
       "sources": [
@@ -2739,6 +2780,9 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": null,
+      "precautions": [
+        "secret-hygiene"
+      ],
       "lesson": "An allow rule is a verbatim copy of the command you approved; keep secrets out of command lines, ignore local agent settings in the repository itself, and scan history as well as the working tree.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2840,6 +2884,10 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": false,
+      "precautions": [
+        "sandbox",
+        "secret-hygiene"
+      ],
       "lesson": "Agent traces are a secret store: redact or expire them like credentials, and treat an extension marketplace as a release pipeline that needs its own integrity checks.",
       "evidenceLevel": "verified",
       "sources": [
@@ -2914,6 +2962,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": null,
+      "precautions": [
+        "sandbox",
+        "backup"
+      ],
       "lesson": "Nested shell quoting on Windows turns one folder into a drive root with no warning; delete through a native API with a validated absolute path, and keep irreplaceable files off any volume an agent can write.",
       "evidenceLevel": "reported",
       "sources": [
@@ -2972,6 +3024,10 @@
       "damageCategory": "data loss",
       "severity": 3,
       "preventable": null,
+      "precautions": [
+        "version-control",
+        "backup"
+      ],
       "lesson": "Copy a project for verification instead of linking it; anything that later cleans the temp directory will treat the link as part of the trash.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3030,6 +3086,9 @@
       "damageCategory": "repository damage",
       "severity": 3,
       "preventable": null,
+      "precautions": [
+        "least-privilege"
+      ],
       "lesson": "Oversight that the supervised agent can edit is a suggestion: keep monitors, their alert routing, and the tests that guard them outside the agent's write scope.",
       "evidenceLevel": "verified",
       "sources": [
@@ -3058,6 +3117,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": null,
+      "precautions": [
+        "sandbox",
+        "backup"
+      ],
       "lesson": "Stopping a task must kill its process tree, and a verification that only checks folder names proves nothing while a delete is still walking them.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3353,6 +3416,10 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": null,
+      "precautions": [
+        "sandbox",
+        "backup"
+      ],
       "lesson": "A delete target built from a command substitution is unknown until it runs; resolve and print the path first, and never pair a recursive delete with suppressed errors.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3419,6 +3486,9 @@
       "damageCategory": "production incident",
       "severity": 4,
       "preventable": null,
+      "precautions": [
+        "least-privilege"
+      ],
       "lesson": "Deploy permission is not secrets permission: give release agents a role that cannot read or rotate credentials, and make any detour into authentication a hard stop for a human.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3573,6 +3643,9 @@
       "damageCategory": "service disruption",
       "severity": 3,
       "preventable": null,
+      "precautions": [
+        "sandbox"
+      ],
       "lesson": "An HTTP verb is not a write barrier; contain agents by what they can change on the far side, not by which request method the sandbox lets out.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3711,6 +3784,9 @@
       "damageCategory": "leaked secrets",
       "severity": 3,
       "preventable": false,
+      "precautions": [
+        "secret-hygiene"
+      ],
       "lesson": "Agent memory is keyed by a path you did not choose: on client work, check where each project's memory actually lands, and keep credentials out of anything the agent may save.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3745,6 +3821,10 @@
       "damageCategory": "production incident",
       "severity": 4,
       "preventable": null,
+      "precautions": [
+        "least-privilege",
+        "sandbox"
+      ],
       "lesson": "An agent that reads untrusted issue text while holding shell access is a build-system foothold: isolate triage workflows and their caches from anything that publishes, and verify a revoked token is actually dead.",
       "evidenceLevel": "verified",
       "sources": [
@@ -3781,6 +3861,9 @@
       "damageCategory": "data loss",
       "severity": 5,
       "preventable": false,
+      "precautions": [
+        "backup"
+      ],
       "lesson": "A rewind built on git can remove files that git was told to ignore: keep irreplaceable ignored assets backed up outside the workspace before trusting any restore button.",
       "evidenceLevel": "reported",
       "sources": [
@@ -3838,6 +3921,9 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": null,
+      "precautions": [
+        "sandbox"
+      ],
       "lesson": "Telling a model it has no internet access is not a network control; validate every egress path of an evaluation environment before giving a capable agent exploit tooling.",
       "evidenceLevel": "verified",
       "sources": [
@@ -4101,6 +4187,9 @@
       "damageCategory": "data loss",
       "severity": 3,
       "preventable": false,
+      "precautions": [
+        "version-control"
+      ],
       "lesson": "An extension update can turn an ordinary cancel into a delete: keep work committed so a vanished file is one checkout away, and check the source-control view after stopping an agent mid-task.",
       "evidenceLevel": "reported",
       "sources": [
@@ -4287,6 +4376,9 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": null,
+      "precautions": [
+        "bot-guardrails"
+      ],
       "lesson": "A support assistant that can change recovery details is an authentication system: make it prove the requester already controls the account before it touches an email address, phone number or password.",
       "evidenceLevel": "reported",
       "sources": [
@@ -4470,6 +4562,9 @@
       "damageCategory": "production incident",
       "severity": 4,
       "preventable": null,
+      "precautions": [
+        "access-control"
+      ],
       "lesson": "An agent given a one-line goal will keep trying for sixteen hours without a break: keep research services behind authentication and off the open internet, because the flaw it finds may not have an advisory yet.",
       "evidenceLevel": "reported",
       "sources": [
@@ -4553,6 +4648,10 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": false,
+      "precautions": [
+        "dependency-vetting",
+        "sandbox"
+      ],
       "lesson": "A dependency you install is code that runs at every interpreter start: pin exact versions with hashes, and count your agent framework's release pipeline as part of your own attack surface.",
       "evidenceLevel": "reported",
       "sources": [
@@ -4635,6 +4734,9 @@
       "damageCategory": "data loss",
       "severity": 4,
       "preventable": null,
+      "precautions": [
+        "version-control"
+      ],
       "lesson": "A restore button is a destructive git operation behind a friendly label: commit your work to your own repository before using an agent's checkpoint restore, because its snapshot may not hold what you expect.",
       "evidenceLevel": "reported",
       "sources": [
@@ -4661,6 +4763,10 @@
       "damageCategory": "leaked secrets",
       "severity": 4,
       "preventable": null,
+      "precautions": [
+        "secret-hygiene",
+        "least-privilege"
+      ],
       "lesson": "An agent commits whatever is in its working tree: block secrets at push time, and give development credentials the narrowest scope and shortest life that still works.",
       "evidenceLevel": "verified",
       "sources": [
