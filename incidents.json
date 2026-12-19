@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -2224,6 +2224,38 @@
           "sourceType": "independent reporting",
           "accessedAt": "2026-08-22",
           "archiveUrl": "https://web.archive.org/web/20260527115530/https://fortune.com/2026/03/18/ai-coding-risks-amazon-agents-enterprise/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "claude-code-unread-helper-rmtree-project-root-112961",
+      "displayId": "CC-112961",
+      "title": "Claude Code reportedly ran a helper script it had not read, and its rmtree deleted about 3,500 project files",
+      "originalTitle": "[MODEL] Auto mode: ran an unread local script with a constructed path; script's rmtree deleted the whole project directory",
+      "summary": "A Claude Code user reported that the agent, asked to add one sentence to a LaTeX paper, chose to compare page counts and ran a helper script from the project without reading it; given a path starting with ../.., the script's cleanup step resolved to the project root and deleted roughly 3,500 files.",
+      "details": "The issue was filed 29 November 2026 and does not say when the session ran. It names Claude Code 2.1.332 in the VS Code extension with an Opus model; the title says auto mode while the form field says Accept Edits was on, and the paths quoted point to Windows. According to the report, the agent copied the pre-edit paper to a temp folder outside the project and passed that relative path to pagecheck.py, a script already in the project. The script derives a work directory from the second path segment, removes it with shutil.rmtree and copies the input in; with an argument beginning ../.. the segment was '..', so the delete landed on the project root. No prompt appeared, although the reporter's project instructions ask for confirmation before deleting files. About 3,500 files went: papers, notes, scripts and figures. The disk is an NVMe SSD with TRIM, and the reporter says undelete tools could not help. The agent noticed a missing folder, stopped, and rebuilt most text files from its session transcripts and file-history snapshots; PDFs, images and files copied in from remote servers were lost, and files written through Bash came back only in part. The issue describes the script and the error the command ended on, but attaches neither the script nor a transcript. Other users commented; no Anthropic reply appears.",
+      "date": null,
+      "agent": "Claude Code",
+      "agentVersion": "2.1.332",
+      "damageCategory": "data loss",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "backup",
+        "version-control"
+      ],
+      "lesson": "A helper script is only as safe as the argument it is handed: make its delete step refuse paths containing '..', and keep a copy of the project outside the folder the agent works in.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "[MODEL] Auto mode: ran an unread local script with a constructed path; script's rmtree deleted the whole project directory",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/112961",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261203114028/https://github.com/anthropics/claude-code/issues/112961"
         }
       ],
       "featured": false,
