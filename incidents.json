@@ -1646,11 +1646,8 @@
       "date": null,
       "agent": "Character.AI",
       "damageCategory": "leaked secrets",
-      "severity": 3,
-      "preventable": true,
-      "precautions": [
-        "release-testing"
-      ],
+      "severity": 4,
+      "preventable": false,
       "lesson": "A routine content change should not be able to alter who can see private data: keep visibility controls apart from homepage publishing, and test the change path before it reaches production.",
       "evidenceLevel": "verified",
       "sources": [
