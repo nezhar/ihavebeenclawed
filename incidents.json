@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -2945,6 +2945,37 @@
           "sourceType": "first-person issue report",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20261114155249/https://github.com/anthropics/claude-code/issues/105342"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "opencode-temp-cleanup-rmdir-g-drive-67586",
+      "displayId": "OPENCODE-67586",
+      "title": "A mis-quoted rmdir meant for a temp folder reportedly emptied a G: partition of over 200 GB of photos and projects",
+      "originalTitle": "[Windows][Critical Data Loss] Recursive Deletion Resulted in the Loss of 200+ GB of Personal and Project Data",
+      "summary": "An OpenCode user reported that the cleanup of a temporary project folder on C: ran a cmd rmdir with backslash-escaped quotes from PowerShell, which recursed from a drive root and deleted more than 200 GB from the G: partition, including years of personal photographs, with no backup.",
+      "details": "The issue was filed on 1 December 2026; the tool-call record the reporter later extracted from OpenCode's database is timestamped 15:36 UTC that day. The session data names version 2.4.3, and the model came through DeepSeek's API. The recorded PowerShell command set a variable to a VisualForge folder under the user's Temp directory on C: and passed it to cmd /c rmdir /s /q inside backslash-escaped quotes. Its output lists errors for $RECYCLE.BIN, System Volume Information and two project folders at a drive root. The record does not store the working directory, so that the root was G: is inferred. The reporter says G: held years of personal photographs and project material, that nothing reached the Recycle Bin, that some recovery attempts returned file names with zero bytes, and that no backup exists. The drop in used space from 212 GB to 1.29 GB is the agent's own statement in a screenshot, not a measurement. By the reporter's account, auto-approve was off in the app and the global configuration had no permission section. The project's triage bot answered that the version 2 default policy allows every action without a prompt, that PowerShell likely handed cmd a bare backslash, and that it found no built-in guard against recursive deletes at a drive root, then closed the issue as not planned. The only other reply links an open pull request for such a guard.",
+      "date": "2026-12-01",
+      "agent": "OpenCode",
+      "agentVersion": "2.4.3",
+      "damageCategory": "data loss",
+      "severity": 5,
+      "preventable": true,
+      "precautions": [
+        "human-approval",
+        "backup"
+      ],
+      "lesson": "A switch that stops prompts being auto-answered does nothing when the policy never raises one: add an explicit ask rule for shell commands, and keep irreplaceable photographs backed up off any drive the agent can write to.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Recursive Deletion Resulted in the Loss of 200+ GB of Personal and Project Data",
+          "publisher": "GitHub / anomalyco/opencode",
+          "url": "https://github.com/anomalyco/opencode/issues/67586",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-12-19"
         }
       ],
       "featured": false,
