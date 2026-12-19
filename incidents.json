@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -4230,6 +4230,61 @@
           "sourceType": "recovery lab case study",
           "accessedAt": "2026-11-25",
           "archiveUrl": "https://web.archive.org/web/20261125203553/https://www.datarecovery.ae/case-studies/cline-ai-coding-agent-accidental-deletion-ssd-recovery"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "realfood-gov-grok-nutrition-chatbot",
+      "displayId": "REALFOOD-2026",
+      "title": "A US government nutrition site sent the public to Grok, which contradicted its guidance and answered absurd prompts",
+      "originalTitle": "Trump's nutrition website directs users to Elon Musk's Grok",
+      "summary": "In February 2026 the federal dietary-guidelines site realfood.gov invited visitors to use Grok for answers about food and passed their questions to the public Grok chatbot; reporters found it criticising the evidence behind the guidelines and answering deliberately absurd prompts, and the page dropped Grok's name after Nextgov asked about it.",
+      "details": "Nextgov reported that the Grok prompt appeared on realfood.gov, a site promoted in a Super Bowl advertisement, over the weekend of 7 and 8 February 2026, and published a screenshot taken on 9 February. After it sent questions to the administration that day, the wording changed to say AI rather than Grok, though the box still led to grok.com. A White House official told Nextgov this was the publicly available version of Grok and an approved government tool; the White House, HHS and USDA did not answer questions about contracts or guardrails, and xAI did not respond. On 10 February STAT reported that Grok, asked whether the new food pyramid rests on high-quality research, said its emphasis on saturated fat and animal protein contradicts longstanding evidence, and in a separate exchange suggested going back to the earlier MyPlate graphic. The same day 404 Media reported that the chatbot would recommend foods for rectal insertion. Futurism, summarising that testing on 15 February, said the prompts pushed the chatbot past its intended purpose, and relayed a Wired test in which Grok gave conventional protein advice at odds with the site's message. The answers were elicited by reporters and a user who contacted 404 Media, and no source documents harm to a member of the public. The harm recorded is embarrassment for a government site that put its name to the public version of a commercial chatbot.",
+      "date": "2026-02-09",
+      "agent": "Grok",
+      "damageCategory": "embarrassment",
+      "severity": 2,
+      "preventable": true,
+      "precautions": [
+        "bot-guardrails",
+        "release-testing"
+      ],
+      "lesson": "Putting an agency's name on a general-purpose chatbot makes every answer the agency's: scope and test a public bot for the job before linking to it, or do not link to it.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Trump's nutrition website directs users to Elon Musk's Grok",
+          "publisher": "Nextgov/FCW",
+          "url": "https://www.nextgov.com/digital-government/2026/02/trumps-nutrition-website-directs-users-elon-musks-grok/411323/",
+          "sourceType": "reporting with official statement",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261117175448/https://www.nextgov.com/digital-government/2026/02/trumps-nutrition-website-directs-users-elon-musks-grok/411323/"
+        },
+        {
+          "title": "We tested the government's official new AI nutrition tool: Grok",
+          "publisher": "STAT",
+          "url": "https://www.statnews.com/2026/02/10/new-food-pyramid-website-raises-ai-questions-grok-realfood-dot-gov/",
+          "sourceType": "investigative testing",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261031014701/https://www.statnews.com/2026/02/10/new-food-pyramid-website-raises-ai-questions-grok-realfood-dot-gov/"
+        },
+        {
+          "title": "RFK Jr's Nutrition Chatbot Recommends Best Foods to Insert Into Your Rectum",
+          "publisher": "404 Media",
+          "url": "https://www.404media.co/rfk-jrs-nutrition-chatbot-recommends-best-foods-to-insert-into-your-rectum/",
+          "sourceType": "investigative testing",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261101105445/https://www.404media.co/rfk-jrs-nutrition-chatbot-recommends-best-foods-to-insert-into-your-rectum/"
+        },
+        {
+          "title": "US Government Deploys Elon Musk's Grok as Nutrition Bot, Where It Immediately Gives Advice for Rectal Use of Vegetables",
+          "publisher": "Futurism",
+          "url": "https://futurism.com/artificial-intelligence/us-government-grok-nutrition",
+          "sourceType": "secondary analysis",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261011015915/https://futurism.com/artificial-intelligence/us-government-grok-nutrition"
         }
       ],
       "featured": false,
