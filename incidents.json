@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -3803,6 +3803,60 @@
           "url": "https://github.com/anthropics/claude-code/issues/112009",
           "sourceType": "first-person issue report with reproduction",
           "accessedAt": "2026-11-25"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "ey-canada-points-of-attack-fabricated-citations",
+      "displayId": "EY-CANADA-2026",
+      "title": "EY Canada took down a cybersecurity report after GPTZero found most of its references fabricated or broken",
+      "originalTitle": "Investigation: Hallucinations in Ernst & Young Report on Loyalty Fraud",
+      "summary": "On 14 May 2026 GPTZero published a review of EY Canada's 44-page report Points of Attack, saying almost all the URLs in its reference table were broken or fake and more than half the titles matched no real source; EY removed the report from its website and said it was reviewing how it came to be published.",
+      "details": "EY Canada published Points of Attack: Uncovering Cyber Threats and Fraud in Loyalty Systems in late 2025, credited to two partners and a senior manager. GPTZero, which sells AI-detection and citation-checking tools, ran it through its Hallucination Check and says a staff member verified the results by hand. Trade coverage of its findings gives 16 of 27 references as hallucinated and a text scan rating the report 72% AI-written. The examples GPTZero lists include a McKinsey loyalty economics report that does not exist, which it traced to the sources list of an earlier fintech blog post, a Gartner document with no matching publication, and Wired, Forbes and Cisco Talos links that are broken. It also found the report giving $200 billion both as the size of the loyalty points market and as the value of unredeemed points. GPTZero says the report had been cited in an Australian newspaper article syndicated to more than 60 papers. According to the Financial Times, as relayed by International Accounting Bulletin and Going Concern, EY said it had removed the report, was reviewing the circumstances of its publication, and that the study was not connected to client work. Going Concern found it already gone by 15 May. EY's quoted statement does not say whether or how AI was used in drafting; that the text and references were AI-generated is GPTZero's finding.",
+      "date": "2026-05-14",
+      "agent": "Unidentified LLM",
+      "damageCategory": "misinformation",
+      "severity": 2,
+      "preventable": true,
+      "precautions": [
+        "output-review"
+      ],
+      "lesson": "Open every reference before a report goes out under the firm's name; an outside party with a citation checker should not be the first to do it.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Investigation: Hallucinations in Ernst & Young Report on Loyalty Fraud",
+          "publisher": "GPTZero",
+          "url": "https://gptzero.me/investigations/ey",
+          "sourceType": "independent analysis by an AI-detection vendor",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261212071732/https://gptzero.me/investigations/ey"
+        },
+        {
+          "title": "EY removes loyalty rewards study after AI hallucinations found",
+          "publisher": "International Accounting Bulletin / Yahoo Finance",
+          "url": "https://finance.yahoo.com/sectors/technology/articles/ey-removes-loyalty-rewards-study-141501503.html",
+          "sourceType": "trade-press reporting with company statement",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261212014903/https://finance.yahoo.com/sectors/technology/articles/ey-removes-loyalty-rewards-study-141501503.html"
+        },
+        {
+          "title": "EY Canada takes down study after apparent AI hallucinations",
+          "publisher": "Consulting.ca",
+          "url": "https://www.consulting.ca/news/5023/ey-canada-takes-down-study-after-apparent-ai-hallucinations",
+          "sourceType": "trade-press reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261121073144/https://www.consulting.ca/news/5023/ey-canada-takes-down-study-after-apparent-ai-hallucinations"
+        },
+        {
+          "title": "EY Gets Busted and Yeets Report Littered With AI Hallucinations",
+          "publisher": "Going Concern",
+          "url": "https://www.goingconcern.com/ey-gets-busted-and-yeets-cybersecurity-report-littered-with-ai-hallucinations/",
+          "sourceType": "trade-press reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20260720094940/https://www.goingconcern.com/ey-gets-busted-and-yeets-cybersecurity-report-littered-with-ai-hallucinations/"
         }
       ],
       "featured": false,
