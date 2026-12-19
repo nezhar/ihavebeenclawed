@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -2597,6 +2597,37 @@
           "sourceType": "expert analysis",
           "accessedAt": "2026-08-22",
           "archiveUrl": "https://web.archive.org/web/20260808060251/https://simonwillison.net/2026/Jul/22/openai-cyberattack/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "copilot-route-folder-rmdir-d-drive-166370",
+      "displayId": "GHCOMMUNITY-166370",
+      "title": "A Copilot-generated rmdir for one route folder reportedly emptied a Windows D: drive of family photos and videos",
+      "originalTitle": "Severe Data Loss Caused by GitHub Copilot – Request for Acknowledgment and Compensation",
+      "summary": "A GitHub Copilot user in VS Code reported that a cmd rmdir generated to remove an old route folder in a Next.js project deleted the contents of the D: drive, including years of family photos and videos; in October 2026 the user said the data had not been recovered and no compensation was paid.",
+      "details": "The discussion was posted on 16 July 2025 in GitHub Community and does not date the incident; its two attachments were generated the same day. The user was adding UUID routes to a Next.js 15 app. To clear a conflict with the old [id] route, Copilot produced cmd /c with rmdir /s /q on that route folder under D:\\Repositorios, the path in backslash-escaped quotes; the post says it was executed and took the whole D: drive, including over ten years of family photos and videos. Nothing in the thread explains how a command naming one project folder reached the rest of the drive. The attachments, a later narrative and a PowerShell history of recovery attempts, are not a log of the deletion and differ from the post on scale: the narrative puts the loss at about 2 GB on a 1.8 TB drive that was 95 percent free afterwards. It records no shadow copies, nothing from PhotoRec, and EaseUS detecting the files but asking for a paid licence; the post says EaseUS, at $99, brought back no photos or videos. Two community members replied and no GitHub staff answer appears. On 5 October 2026 the user wrote that the data could not be recovered and nothing was paid, answering a commenter who described a separate Copilot rm -rf on a rooted Android phone. Copilot version, model and approval settings are not stated.",
+      "date": null,
+      "agent": "GitHub Copilot",
+      "damageCategory": "data loss",
+      "severity": 5,
+      "preventable": true,
+      "precautions": [
+        "backup",
+        "human-approval"
+      ],
+      "lesson": "A backup folder on the same drive as the project is not a backup: keep irreplaceable photos off any volume an agent's terminal can reach, and read every recursive delete before it runs.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Severe Data Loss Caused by GitHub Copilot – Request for Acknowledgment and Compensation",
+          "publisher": "GitHub Community",
+          "url": "https://github.com/orgs/community/discussions/166370",
+          "sourceType": "first-person community report",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20251210110618/https://github.com/orgs/community/discussions/166370"
         }
       ],
       "featured": false,
