@@ -4552,7 +4552,7 @@
     },
     {
       "id": "ars-technica-ai-fabricated-quotes-retraction",
-      "displayId": "ARSTECHNICA-2026",
+      "displayId": "AIID-1392",
       "title": "Ars Technica retracted an article after an AI tool supplied quotes its source never said",
       "originalTitle": "Editor’s Note: Retraction of article containing fabricated quotations",
       "summary": "On 13 February 2026 Ars Technica published, and within two hours removed, an article quoting an open-source maintainer with sentences he never wrote; two days later its editor-in-chief confirmed the quotations were fabricated by an AI tool, and the reporter said a ChatGPT paraphrase had ended up in place of the source's words.",
