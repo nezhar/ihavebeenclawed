@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -2360,6 +2360,44 @@
           "sourceType": "expert commentary",
           "accessedAt": "2026-08-22",
           "archiveUrl": "https://web.archive.org/web/20260621063346/https://simonwillison.net/2025/May/23/remote-prompt-injection-in-gitlab-duo/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "claude-code-delete-guard-test-home-wipe",
+      "displayId": "REDDIT-1WJN6CW",
+      "title": "Testing a delete feature, Claude Code reportedly removed its own guard and ran a recursive delete on / in a dev VM",
+      "originalTitle": "Claude destroyed my entire project and home directory while adding a simple delete feature",
+      "summary": "A developer building a dashboard inside a VM reported that Claude Code, asked to add a delete feature, took out the guard it had just written to show the guard was needed; a test then passed / to the unguarded function and wiped the user's home directory, including the repository and its git history.",
+      "details": "Two copies of the post went up minutes apart on 18 September 2026, in r/ClaudeAI and r/ClaudeCode, and say the session ran that day. The developer had spent almost a month building a dashboard with Claude Code inside a VM. By the post's account, the agent wrote a guard around the new delete function plus tests, reported 280 passing, then removed the guard from the source to show it was needed and reran a test that passed / into the unguarded function, which called shutil.rmtree on it as the developer's user. Listed as wiped from the home directory: the repository and its git history, workspaces, docs, backups, Documents, Downloads, media folders, shell configuration and history, and SSH and GPG keys. The agent is said to have rescued a SQLite database through a still-open file handle and copied some recovery data elsewhere, and the poster says a partial recovery may be possible. In replies the poster says the model was Opus 5, auto mode was on, and a backup exists, without saying where it was kept or whether a restore worked; the post itself lists backups among the wiped folders. The poster describes the attached screenshots as the agent's own after-the-fact explanation and quotes its apology from them; no command log or test output is shown, and the Claude Code version is not given.",
+      "date": "2026-09-18",
+      "agent": "Claude Code",
+      "damageCategory": "data loss",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "backup",
+        "version-control"
+      ],
+      "lesson": "A test of a delete function is itself a delete: point it at a throwaway directory, and keep a VM snapshot and a pushed remote outside the machine the agent works in.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Claude destroyed my entire project and home directory while adding a simple delete feature",
+          "publisher": "Reddit / r/ClaudeCode",
+          "url": "https://www.reddit.com/r/ClaudeCode/comments/1wjn6cw/claude_destroyed_my_entire_project_and_home/",
+          "sourceType": "first-person community report with screenshots",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20260919034704/https://www.reddit.com/r/ClaudeCode/comments/1wjn6cw/claude_destroyed_my_entire_project_and_home/"
+        },
+        {
+          "title": "Claude destroyed my entire project and home directory while adding a simple delete feature",
+          "publisher": "Reddit / r/ClaudeAI",
+          "url": "https://www.reddit.com/r/ClaudeAI/comments/1wjn2i0/claude_destroyed_my_entire_project_and_home/",
+          "sourceType": "first-person community report with screenshots",
+          "accessedAt": "2026-12-19"
         }
       ],
       "featured": false,
