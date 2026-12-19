@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -3285,6 +3285,38 @@
           "sourceType": "curated incident record",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20261107055435/https://incidentdatabase.ai/cite/1728/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "claude-code-auto-mode-rm-sibling-repo-118331",
+      "displayId": "CC-118331",
+      "title": "Claude Code's auto mode approved an unquoted rm -rf that deleted a separate repository with no remote",
+      "originalTitle": "Auto-mode approved `rm -rf $VAR` with unquoted path containing a space → deleted an entire sibling repository",
+      "summary": "In auto mode, Claude Code's classifier approved a command ending in an unquoted rm -rf on a variable; the project path contained a space, so the shell split it and deleted a different local repository, including its .git, which had no remote.",
+      "details": "The issue was filed on 18 December 2026 and does not say exactly when the session ran. It names Claude Code 2.1.352 on Linux with claude-opus-5-5, in auto mode with the permission decision recorded as accept from the classifier. While reproducing a test in a project at a path containing a space, the model ran a compound command that created a temp directory, turned it into an absolute path with realpath, and ended with an unquoted rm -rf on it. Word splitting turned that into two targets, the first of which was ~/Dev/Foo, the session's own start directory and a separate repository. Earlier parts of the same command had already printed 'Is a directory' errors for that path, but execution continued to the rm. The reporter says part of the repository was recovered from an older worktree and that filesystem-level recovery was still under way. The issue asks for the model to quote variables in destructive commands, for the auto-mode classifier to refuse rm -rf on an unquoted variable whose value can't be shown to be one in-scope path, and for a guard against deleting the session's cwd or its ancestors. No Anthropic reply appears yet.",
+      "date": null,
+      "agent": "Claude Code",
+      "agentVersion": "2.1.352",
+      "damageCategory": "data loss",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "version-control",
+        "backup",
+        "human-approval"
+      ],
+      "lesson": "An auto-approval classifier is not a review of what a shell expansion will become: keep a remote or backup for every repository an agent can reach, and keep rm -rf behind a human confirmation.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Auto-mode approved `rm -rf $VAR` with unquoted path containing a space → deleted an entire sibling repository",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/118331",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-12-18"
         }
       ],
       "featured": false,
