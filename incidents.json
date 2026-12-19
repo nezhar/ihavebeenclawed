@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -1085,6 +1085,43 @@
           "url": "https://github.com/anthropics/claude-code/issues/97084",
           "sourceType": "first-person issue report",
           "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "posthog-mcp-server-ai-key-theft",
+      "displayId": "PSA-2026-00003",
+      "title": "An attacker entered PostHog through its MCP server and took 329 AI provider keys from stored traces",
+      "originalTitle": "PostHog got attacked. Here's what we're doing about it",
+      "summary": "Between 6 and 8 December 2026 an attacker chained a bug in PostHog's hosted MCP server with a SQL injection and a validation bug to reach internal systems, then searched query logs and LLM traces for secrets and took 329 third-party AI provider keys that had been sent to PostHog in plain text.",
+      "details": "PostHog's own disclosure, published 11 December with advisory PSA-2026-00003, gives the timeline. The first successful request, at 19:35 UTC on 6 December, used a bug in PostHog's MCP server to send requests to internal services. On 7 December the attacker read internal metrics and logs through it, reached a deprecated internal endpoint with a SQL injection bug, ran 32 queries against the US database to gain elevated account access, and raised that access further through a validation bug. They then connected to a data warehouse server and searched 14 days of query logs and internal AI traces for secrets. The last successful signed-in request was at 05:56 UTC on 8 December. The 329 keys (250 Google, 26 OpenAI, 25 Anthropic, 13 Groq, 12 OpenRouter, 3 xAI) came from customers pasting keys into the setup wizard or SQL, from customers' own users whose keys travelled in LLM traces, and from PostHog's AI features copying those traces into its internal project. The attacker also viewed names and email addresses of 321 customers. PostHog revoked the exposed keys with each provider, signed out every user in the US and EU, revoked connected-app tokens, and emailed 2,365 admins whose encrypted AI Observability keys it is treating as exposed. It says fewer than 0.5% of organizations were affected and it has no evidence that analytics events or session recordings were downloaded.",
+      "date": "2026-12-06",
+      "agent": "PostHog MCP server",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "least-privilege",
+        "secret-hygiene"
+      ],
+      "lesson": "An MCP server that can reach the internal network is a way past the perimeter: give it only the routes and database rights it needs, and scrub keys from prompts and traces before you store them.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "PostHog got attacked. Here's what we're doing about it",
+          "publisher": "PostHog",
+          "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+          "sourceType": "official incident report",
+          "accessedAt": "2026-12-18"
+        },
+        {
+          "title": "PostHog attacker took 329 AI provider keys from plain-text traces",
+          "publisher": "HOL",
+          "url": "https://hol.org/blog/posthog-attack-dec-2026",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19"
         }
       ],
       "featured": false,
