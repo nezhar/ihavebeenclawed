@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -4169,6 +4169,56 @@
           "sourceType": "independent reporting",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20261024095434/https://www.bleepingcomputer.com/news/security/deepseek-exposes-database-with-over-1-million-chat-records/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "mcdonalds-ibm-ai-drive-thru-test-ended",
+      "displayId": "MCD-AOT-2024",
+      "title": "McDonald's ended its IBM AI drive-thru test, known for viral wrong-order videos, without citing accuracy",
+      "originalTitle": "McDonald's is ending its drive-thru AI test",
+      "summary": "In a 13 June 2024 message to franchisees, McDonald's said it would end its Automated Order Taker test with IBM and switch the technology off in more than 100 US restaurants by 26 July; it did not cite order errors, though customers' videos of the system adding unwanted items had circulated widely and an analyst note that spring said its accuracy was reported to be in the low-to-mid 80% range.",
+      "details": "McDonald's began testing voice ordering with IBM in 2021, the year it sold its McD Tech Labs unit to the company. Restaurant Business obtained the email sent to franchisees on Thursday 13 June 2024, in which the chain's US chief restaurant officer said there had been successes, that McDonald's saw an opportunity to explore voice ordering more broadly, and that it would end the IBM partnership on automated order taking and decide on a future solution by the end of the year. McDonald's said IBM remained a trusted partner and that voice ordering would be part of its restaurants' future; IBM said the technology was fast and accurate and that it was talking to other chains. CNBC reported that two people familiar with the system said it had trouble with accents and dialects, which affected accuracy, and that McDonald's declined to comment on accuracy. CNBC cited a BTIG analyst note from that spring saying the firm was still hearing accuracy in the low-to-mid 80% range, and that every order witnessed at a convention demonstration was incorrect. The BBC and CBS described customer videos, one from early 2023, in which the system added butter and ketchup to an ice cream order, nine sweet teas to a breakfast order, and hundreds of dollars' worth of chicken nuggets. McDonald's did not comment on the videos. No source documents a financial loss; the BBC's headline ties the withdrawal to the videos, but McDonald's statements do not.",
+      "date": "2024-06-13",
+      "agent": "McDonald's Automated Order Taker",
+      "damageCategory": "embarrassment",
+      "severity": 2,
+      "preventable": null,
+      "lesson": "A voice bot that takes real orders needs limits on what it will add and an easy way to reach a person; set the accuracy bar before customers become the test.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "McDonald's is ending its drive-thru AI test",
+          "publisher": "Restaurant Business",
+          "url": "https://www.restaurantbusinessonline.com/technology/mcdonalds-ending-its-drive-thru-ai-test",
+          "sourceType": "trade-press reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261123161428/https://www.restaurantbusinessonline.com/technology/mcdonalds-ending-its-drive-thru-ai-test"
+        },
+        {
+          "title": "McDonald's to end AI drive-thru test with IBM",
+          "publisher": "CNBC",
+          "url": "https://www.cnbc.com/2024/06/17/mcdonalds-to-end-ibm-ai-drive-thru-test.html",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2026-12-19"
+        },
+        {
+          "title": "Bacon ice cream and nugget overload sees misfiring McDonald's AI withdrawn",
+          "publisher": "BBC News",
+          "url": "https://www.bbc.com/news/articles/c722gne7qngo",
+          "sourceType": "reporting on the viral videos",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261126230035/https://www.bbc.com/news/articles/c722gne7qngo"
+        },
+        {
+          "title": "McDonald's ends AI drive-thru orders — for now",
+          "publisher": "CBS News",
+          "url": "https://www.cbsnews.com/news/mcdonalds-ends-ai-drive-thru-ordering/",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261203232733/https://www.cbsnews.com/news/mcdonalds-ends-ai-drive-thru-ordering/"
         }
       ],
       "featured": false,
