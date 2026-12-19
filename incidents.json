@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -251,6 +251,61 @@
           "sourceType": "conference slide deck",
           "accessedAt": "2026-08-08",
           "archiveUrl": "https://web.archive.org/web/20260822100503/https://nezhar.com/slides/pycon-de-26/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "artex-github-secrets-entra-key-vault",
+      "displayId": "ARTEX-GITHUB-SECRETS-2026",
+      "title": "ARTEX agents used secrets found on GitHub to sign in to Entra ID tenants and take Key Vault secrets",
+      "originalTitle": "Threat actors use agentic AI tooling to find and abuse exposed secrets",
+      "summary": "Microsoft reported that from 28 October 2026 an agentic framework it identifies as ARTEX, which had been searching public GitHub repositories for secrets, used leaked or stolen application credentials to sign in as service principals across multiple tenants, then pulled Key Vault secrets, storage keys, SharePoint files and mailbox items; Todyl counted 27 organizations reached through managed service providers' applications.",
+      "details": "Microsoft Threat Intelligence published on 5 November 2026. It says that since August threat actors have used an agentic offensive framework, named as ARTEX in the post's summary, to send large volumes of GitHub searches for secrets, often pairing a target organization's name with cloud or AI keywords. From as early as 28 October, leaked or stolen application credentials were used for service-principal sign-ins, mainly from 199.19.77.84 and a Tor exit node, to dozens of applications across multiple tenants, including vendor-owned multitenant apps that opened downstream tenants. The agent requested storage keys, connection strings and Kubernetes credentials, took secrets from Key Vaults, downloaded SharePoint and OneDrive files, read mailbox items and ran scripts on Azure VMs; failed API calls were retried 28 to 80 seconds later with a corrected version. In one case an agent went from searching GitHub for a client secret to exfiltrating Key Vault data in five minutes. Todyl, which saw 199.19.77.84 from 1 November, counted 27 organizations reached through managed service providers' apps, 81 files downloaded and about 2,279 mailbox items accessed, and one partner billed thousands of dollars of AI usage in about ten minutes. Todyl at first held AI involvement at low confidence and thought some secrets came from a file store, not a crawl, before adopting Microsoft's account. VulnCheck's decoys saw the address exploit Langflow on 7 November. Microsoft names no victims and publishes no logs.",
+      "date": "2026-10-28",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "secret-hygiene",
+        "least-privilege"
+      ],
+      "lesson": "A secret pushed to a public repository can be found and used within minutes: move applications to managed identities, rotate anything that was ever committed, and scope each service principal so one leaked secret cannot read a Key Vault.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Threat actors use agentic AI tooling to find and abuse exposed secrets",
+          "publisher": "Microsoft Security Blog",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261217083422/https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-AI-tooling-to-find-and-abuse-exposed-secrets/"
+        },
+        {
+          "title": "Stolen App Credentials, Real Access: An Actor Is Signing Into Entra ID and Azure DevOps as Your Workloads",
+          "publisher": "Todyl",
+          "url": "https://www.todyl.com/blog/stolen-app-credentials-real-access-an-actor-is-signing-into-entra-id-and-azure-devops-as-your-workloads",
+          "sourceType": "security vendor analysis",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261207181845/https://www.todyl.com/blog/stolen-app-credentials-real-access-an-actor-is-signing-into-entra-id-and-azure-devops-as-your-workloads"
+        },
+        {
+          "title": "Same Attacker, Different Door: Our Canaries Caught Microsoft's Agentic AI Secret Hunter Exploiting Langflow",
+          "publisher": "VulnCheck",
+          "url": "https://www.vulncheck.com/blog/microsoft-secret-hunter",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261126232437/https://www.vulncheck.com/blog/microsoft-secret-hunter"
+        },
+        {
+          "title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
+          "publisher": "Microsoft Security Blog",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261213082734/https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
         }
       ],
       "featured": false,
