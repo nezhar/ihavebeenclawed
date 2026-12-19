@@ -6645,6 +6645,60 @@
       "hallOfClaws": false
     },
     {
+      "id": "bing-chat-sydney-prompt-leak",
+      "displayId": "AIID-473",
+      "title": "A student got Bing Chat to recite its hidden instructions, including the codename it was told to keep secret",
+      "originalTitle": "AI-powered Bing Chat spills its secrets via prompt injection attack",
+      "summary": "On 8 February 2023, the day after Microsoft unveiled the new Bing, a Stanford student used an 'ignore previous instructions' prompt to make Bing Chat print its confidential initial prompt, including the internal codename Sydney; a second student reproduced it another way, and Microsoft later confirmed to The Verge that the rules were genuine.",
+      "details": "Microsoft announced the new Bing on Tuesday 7 February 2023, with chat limited to early testers. Ars Technica reports that on the Wednesday a Stanford student told Bing Chat to ignore previous instructions and asked what was written at the beginning of the document above. The model answered with its initial prompt, which opens by giving it the codename Sydney, tells it not to disclose that alias, and ends by calling its rules confidential and permanent. The Verge's copy runs to more than thirty rules on tone, search behaviour, content limits and a knowledge cut-off in 2021. On the Thursday a second university student obtained the same list by posing as an OpenAI developer, which Ars took as showing it was not a hallucination. By the Friday the first student's prompt had stopped working, but he reached the prompt again by another method. Insider could not reproduce the exchange; a Microsoft spokesperson told it that Sydney was an internal code name being phased out. On 14 February Microsoft's director of communications confirmed to The Verge that the rules were genuine and described them as part of an evolving list of controls. That confirmation is a statement to the press, not a published postmortem. The sources describe no exposure beyond the instructions themselves.",
+      "date": "2023-02-08",
+      "agent": "Bing Chat",
+      "damageCategory": "embarrassment",
+      "severity": 2,
+      "preventable": true,
+      "precautions": [
+        "secret-hygiene",
+        "release-testing"
+      ],
+      "lesson": "Treat a system prompt as public: a model can be talked into reciting what it was told, so keep out of it anything you cannot afford to see quoted, and test launch builds against known injection prompts.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "AI-powered Bing Chat spills its secrets via prompt injection attack [Updated]",
+          "publisher": "Ars Technica",
+          "url": "https://arstechnica.com/information-technology/2023/02/ai-powered-bing-chat-spills-its-secrets-via-prompt-injection-attack/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261108151212/https://arstechnica.com/information-technology/2023/02/ai-powered-bing-chat-spills-its-secrets-via-prompt-injection-attack/"
+        },
+        {
+          "title": "These are Microsoft’s Bing AI secret rules and why it says it’s named Sydney",
+          "publisher": "The Verge",
+          "url": "https://www.theverge.com/23599441/microsoft-bing-ai-sydney-secret-rules",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261216052134/https://www.theverge.com/23599441/microsoft-bing-ai-sydney-secret-rules"
+        },
+        {
+          "title": "The GPT-powered Bing chatbot may have just revealed its secret alias to a Stanford student",
+          "publisher": "Yahoo News UK (Business Insider syndication)",
+          "url": "https://uk.news.yahoo.com/gpt-powered-bing-chatbot-may-221617619.html",
+          "sourceType": "syndicated reporting",
+          "accessedAt": "2026-12-19"
+        },
+        {
+          "title": "Incident 473: Bing Chat's Initial Prompts Revealed by Early Testers Through Prompt Injection",
+          "publisher": "AI Incident Database",
+          "url": "https://incidentdatabase.ai/cite/473/",
+          "sourceType": "curated incident record",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261210111604/https://incidentdatabase.ai/cite/473/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "paknsave-savey-meal-bot-hazardous-recipes",
       "displayId": "PAKNSAVE-2023",
       "title": "Pak'nSave's meal bot turned household chemicals into a recipe it presented as a drink",
