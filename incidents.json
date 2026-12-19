@@ -645,7 +645,7 @@
     },
     {
       "id": "cyberstrikeai-lender-54-hour-intrusion",
-      "displayId": "CYBERSUPERMAN-2026",
+      "displayId": "CYBERSUPERMAN",
       "title": "An attacker's CyberStrikeAI agent spent 54 hours inside a lender and counted 15.6 million records within reach",
       "originalTitle": "CyberSuperMan’s Intrusion: How an AI Agent Targeted Micro-Lending Platforms",
       "summary": "Group-IB recovered an AI agent's working notes from an attacker's open server: starting on 31 October 2026 one CyberStrikeAI session turned an unauthenticated PDF-rendering service at a South American non-bank lender into access to its Active Directory, SQL servers and Azure tenant. The agent only counted rows, its operator pulled real customer and employee records, and no money is known to have moved.",
