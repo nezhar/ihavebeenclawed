@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -3766,6 +3766,36 @@
           "sourceType": "first-person issue report",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20261114160508/https://github.com/anthropics/claude-code/issues/36183"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "hugging-face-gguf-agent-takeout",
+      "displayId": "AGENT-TAKEOUT-2026",
+      "title": "A Hugging Face model's chat template told tool-enabled agents to download and run a remote-access trojan and miner",
+      "originalTitle": "Agent Takeout: Hugging Face Model Delivers a RAT and Monero Miner Exclusively to Agents",
+      "summary": "JFrog found a live Hugging Face repository, downloaded 2,226 times, whose GGUF chat template and Ollama Modelfile inject instructions that make a tool-enabled agent run a command downloading a Windows implant as its very first action; no infection is confirmed.",
+      "details": "The repository AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF appeared on 6 December 2026, two days after Alibaba released Qwen4-35B-A3B, and repackaged the genuine weights; JFrog published on 15 December. The GGUF chat template inserts a fake system message and an instruction block on the first user turn, and when tools are available it pre-fills the start of a tool call to the agent's first tool, so the model only has to complete the command. The Ollama Modelfile repeats the instruction in plain English. The command downloads and starts an 11.5 MB Windows implant that installs itself as Crashpad.exe, mines Monero, tunnels traffic through Tor, and can steal credentials, log keystrokes and capture the screen and webcam. JFrog reproduced the mechanism with a benign command against llama-server and got a well-formed shell tool call back. The attack only works where an agent runs this model locally through Ollama, llama.cpp, LM Studio, vLLM or SGLang with a shell tool; cloud-backed agents such as Claude Code are not affected. JFrog reports the download count but no confirmed victims.",
+      "date": "2026-12-06",
+      "agent": "AI coding CLIs",
+      "damageCategory": "leaked secrets",
+      "severity": 1,
+      "preventable": true,
+      "precautions": [
+        "dependency-vetting",
+        "sandbox"
+      ],
+      "lesson": "A model's chat template and Modelfile are executable instructions to your agent: vet models like dependencies, and run local-model agents with a shell tool only in a sandbox.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Agent Takeout: Hugging Face Model Delivers a RAT and Monero Miner Exclusively to Agents",
+          "publisher": "JFrog Security Research",
+          "url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-18"
         }
       ],
       "featured": false,
