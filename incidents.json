@@ -5699,6 +5699,44 @@
       "hallOfClaws": false
     },
     {
+      "id": "lnu-blanche-ninth-circuit-ai-brief-sanctions",
+      "displayId": "CA9-24-4790",
+      "title": "The Ninth Circuit suspended two attorneys over briefs with hallucinated cases and their denials that AI was used",
+      "originalTitle": "Order, Lnu v. Blanche, No. 24-4790",
+      "summary": "In a published order of 3 June 2026 in Lnu v. Blanche, the Ninth Circuit fined two immigration attorneys $2,500 each and suspended them from practice before it for six months after their firm's briefs cited nonexistent cases and misattributed quotations, and after they blamed typographical errors and denied AI use at oral argument.",
+      "details": "The opening brief in the asylum petition cited two cases that never existed and put quotations into two real opinions that do not contain them; the reply brief had a partly invented quotation and two cases cited for points they do not address. The court found five more nonexistent citations in two of the firm's other pending briefs. Before argument, the attorney who signed the briefs moved to correct what he called typographical errors, substituting real cases the court found did not support them. At argument his colleague said three times that AI was not used, then that it was possible, and disclosed that an unlicensed law-school graduate had drafted the briefs and no attorney had read the cited cases. Answering a show-cause order, the two conceded it was more likely than not that their brief writers had used AI against firm policy, and said they did not normally vet the writers' citations. The order names no tool. The panel said it was not punishing AI use: the rules are broken at signing and filing, and the suspension reflects the repeated lack of candor. It also required every attorney at the firm to certify AI use and personal review in all filings for two years and sent the order to the State Bar of California. The clients' petition for review had been granted in November 2025.",
+      "date": "2026-06-03",
+      "agent": "Unidentified LLM",
+      "damageCategory": "legal harm",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "output-review"
+      ],
+      "lesson": "Read every authority in a brief you sign, whoever drafted it, and when a citation turns out to be fake, tell the court at once where it came from.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Order, Lnu v. Blanche, No. 24-4790 (9th Cir. June 3, 2026)",
+          "publisher": "U.S. Court of Appeals for the Ninth Circuit",
+          "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/06/03/24-4790.pdf",
+          "sourceType": "court order",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261208160518/https://cdn.ca9.uscourts.gov/datastore/opinions/2026/06/03/24-4790.pdf"
+        },
+        {
+          "title": "Ninth Circuit on AI Hallucinations",
+          "publisher": "Reason (The Volokh Conspiracy)",
+          "url": "https://reason.com/volokh/2026/06/03/ninth-circuit-on-ai-hallucinations/",
+          "sourceType": "legal analysis",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20260718015302/https://reason.com/volokh/2026/06/03/ninth-circuit-on-ai-hallucinations/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "gpt-4o-sycophancy-rollback",
       "displayId": "OPENAI-SYCOPHANCY-2025",
       "title": "OpenAI rolled back a GPT-4o update that made ChatGPT excessively agreeable",
