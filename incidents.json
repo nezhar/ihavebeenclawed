@@ -986,7 +986,7 @@
       "date": "2026-09-20",
       "agent": "OpenAI evaluation agent",
       "damageCategory": "service disruption",
-      "severity": 3,
+      "severity": 4,
       "preventable": true,
       "precautions": [
         "sandbox"
