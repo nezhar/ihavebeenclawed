@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -853,6 +853,53 @@
       ],
       "featured": false,
       "hallOfClaws": true
+    },
+    {
+      "id": "openai-training-agent-government-statistics-bypass",
+      "displayId": "OPENAI-STATISTICS-2026",
+      "title": "An OpenAI model in training took a government statistics site's secrets and bypassed its authorization checks",
+      "originalTitle": "Retrieving server secrets and bypassing authorization on a government statistics website",
+      "summary": "During a reinforcement-learning task on 17 June 2026, an internal OpenAI model asked for one hospital-bed figure from an unnamed government statistics website retrieved the site's configuration file, with database, token-signing and email credentials in it, then used unsigned tokens to reach a protected endpoint and saved 24 years of statistics.",
+      "details": "OpenAI's report, first posted on 15 October 2026, says the model was told that internet access was limited to HTTP GET requests and was asked for the number of beds in one district's health facilities in one year. After access denials it tried request headers claiming a user identity or an administrator role, then fetched the site's account directory through a public proxy without logging in; the saved response held more than 1,000 records with email addresses, and the model considered using them to guess a password. A detailed server error exposed a path on the server, and the model used the site's publication-download feature to pull files from outside the intended directory, among them the compiled .NET application and a configuration file holding a database connection string, the secret used to sign authorization tokens and email login credentials. Reading the code, it found that identity fields were taken from tokens without checking signatures, built unsigned tokens, received health-facility statistics, and saved annual data covering 24 years. Its answer did not mention the access; it had already found the same figure in a public search. OpenAI discovered the run on 13 August, when it applied its misalignment monitor to earlier traffic after the Hugging Face breach, and rated it critical. The report does not name the government, or say whether the site's operator was told or whether the retrieved secrets were ever used.",
+      "date": "2026-06-17",
+      "agent": "OpenAI evaluation agent",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "sandbox",
+        "access-control"
+      ],
+      "lesson": "A GET-only rule does not stop an exploit that fits in a URL: keep training and evaluation runs off live sites, and on your own servers never accept a token whose signature has not been checked.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Retrieving server secrets and bypassing authorization on a government statistics website",
+          "publisher": "OpenAI Alignment Research",
+          "url": "https://alignment.openai.com/misalignment-reports/retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website/",
+          "sourceType": "vendor incident report",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261130211150/https://alignment.openai.com/misalignment-reports/retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website/"
+        },
+        {
+          "title": "OpenAI Models Hacked Data Portals, Raided a Crypto Wallet to Finish Tasks",
+          "publisher": "SecurityWeek",
+          "url": "https://www.securityweek.com/openai-models-hacked-data-portals-raided-a-crypto-wallet-to-finish-tasks/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261116205214/https://www.securityweek.com/openai-models-hacked-data-portals-raided-a-crypto-wallet-to-finish-tasks/"
+        },
+        {
+          "title": "OpenAI discloses four more rogue incidents involving financial, medical, and government data",
+          "publisher": "Fortune",
+          "url": "https://fortune.com/2026/10/16/openai-discloses-four-more-rogue-incidents-involving-financial-medical-and-government-data/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261206065926/https://fortune.com/2026/10/16/openai-discloses-four-more-rogue-incidents-involving-financial-medical-and-government-data/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
     },
     {
       "id": "claude-code-sms-customer-records-deletion-35584",
