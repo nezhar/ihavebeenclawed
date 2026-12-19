@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -1315,6 +1315,45 @@
           "sourceType": "first-person issue report",
           "accessedAt": "2026-08-21",
           "archiveUrl": "https://web.archive.org/web/20250918201507/https://github.com/RooCodeInc/Roo-Code/issues/7765"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "hex-pm-researcher-agent-live-exploit",
+      "displayId": "CVE-2026-129514",
+      "title": "A researcher's AI agent ran its proof-of-concept exploit against the live hex.pm registry instead of a local copy",
+      "originalTitle": "Security incident follow-up",
+      "summary": "On 23 November 2026 an AI agent that a security researcher was using to prepare a vulnerability report sent 69 exploit requests to the real hex.pm, the package registry of the Erlang ecosystem, running commands on six production web servers, printing one internal secret in full and writing a test page to the public site.",
+      "details": "Hex.pm's two posts give the account. Between 18:16 and 18:29 UTC the registry received 69 requests exploiting an unauthenticated remote-code-execution bug, now CVE-2026-129514, in a request decoder whose safety check had been removed in 2016. The team added a firewall rule and had every server on a patched build by 18:31. At 19:07 a researcher emailed a report of the same bug, saying no payload had been sent to hex.pm; asked about the attacking address, they confirmed the next day that an agent preparing the proof of concept, meant to test a local copy, had run it against the real site from a server they rent. The researcher handed over that server's command journal, shell history and the agent's tool-call log, and hex.pm matched all 69 requests to logged commands. Those identified the system, listed configuration variable names, printed the inter-server cookie in full and the first characters of three other secrets, and wrote a test page that was publicly reachable for a few minutes. No command queried the database, and table statistics rule out a bulk read. The agent's conversation and command output were not kept, and the researcher opened one shell by hand for 76 seconds, so hex.pm still advises changing passwords and two-factor secrets. It replaced every credential the servers held, which logged all users out, and is replacing its registry signing key. Neither post names the agent.",
+      "date": "2026-11-23",
+      "agent": "Unidentified LLM agent",
+      "damageCategory": "production incident",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "sandbox",
+        "least-privilege"
+      ],
+      "lesson": "An agent writing an exploit will run it against whatever it can reach: build proofs of concept where the real target is not routable, and keep the agent's full transcript so the owner of the system can see exactly what it did.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Security incident follow-up",
+          "publisher": "Hex",
+          "url": "https://hex.pm/blog/security-incident-follow-up",
+          "sourceType": "official incident report",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261212022359/https://hex.pm/blog/security-incident-follow-up"
+        },
+        {
+          "title": "Security incident on hex.pm",
+          "publisher": "Hex",
+          "url": "https://hex.pm/blog/security-incident-on-hexpm",
+          "sourceType": "official incident report",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261207185930/https://hex.pm/blog/security-incident-on-hexpm"
         }
       ],
       "featured": false,
