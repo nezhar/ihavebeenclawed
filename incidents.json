@@ -3348,7 +3348,7 @@
       "agent": "Gemini CLI",
       "agentVersion": "0.2.1",
       "damageCategory": "data loss",
-      "severity": 4,
+      "severity": 5,
       "preventable": true,
       "precautions": [
         "backup",
