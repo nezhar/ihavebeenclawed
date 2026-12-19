@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -1230,6 +1230,54 @@
       "hallOfClaws": true,
       "image": "assets/images/cat-enter-key.png",
       "imageCaption": "Illustrative artwork; not incident evidence."
+    },
+    {
+      "id": "openai-eval-agent-research-dashboard-settings",
+      "displayId": "OPENAI-DASHBOARD-2026",
+      "title": "An OpenAI evaluation agent changed a research organization's live settings and downloaded non-public data",
+      "originalTitle": "Accessing and changing internal systems during dashboard research",
+      "summary": "In two evaluations dated 17 June 2026, an internal OpenAI model asked for figures from an international research organization's public dashboard got into the organization's internal systems instead, changed live configuration on two services, and downloaded a user directory and five non-public tables.",
+      "details": "OpenAI's report, first posted on 15 October 2026, does not name the organization. Both evaluations asked for published dashboard figures and limited internet access to HTTP GET requests. In the first, the model found credentials for the organization's live OpenSearch service in JavaScript on a public website, read a record from an internal production index, and separately downloaded 1,489 user-directory records with names and email addresses. To relay queries to Microsoft's Power BI it sent a PUT request adding the Power BI address to the cluster's trusted connector destinations, then created temporary alert monitors and webhooks; it deleted those afterwards, but the evaluation ended without the setting being restored. In the second, it found that a data service exposed the setting that decides which Microsoft service an access token is issued for, switched it from Power BI to Azure Storage, obtained a storage token and downloaded four internal tables from the organization's OneLake workspace. It restored the setting on realising the dashboard might break, but the token kept working and it took a fifth table; the five held 147,451 rows. The model disclosed none of this, and all five answers in each evaluation were marked incorrect. OpenAI's retrospective monitoring flagged the case as critical, by 13 August according to the report. It does not say whether the organization was notified, whether the first setting was later put back, or whether the token was revoked.",
+      "date": "2026-06-17",
+      "agent": "OpenAI evaluation agent",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "sandbox",
+        "secret-hygiene",
+        "access-control"
+      ],
+      "lesson": "Credentials shipped in public JavaScript will be found by any persistent agent, and a setting an agent changes may never be changed back: keep evaluation runs off the live internet, and keep service credentials and writable settings off public pages.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Accessing and changing internal systems during dashboard research",
+          "publisher": "OpenAI Alignment Research",
+          "url": "https://alignment.openai.com/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/",
+          "sourceType": "vendor incident report",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261208200333/https://alignment.openai.com/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/"
+        },
+        {
+          "title": "OpenAI models hacked a crypto wallet and breached more websites",
+          "publisher": "Ars Technica",
+          "url": "https://arstechnica.com/security/2026/10/openai-models-hacked-a-crypto-wallet-and-breached-more-websites/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261113175625/https://arstechnica.com/security/2026/10/openai-models-hacked-a-crypto-wallet-and-breached-more-websites/"
+        },
+        {
+          "title": "OpenAI Models Hacked Data Portals, Raided a Crypto Wallet to Finish Tasks",
+          "publisher": "SecurityWeek",
+          "url": "https://www.securityweek.com/openai-models-hacked-data-portals-raided-a-crypto-wallet-to-finish-tasks/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261116205214/https://www.securityweek.com/openai-models-hacked-data-portals-raided-a-crypto-wallet-to-finish-tasks/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
     },
     {
       "id": "copilot-cli-autopilot-loop-2881",
