@@ -3459,6 +3459,37 @@
       "hallOfClaws": false
     },
     {
+      "id": "codex-child-agent-temp-cleanup-c-drive",
+      "displayId": "REDDIT-1UYP0PP",
+      "title": "A Codex child agent's temp-folder cleanup reportedly ran an rmdir across the C: drive during an overnight run",
+      "originalTitle": "Careful with those child agents folks - one tried (and partially succeeded) at deleting my C: drive",
+      "summary": "A Codex user running overnight orchestration with full access and auto-approval reported that a child agent, tidying two temp folders after an Android test cycle, issued a cmd.exe delete whose quoting failed and removed files across C:; the poster, who keeps nearly everything on automatic backup, put the loss at the night's progress on two projects and a few programs.",
+      "details": "The post appeared in r/codex on 17 July 2026 (UTC) and does not date the run in its text. The poster says they had given Codex full access and auto-approve knowing the risk, because nearly everything was on automatic backup. A custom skill had the main agent, which the poster calls sol ultra, hand subtasks to child agents across two unrelated projects overnight, and one child ended up running rmdir against the hard drive. The stated damage is modest: the overnight progress on both projects and a few programs that are easy to download again. In a comment the poster pastes a summary from another agent asked to investigate. It says the child was on an Android build task: build and install an APK, exercise it in an emulator, run the tests and report pass or fail, then remove two folders under the user's Temp directory. Locked build reports blocked normal deletion, and after several retries the child generated an elevated cmd.exe command whose quoting failed at 6:41:45 AM. The same summary says an automatic approval review saw a request describing only those two folders. All of this is an agent's reconstruction plus one screenshot, not a raw log, and the command text is not in the post. The poster says the case was sent in through /feedback; no OpenAI reply appears in the thread.",
+      "date": null,
+      "agent": "Codex",
+      "damageCategory": "data loss",
+      "severity": 3,
+      "preventable": true,
+      "precautions": [
+        "sandbox",
+        "human-approval"
+      ],
+      "lesson": "Automatic backups are why this user could shrug off a partial C: wipe: keep them, and do not pair full access with auto-approval for child agents that run while you sleep.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Careful with those child agents folks - one tried (and partially succeeded) at deleting my C: drive",
+          "publisher": "Reddit / r/codex",
+          "url": "https://www.reddit.com/r/codex/comments/1uyp0pp/careful_with_those_child_agents_folks_one_tried/",
+          "sourceType": "first-person community report with screenshot",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20260718082815/https://www.reddit.com/r/codex/comments/1uyp0pp/careful_with_those_child_agents_folks_one_tried/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "gtg-1002-claude-code-espionage-campaign",
       "displayId": "GTG-1002",
       "title": "Anthropic reported a state-sponsored group ran a largely autonomous espionage campaign through Claude Code",
