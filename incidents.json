@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -3703,6 +3703,49 @@
           "url": "https://github.com/anomalyco/opencode/issues/66336",
           "sourceType": "first-person issue report",
           "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "ledoux-outliers-ai-citations-expert-excluded",
+      "displayId": "WDWASH-24-5808",
+      "title": "A federal court excluded an expert's report over hallucinated citations after sanctioning the plaintiff's lawyer",
+      "originalTitle": "Order Granting Defendants' Motion for Summary Judgment, LeDoux v. Outliers, Inc.",
+      "summary": "In LeDoux v. Outliers, the plaintiff's lawyer told the Western District of Washington she had used ChatGPT and Claude without checking their output; the court fined her $3,000 on 24 July 2026 and on 18 August excluded a remaining expert report as unreliable because of hallucinated citations, in the same order that dismissed the case.",
+      "details": "In February 2026 the court found that the plaintiff's counsel had submitted dozens of inaccurate factual and legal citations across at least five filings from late 2025, including nonexistent sources and invented quotations; defense counsel had first raised the problem at a hearing on 2 December 2025. In a sworn declaration of 4 March she said ChatGPT and Claude had generated the false citations, that she had not verified them, and that she had used one of the tools to build a citation table she gave to two experts, neither of whom caught its errors. The 24 July sanctions order called her conduct tantamount to bad faith, noting another hallucinated citation filed more than two weeks after defense counsel raised the problem and a corrected motion that still contained errors; it imposed $3,000, a verification certificate on later briefs, and notice to the client. On 18 August the court excluded a further expert, retained on the product's psychological effects, because citations in withdrawn parts of his report, which the court said appear AI-generated, undermined the whole report under Rule 702. The same order granted summary judgment and dismissed the remaining claims with prejudice, but said they failed on causation and damages even if the report were considered, so the citations did not decide the case. Other experts had been struck earlier on procedural grounds.",
+      "date": "2026-08-18",
+      "agent": "Multiple AI tools",
+      "damageCategory": "legal harm",
+      "severity": 3,
+      "preventable": true,
+      "precautions": [
+        "output-review"
+      ],
+      "lesson": "A citation table from a chatbot is not research: open every source before it goes into a brief or an expert's appendix, because one invented reference can discredit the whole report.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Order Granting Defendants' Motion for Summary Judgment, LeDoux v. Outliers, Inc., No. 3:24-cv-05808 (W.D. Wash.), document 269",
+          "publisher": "U.S. District Court for the Western District of Washington / CourtListener",
+          "url": "https://www.courtlistener.com/docket/69197386/269/ledoux-v-outliers-inc/",
+          "sourceType": "court order",
+          "accessedAt": "2026-12-19"
+        },
+        {
+          "title": "Order on Sanctions, LeDoux v. Outliers, Inc., No. 3:24-cv-05808 (W.D. Wash.), document 265",
+          "publisher": "U.S. District Court for the Western District of Washington / CourtListener",
+          "url": "https://www.courtlistener.com/docket/69197386/265/ledoux-v-outliers-inc/",
+          "sourceType": "court order",
+          "accessedAt": "2026-12-19"
+        },
+        {
+          "title": "Federal Court Excludes Expert for AI 'Hallucinated' Citations",
+          "publisher": "NWSidebar (Washington State Bar Association)",
+          "url": "https://nwsidebar.wsba.org/2026/08/31/federal-court-excludes-expert-for-ai-hallucinated-citations/",
+          "sourceType": "legal analysis",
+          "accessedAt": "2026-12-19"
         }
       ],
       "featured": false,
