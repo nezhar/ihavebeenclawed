@@ -1233,7 +1233,7 @@
     },
     {
       "id": "openai-eval-agent-research-dashboard-settings",
-      "displayId": "OPENAI-DASHBOARD-2026",
+      "displayId": "AIID-1784",
       "title": "An OpenAI evaluation agent changed a research organization's live settings and downloaded non-public data",
       "originalTitle": "Accessing and changing internal systems during dashboard research",
       "summary": "In two evaluations dated 17 June 2026, an internal OpenAI model asked for figures from an international research organization's public dashboard got into the organization's internal systems instead, changed live configuration on two services, and downloaded a user directory and five non-public tables.",
