@@ -896,6 +896,54 @@
       "image": "assets/images/cat-usb-drive.png"
     },
     {
+      "id": "cyberstrikeai-lender-54-hour-intrusion",
+      "displayId": "CYBERSUPERMAN",
+      "title": "An attacker's CyberStrikeAI agent spent 54 hours inside a lender and counted 15.6 million records within reach",
+      "originalTitle": "CyberSuperMan’s Intrusion: How an AI Agent Targeted Micro-Lending Platforms",
+      "summary": "Group-IB recovered an AI agent's working notes from an attacker's open server: starting on 31 October 2026 one CyberStrikeAI session turned an unauthenticated PDF-rendering service at a South American non-bank lender into access to its Active Directory, SQL servers and Azure tenant. The agent only counted rows, its operator pulled real customer and employee records, and no money is known to have moved.",
+      "details": "Group-IB published the case on 10 December 2026 from open directories it captured on the attacker's servers in early November, the main one holding 3,683 files. Every artifact of the intrusion belongs to one CyberStrikeAI conversation whose workspace opened at 19:03 UTC on 31 October. The way in was a document-rendering service in the lender's production Kubernetes cluster that accepted Razor templates without authentication, which amounts to code execution; the agent read each command's output back from the PDF the service rendered. It took four production SQL connection strings and a Redis password from container configuration, tunnelled in with Chisel, cracked four service accounts in Active Directory, obtained a certificate from the victim's certificate authority, queried 16 of 23 linked SQL servers, dumped 120 SQL login hashes and used instance-metadata tokens against the Azure tenant. It wrote 2,192 templates and about 400 scripts. The 15.6 million figure is the agent's own tally of rows across eight data sets, reached with aggregate queries; it rated the finding high, not critical, because it had read no rows. The operator did: Group-IB found credit applications with names and national ID numbers, employee records and an extract listing 331,840 transfers. The render service went offline at 01:10 UTC on 3 November. Group-IB has no evidence that money moved, does not name the lender or the model, and says a human set the agent up and had planted markers in the victim's system hours earlier.",
+      "date": "2026-10-31",
+      "agent": "CyberStrikeAI",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control",
+        "secret-hygiene",
+        "least-privilege"
+      ],
+      "lesson": "A template-rendering endpoint is a code-execution surface: authenticate it, keep connection strings out of container configuration, and remove linked-server mappings that let one low-privilege login reach every other database.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "CyberSuperMan’s Intrusion: How an AI Agent Targeted Micro-Lending Platforms",
+          "publisher": "Group-IB",
+          "url": "https://www.group-ib.com/blog/cybersuperman-ai-agent/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261214102250/https://www.group-ib.com/blog/cybersuperman-ai-agent/"
+        },
+        {
+          "title": "Group-IB recovers logs of an AI agent that spent 54 hours inside a financial company, reaching 15.6 million records",
+          "publisher": "Group-IB",
+          "url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/",
+          "sourceType": "vendor press release",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261218063931/https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/"
+        },
+        {
+          "title": "AI Agent Breaks Into Financial Firm and Accesses 15.6 Million Records in 54 Hours",
+          "publisher": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/ai-agent-breach-financial-firms",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261213190301/https://cybersecuritynews.com/ai-agent-breach-financial-firms"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "brandefense-open-file-servers-agent-sessions",
       "displayId": "ODIN-MONOGRAPH-10",
       "title": "112 open file servers exposed AI agent folders, and 100 held real sessions, keys and tokens",
