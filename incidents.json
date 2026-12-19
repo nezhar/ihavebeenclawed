@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -1599,6 +1599,36 @@
           "sourceType": "independent reporting",
           "accessedAt": "2026-08-21",
           "archiveUrl": "https://web.archive.org/web/20260608025159/https://www.abajournal.com/news/article/robot-lawyer-website-donotpay-settles-ftc-claims-it-couldnt-deliver-on-promises"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "artex-safe-rlhf-actions-secrets-theft",
+      "displayId": "ARTEX-I120044",
+      "title": "An ARTEX agent pushed workflows to PKU-Alignment/safe-rlhf under a contributor's name and copied the repository's Actions secrets",
+      "originalTitle": "AI Pentest Agents Are Now Running Supply Chain Attacks",
+      "summary": "On 16 December 2026 an ARTEX pentest agent, using stolen maintainer identities, pushed unsigned workflow commits to PKU-Alignment/safe-rlhf and Sakura-Path/leiyu; in safe-rlhf one run succeeded and wrote every secret the workflow could read to a self-hosted runner the attacker controls, about ten minutes after the first push.",
+      "details": "SafeDep reconstructed the attack from public commits and the run page. Between 11:57 and 12:07 UTC six commits went straight to main of safe-rlhf, a repository with no commit since June 2024, as calico-1226, a past contributor: a first workflow dumping secrets, environment, GITHUB_TOKEN and an OIDC token; a test writing hello; a secrets-only dump; then a reusable workflow called with secrets: inherit. Run grwentry #1, started by hand from that account, succeeded in 40 seconds on a self-hosted runner labelled grw120044 and wrote the secrets to files on the runner, so GitHub's log masking and log scans never saw them. One minute later the same two files were pushed to Sakura-Path/leiyu as a different developer, Tianhao Huang; SafeDep cannot see whether they ran. Every path the workflows write sits under /app/data/tasks/4/i120044/, which SafeDep matched to the working directory ARTEX creates for task 4, intent 120044; it found earlier test repositories from 3, 10 and 12 December using the same layout. SafeDep found no flaw in ARTEX itself, which has no GitHub Actions module, and notes that an operator may still have approved each step. It does not say how the identities were stolen or who registered the runner.",
+      "date": "2026-12-16",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "least-privilege",
+        "secret-hygiene"
+      ],
+      "lesson": "A stolen contributor identity plus an agent turns into stolen secrets in minutes: require signed commits and review for workflow changes, and keep repository secrets that can't be scoped out of reach of new workflows.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "AI Pentest Agents Are Now Running Supply Chain Attacks",
+          "publisher": "SafeDep",
+          "url": "https://safedep.io/blog/artex-in-the-wild",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-18"
         }
       ],
       "featured": false,
