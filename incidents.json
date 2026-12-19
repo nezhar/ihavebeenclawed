@@ -327,7 +327,7 @@
     },
     {
       "id": "bossai-agent-mesh-taipei-dispatch-records",
-      "displayId": "BOSSAI-2026",
+      "displayId": "BOSSAI",
       "title": "One operator's mesh of AI agents pulled emergency dispatch records for seven Taipei districts",
       "originalTitle": "BOSSAI: Inside the AI attack mesh that targeted Taiwan’s emergency services",
       "summary": "Acronis found the exposed server of a Taiwan-based operator who ran a mesh of twelve AI agents, the attacking ones on models with their safety training removed, against hundreds of organizations in eleven countries; confirmed results included emergency dispatch case records from a city's 119 system, data from three Thai universities and a lender's account table. Taiwan's Investigation Bureau later announced searches and two detentions in a case involving a system called BOSSAI.",
