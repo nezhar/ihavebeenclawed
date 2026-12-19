@@ -507,14 +507,16 @@
           "publisher": "AIR Security",
           "url": "https://www.air.security/blog-posts/ai-hulud",
           "sourceType": "security research analysis",
-          "accessedAt": "2026-12-18"
+          "accessedAt": "2026-12-18",
+          "archiveUrl": "https://web.archive.org/web/20261214155720/https://www.air.security/blog-posts/ai-hulud"
         },
         {
           "title": "Shai-Hulud Returns, This Time Targeting AI Agents",
           "publisher": "Dark Reading",
           "url": "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents",
           "sourceType": "independent reporting",
-          "accessedAt": "2026-12-19"
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261215121730/https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
         }
       ],
       "featured": false,
