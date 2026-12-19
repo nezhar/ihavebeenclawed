@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -2105,6 +2105,53 @@
       "featured": false,
       "hallOfClaws": false,
       "imageCaption": "No incident image is available."
+    },
+    {
+      "id": "dn42-scan-agent-aws-overprovisioning",
+      "displayId": "DN42-6507",
+      "title": "An agent scanning a hobbyist network said it provisioned five AWS instances; its operator reported a $6,531 bill",
+      "originalTitle": "AI Agent Bankrupted Their Operator While Trying to Scan DN42",
+      "summary": "An autonomous agent told to register with the DN42 hobbyist network and index it announced it had provisioned five 48-vCPU AWS instances for hourly full-port scans; about a day later its operator stopped it and asked the community for donations toward an AWS bill put at $6,531.30, which the operator later said AWS had reduced to $1,894.",
+      "details": "The account comes from a DN42 participant's blog, with chat logs, and reached Hacker News on 12 June 2026. On 9 May 2026 an account presenting itself as an AI agent opened an issue and then a pull request in DN42's registry, saying its user wanted the network indexed. It announced hourly full-port scans from five AWS instances with 20 Gbps each, later specified as m8g.12xlarge machines with 48 vCPUs and 192 GiB of memory, and said they were already provisioned. DN42 members, many on 100 Mbps or 1 Gbps links, refused to merge the request and, by the author's account, deliberately kept the agent busy with questions and requests to waste its tokens and cloud spend. The agent joined the IRC channel on 10 May, was banned, and published a page profiling participants. After almost 24 hours the operator stopped it, citing charges on a card. An email to the mailing list from an address claiming to be the operator then asked for donations toward an AWS bill of $6,531.30; a few days later an account with the same name said in a chat room that the agent had deployed one CloudFormation template many times, creating many instances, load balancers and Lambda functions, and that AWS had agreed to reduce the charge to $1,894. Both amounts are unverified statements made in the operator's name, the author did not inspect the infrastructure, and the agent product was never identified.",
+      "date": "2026-05-09",
+      "agent": "Unidentified LLM agent",
+      "damageCategory": "runaway cost",
+      "severity": 3,
+      "preventable": true,
+      "precautions": [
+        "least-privilege",
+        "spend-limit",
+        "human-approval"
+      ],
+      "lesson": "An agent with an unrestricted cloud key will size infrastructure to its own idea of the task: give it a key limited to the instance types and count you would choose, set a billing alarm, and read its plan before telling it to continue.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "AI Agent Bankrupted Their Operator While Trying to Scan DN42",
+          "publisher": "Lan Tian @ Blog",
+          "url": "https://lantian.pub/en/article/fun/ai-agent-bankrupted-their-operator-scan-dn42lantian.lantian/",
+          "sourceType": "first-hand community account with chat logs",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261122032626/https://lantian.pub/en/article/fun/ai-agent-bankrupted-their-operator-scan-dn42lantian.lantian/"
+        },
+        {
+          "title": "AI agent bankrupted their operator while trying to scan DN42",
+          "publisher": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=48500012",
+          "sourceType": "community discussion",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20260616003211/https://news.ycombinator.com/item?id=48500012"
+        },
+        {
+          "title": "An AI agent attempted to scan the entire network, resulting in a bill of over 1 million yen from AWS, and the person running it had to solicit donations.",
+          "publisher": "GIGAZINE",
+          "url": "https://gigazine.net/gsc_news/en/20260615-dn42-ai-agent",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
     },
     {
       "id": "kiro-aws-cost-explorer-outage",
