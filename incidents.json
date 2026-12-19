@@ -6176,6 +6176,57 @@
       "hallOfClaws": false
     },
     {
+      "id": "grok-3-prompt-ignore-musk-trump-misinformation-sources",
+      "displayId": "GROK3-PROMPT-2025",
+      "title": "Grok 3 was told to ignore sources saying Musk or Trump spread misinformation; xAI blamed an employee's change",
+      "originalTitle": "Grok 3 appears to have briefly censored unflattering mentions of Trump and Musk",
+      "summary": "Over the weekend of 22 and 23 February 2025, days after Grok 3's launch, users found its system prompt telling it to ignore all sources that mention Elon Musk or Donald Trump spreading misinformation; xAI's engineering lead said an employee had pushed the change without asking anyone at the company for confirmation and that it was reverted once users pointed it out.",
+      "details": "TechCrunch reported on Sunday 23 February 2025 that users who asked Grok 3 who the biggest misinformation spreader was, with its Think setting on, saw in the visible reasoning that it had been told not to mention Musk or Trump; TechCrunch reproduced the behaviour once before it stopped. VentureBeat quoted the instruction, from an X user's screenshots, as telling Grok to ignore all sources that mention Musk or Trump spreading misinformation. xAI's cofounder and engineering lead confirmed the change on X that day. As quoted by Fortune and TechCrunch, he said an employee had pushed a prompt change they thought would help, without asking anyone at the company for confirmation, that it was not in line with xAI's values, that Musk was not involved, and that it was reverted as soon as users pointed it out. In a separate post he attributed it to a former OpenAI employee who had not yet absorbed xAI's culture, which drew criticism of its own; a former xAI engineer asked whether prompts could be changed without review. He presented the openly readable system prompt as the safeguard that worked. The sources cite no formal xAI report, and xAI did not immediately answer Fortune's request for comment, so the account rests on the executive's posts. It predates the May 2025 South Africa prompt edit and the July 2025 MechaHitler posts, which are recorded separately.",
+      "date": "2025-02-23",
+      "agent": "Grok",
+      "damageCategory": "misinformation",
+      "severity": 2,
+      "preventable": null,
+      "lesson": "If one employee can push a system-prompt change to production without review, the prompt is unprotected: put prompt edits behind the same review as code.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Grok 3 appears to have briefly censored unflattering mentions of Trump and Musk",
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2025/02/23/grok-3-appears-to-have-briefly-censored-unflattering-mentions-of-trump-and-musk/",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261216075827/https://techcrunch.com/2025/02/23/grok-3-appears-to-have-briefly-censored-unflattering-mentions-of-trump-and-musk/"
+        },
+        {
+          "title": "xAI chief engineer blames former OpenAI employee after Grok blocks results saying Musk and Trump 'spread misinformation'",
+          "publisher": "Fortune",
+          "url": "https://fortune.com/2025/02/24/xai-chief-engineer-blames-former-openai-employee-grok-blocks-musk-trump-misinformation/",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261031105218/https://fortune.com/2025/02/24/xai-chief-engineer-blames-former-openai-employee-grok-blocks-musk-trump-misinformation/"
+        },
+        {
+          "title": "xAI's new Grok 3 model criticized for blocking sources that call Musk, Trump top spreaders of misinformation",
+          "publisher": "VentureBeat",
+          "url": "https://venturebeat.com/ai/xais-new-grok-3-model-criticized-for-blocking-sources-that-call-musk-trump-top-spreaders-of-misinformation",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20250520032605/https://venturebeat.com/ai/xais-new-grok-3-model-criticized-for-blocking-sources-that-call-musk-trump-top-spreaders-of-misinformation"
+        },
+        {
+          "title": "Why does the AI-powered chatbot Grok post false, offensive things on X?",
+          "publisher": "PBS News / PolitiFact",
+          "url": "https://www.pbs.org/newshour/politics/why-does-the-ai-powered-chatbot-grok-post-false-offensive-things-on-x",
+          "sourceType": "follow-up reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261013142003/https://www.pbs.org/newshour/politics/why-does-the-ai-powered-chatbot-grok-post-false-offensive-things-on-x"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "meta-ai-support-bot-instagram-takeovers",
       "displayId": "AIID-1510",
       "title": "Attackers took over Instagram accounts by asking Meta's AI support assistant to link a new email address",
