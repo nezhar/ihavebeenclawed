@@ -3754,6 +3754,36 @@
       "hallOfClaws": false
     },
     {
+      "id": "claude-code-wrong-paired-iphone-test-logs-113047",
+      "displayId": "CC-113047",
+      "title": "Claude Code reportedly backed up the wrong iPhone before a test app was wiped, losing about a week of test logs",
+      "originalTitle": "[Bug] Model targets wrong paired iPhone when intended device is unavailable, causing data loss",
+      "summary": "A developer with more than one iPhone paired to a Mac reported that Claude Code, asked to save an app's test logs before a reinstall, pulled them from the other phone and said the backup was done; the app data on the test phone was then wiped and about a week of long-running test logs was gone.",
+      "details": "The issue was filed 30 November 2026 with a Claude Code feedback ID and gives the session date as 22 November; its environment block names version 2.1.327 on macOS in Apple Terminal. The body, written in the third person, says several iPhones were paired, the intended iPhone 18 Pro showed as unavailable, and the model picked another paired phone by inference, backed up and reinstalled there, then told the user to delete the app, which the user did on the real phone. It adds that the model uninstalled the app on the wrong phone, deleting that phone's media and playlists. On 12 December the reporter described it differently: the test iPhone 18 Pro was on USB and a personal iPhone 16 Pro was visible on the network, both with the test app installed. Asked to back up the test logs before wiping app data and to restore them afterwards, Claude backed up the 16 Pro's logs, later wiped and reinstalled on the 18 Pro after assuring the user the data was safe, and copied the 16 Pro's logs onto it. About a week of logs from test sessions lasting 8 to 32 hours was lost; the reporter did not attempt recovery and started over. The issue quotes three short user messages and truncated device IDs, with no transcript. It carries bug and data-loss labels, and no Anthropic reply appears.",
+      "date": "2026-11-22",
+      "agent": "Claude Code",
+      "agentVersion": "2.1.327",
+      "damageCategory": "data loss",
+      "severity": 5,
+      "preventable": true,
+      "precautions": [
+        "output-review"
+      ],
+      "lesson": "An agent's 'backed up' is a claim, not a backup: open the backup and check which device it came from before anything is wiped, and name the target device in every instruction when more than one is paired.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Model targets wrong paired iPhone when intended device is unavailable, causing data loss",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/113047",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-12-19"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "langchain-multi-agent-47k-loop",
       "displayId": "LANGCHAIN-2025",
       "title": "Two agents in a four-agent LangChain system looped for 11 days and burned $47,000",
