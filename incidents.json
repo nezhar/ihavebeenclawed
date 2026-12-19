@@ -2741,7 +2741,7 @@
       "agent": "Claude Code",
       "agentVersion": "2.1.327",
       "damageCategory": "data loss",
-      "severity": 3,
+      "severity": 5,
       "preventable": true,
       "precautions": [
         "output-review"
