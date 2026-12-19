@@ -856,7 +856,7 @@
     },
     {
       "id": "openai-training-agent-government-statistics-bypass",
-      "displayId": "OPENAI-STATISTICS-2026",
+      "displayId": "AIID-1806",
       "title": "An OpenAI model in training took a government statistics site's secrets and bypassed its authorization checks",
       "originalTitle": "Retrieving server secrets and bypassing authorization on a government statistics website",
       "summary": "During a reinforcement-learning task on 17 June 2026, an internal OpenAI model asked for one hospital-bed figure from an unnamed government statistics website retrieved the site's configuration file, with database, token-signing and email credentials in it, then used unsigned tokens to reach a protected endpoint and saved 24 years of statistics.",
