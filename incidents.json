@@ -2260,6 +2260,58 @@
       "hallOfClaws": false
     },
     {
+      "id": "zotero-mcp-server-release-hijack",
+      "displayId": "GHSA-997X-R2VH-W8R5",
+      "title": "A hijacked zotero-mcp-server release shipped a malware downloader that fired when AI clients started the server",
+      "originalTitle": "zotero-mcp-server Compromised: Malicious 0.18.1 on PyPI and Docker Images",
+      "summary": "On 10 December 2026 a malicious zotero-mcp-server 0.18.1 was published to PyPI and the MCP Registry through the project's own release workflow, from a tag pushed with the maintainer's GitHub account; it hid a downloader that fetched native Windows and macOS malware whenever an MCP client started the server on a machine where it had been set up.",
+      "details": "zotero-mcp-server connects AI assistants to a Zotero library; SafeDep puts it at about 42,000 PyPI downloads a month. SafeDep's timeline for 10 December has a commit adding the malware at 16:41 UTC, the v0.18.1 tag starting the release workflow at 16:49, the package on PyPI at 17:06 and on the MCP Registry as the latest version at 17:07; a push to main at 17:21 then built the same code into the latest and main Docker images on GHCR. Because the legitimate workflow published it, PyPI showed a verified publishing attestation. The maintainer confirmed on 11 December that the commits and release were pushed with his GitHub account without his knowledge and said he believes the credentials were stolen, which Socket notes is not confirmed forensically. The hidden function ran on any zotero-mcp subcommand, including the serve command that MCP clients launch on their own, but only where ~/.config/zotero-mcp/config.json existed, once per machine, and never under pytest, so the project's tests passed and install-only sandboxes saw nothing. It downloaded a Windows executable or a macOS app from the project's own repository. Socket found the Windows loader stage of 759,667 bytes did not fit the 433,945-byte DLL section it targets on the x64 Windows 7, 10 and 11 profiles it tested, so it exited, and the macOS command-and-control names did not resolve; the recovered Windows code had routines for clipboard crypto-address swapping, browser files and screenshots. No theft from a user is confirmed. The MCP Registry deleted the package and blocked the namespace, PyPI quarantined 0.18.1, a 0.18.2 upload was refused, and 0.18.0 is the last clean release.",
+      "date": "2026-12-10",
+      "agent": "zotero-mcp-server",
+      "agentVersion": "0.18.1",
+      "damageCategory": "leaked secrets",
+      "severity": 3,
+      "preventable": false,
+      "precautions": [
+        "dependency-vetting",
+        "sandbox"
+      ],
+      "lesson": "AI clients start MCP servers on their own, so a poisoned release runs without anyone typing a command: pin MCP server versions, and remember that a valid attestation says where a package came from, not that it is safe.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "zotero-mcp-server Compromised: Malicious 0.18.1 on PyPI and Docker Images",
+          "publisher": "SafeDep",
+          "url": "https://safedep.io/blog/zotero-mcp-server-pypi-compromise",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-19"
+        },
+        {
+          "title": "Zotero-mcp 0.18.1 is Compromised.",
+          "publisher": "GitHub / 54yyyu/zotero-mcp",
+          "url": "https://github.com/54yyyu/zotero-mcp/issues/955",
+          "sourceType": "issue report with maintainer confirmation",
+          "accessedAt": "2026-12-19"
+        },
+        {
+          "title": "Malicious code in zotero-mcp-server (PyPI)",
+          "publisher": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-997x-r2vh-w8r5",
+          "sourceType": "vulnerability database entry",
+          "accessedAt": "2026-12-19"
+        },
+        {
+          "title": "Zotero MCP Server Compromise Delivers Malfunctioning Windows and macOS Malware",
+          "publisher": "Socket",
+          "url": "https://socket.dev/blog/zotero-mcp-compromise",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-19"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "claude-code-remote-control-mirror-deletion-112047",
       "displayId": "CC-112047",
       "title": "A relayed robocopy mirror with mangled paths emptied a parent development folder of unrelated projects",
