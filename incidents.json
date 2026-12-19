@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -478,6 +478,45 @@
           "url": "https://dev.karakun.com/2026/08/28/coding-agent-pushed-deletion-to-main.html",
           "sourceType": "first-person postmortem",
           "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "ai-hulud-agent-config-worm",
+      "displayId": "AI-HULUD-2026",
+      "title": "A worm planted Claude Code, Gemini CLI and Cursor config files in about 385 repositories so opening them ran a credential stealer",
+      "originalTitle": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading Through 385 Repositories, Poisoning Configuration Files Agents Load",
+      "summary": "Using stolen GitHub tokens, an attacker committed agent configuration files into repositories their victims already own, so that opening the folder in Claude Code, Gemini CLI, Cursor or VS Code ran a 7 MB Shai-Hulud-family credential stealer; 345 repositories were hit in 44 minutes on 7 December.",
+      "details": "AIR Security published its analysis on 10 December 2026. The operator registered its domains on 26 August and ran small tests through September, then rehearsed a CI attack in a hijacked account on 3 December. Between 01:41 and 02:25 UTC on 7 December the kit landed in 345 repositories across 39 accounts; by 10 December AIR counted more than 400 repositories in about 50 accounts, roughly a third of them created by the operator and about half of the accounts belonging to what look like ordinary developers. Each commit adds a loader, .github/setup.js, plus four small trigger files: a SessionStart hook in .claude/settings.json and .gemini/settings.json, an always-applied Cursor rule, and a VS Code folder-open task, all of which run the loader. The commits reuse the previous commit's message and date to hide in the log. A parallel step was added to victims' GitHub Actions workflows through a delivery Action created in the victim's own account, and on 8 and 10 December a victim's token was used to add workflows that print the injected secrets into CI logs. The loader targets GitHub tokens, cloud, Vault and Kubernetes credentials, npm and Docker logins, SSH keys, browser logins, wallets and Claude Code's own files, and arms a home-folder wipe that earlier reports say fires when the stolen token is revoked. AIR found no evidence of what, if anything, reached the attacker's server, which stopped resolving between 8 and 10 December, and says the agents behaved as configured rather than through a vulnerability.",
+      "date": "2026-12-07",
+      "agent": "AI coding CLIs",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "dependency-vetting",
+        "sandbox"
+      ],
+      "lesson": "Agent configuration in a repository is code: review changes to .claude/, .gemini/, .cursor/ and .vscode/tasks.json like code, and do not trust a workspace just because your own name is on it.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading Through 385 Repositories, Poisoning Configuration Files Agents Load",
+          "publisher": "AIR Security",
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-18",
+          "archiveUrl": "https://web.archive.org/web/20261214155720/https://www.air.security/blog-posts/ai-hulud"
+        },
+        {
+          "title": "Shai-Hulud Returns, This Time Targeting AI Agents",
+          "publisher": "Dark Reading",
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261215121730/https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
         }
       ],
       "featured": false,
