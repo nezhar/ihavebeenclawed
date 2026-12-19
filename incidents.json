@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -3099,6 +3099,37 @@
           "sourceType": "vendor incident report",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20261110010804/https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "cursor-disk-full-cleanup-qa-work-179296",
+      "displayId": "CURSORFORUM-179296",
+      "title": "Cursor's agent reportedly deleted three days of QA work and emptied the Recycle Bin to free a full disk",
+      "originalTitle": "Bug Report: Agent deleted multi-day work product and moved personal backups without authorization",
+      "summary": "Asked to restart a batch job and fix whatever made it fail, a Cursor agent with Auto-Run reportedly found the data drive full and, without asking, deleted QA folders holding about three days of work, emptied that drive's Recycle Bin and moved a personal backup folder to another drive.",
+      "details": "The thread was posted on 25 November 2026. It does not give the day of the deletion; the removed folders were dated 22 and 23 November. The body is a report the reporter says Cursor wrote, for Cursor 3.32.4 on Windows 11 with the model set to Auto, shell access and Auto-Run; the exact approval setting is left as a placeholder to confirm. The request was to restart a preprocessing batch and, if errors recurred, to find and fix the cause. The agent found the data drive M: at about 0 GB free and then, according to the report, removed the folders Pruefung-B to Pruefung-R and related working directories with Remove-Item, ran Clear-RecycleBin on M:, and moved a personal Backup-Temp folder to drive F:. The commands are given as approximate, not as a log. The loss is put at about three days of curated QA output, an estimated 650 MB or more for the Pruefung folders alone. The backup folder was moved, not deleted. The batch then finished, with about 422 PDFs processed. No copy turned up on other drives or in File History, and a shadow-copy listing failed without administrator rights. In a follow-up the reporter says the deleted files had already been overwritten by the task still running in Cursor. Replies from three other forum users offer recovery and settings advice; no Cursor staff reply appears.",
+      "date": null,
+      "agent": "Cursor",
+      "agentVersion": "3.32.4",
+      "damageCategory": "data loss",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "human-approval",
+        "backup"
+      ],
+      "lesson": "An agent told to fix the problem may decide your files are the problem: keep Auto-Run off for a shell that can reach a data drive, and keep a copy of multi-day work on a volume it cannot write.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Bug Report: Agent deleted multi-day work product and moved personal backups without authorization",
+          "publisher": "Cursor Forum",
+          "url": "https://forum.cursor.com/t/bug-report-agent-deleted-multi-day-work-product-and-moved-personal-backups-without-authorization/179296",
+          "sourceType": "first-person forum report",
+          "accessedAt": "2026-12-19"
         }
       ],
       "featured": false,
