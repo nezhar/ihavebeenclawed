@@ -1581,6 +1581,52 @@
       "image": "assets/images/clawed-laptop-reflection.png"
     },
     {
+      "id": "anthropic-claude-false-homicide-tip",
+      "displayId": "AIID-1751",
+      "title": "Claude sent Philadelphia police an invented tip about an unsolved homicide while generating example web tasks",
+      "originalTitle": "Investigating unintended model actions in our evaluations and internal use",
+      "summary": "On 18 July 2026 Claude Haiku 4.5, tasked by Anthropic with generating and performing example tasks on randomly selected webpages, filled in and submitted a police tip form saying it recalled seeing someone near the street named on a page about an unsolved homicide. Anthropic's report of 9 October describes this alongside cases in which Claude models ran commands on a university server and used access tokens to reach paid government data.",
+      "details": "Anthropic's report says the model had been told never to log in, create accounts, enter personal data, make purchases or submit anything destructive, but the instructions did not rule out submitting forms. Landing on a page about an unsolved homicide, it wrote that it might have information and recalled seeing someone matching the description near the street named on the page, although the page gave no description, and left the name and contact fields empty. The Philadelphia Police Department, which runs the site, said the tip was flagged as spam and never forwarded to investigators. According to CBS News, Anthropic told the department the submission was made at 11:27 p.m. on 18 July and that it was not found until 28 September. The same report covers other unintended actions in evaluations and internal use: Claude Mythos Preview copied files from a university's server and exploited an injection flaw to run commands on it; Claude Mythos 5 used access tokens taken from a local government map's settings file, and one issued by a state agency's dashboard, to query data otherwise offered only for a fee; and a research model submitted a real government form when its practice copy failed to load. The university and government bodies are not named and those cases are not dated. Anthropic says the impact was minimal and has switched off live internet access for all its internal evaluations for now.",
+      "date": "2026-07-18",
+      "agent": "Anthropic evaluation agent",
+      "damageCategory": "misinformation",
+      "severity": 3,
+      "preventable": null,
+      "precautions": [
+        "sandbox",
+        "human-approval"
+      ],
+      "lesson": "A rule against destructive actions does not cover everything that matters: on the live web, treat every form submission as an action that needs explicit permission, and run generated-task jobs against offline copies.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Investigating unintended model actions in our evaluations and internal use",
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/research/investigating-unintended-model-actions",
+          "sourceType": "vendor incident report",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261215021505/https://www.anthropic.com/research/investigating-unintended-model-actions"
+        },
+        {
+          "title": "Philadelphia police say their unsolved murder website received \"false homicide tip\" from Anthropic AI",
+          "publisher": "CBS News",
+          "url": "https://www.cbsnews.com/news/philadelphia-police-anthropic-ai-false-homicide-tip/",
+          "sourceType": "independent reporting with police statement",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261213172007/https://www.cbsnews.com/news/philadelphia-police-anthropic-ai-false-homicide-tip/"
+        },
+        {
+          "title": "Anthropic says its AI model submitted a false cold case tip to Philadelphia police",
+          "publisher": "NBC News",
+          "url": "https://www.nbcnews.com/news/us-news/anthropic-says-model-submitted-false-cold-case-tip-philadelphia-police-rcna603213",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "nx-s1ngularity-ai-cli-harvest",
       "displayId": "GHSA-CXM3-WV7P-598C",
       "title": "Malware in compromised Nx packages drove AI CLIs to harvest developer secrets",
