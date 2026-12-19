@@ -1391,7 +1391,7 @@
     },
     {
       "id": "miou-fake-mcp-servers-beretta-stealer",
-      "displayId": "MIOU-2026",
+      "displayId": "MIOU",
       "title": "Fake MCP servers for two crypto exchanges ran a stealer and a clipboard hijacker once an AI client started them",
       "originalTitle": "MIOU After Disclosure: 910 Live Malicious Repos, Fake MCP Servers Back at #1, and a 27,170 USDT Clipper Payment",
       "summary": "A malware operation that Apiiro named MIOU publishes trojanized Python MCP servers and crypto tools on GitHub; when Claude Desktop, Cursor or Cline launches one on Windows, it loads the Beretta infostealer and a clipboard hijacker before the first tool call, and the hijacker's wallets took in a single 27,170 USDT payment on 18 November 2026.",
