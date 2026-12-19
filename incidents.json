@@ -3115,7 +3115,7 @@
       "agent": "Cursor",
       "agentVersion": "3.32.4",
       "damageCategory": "data loss",
-      "severity": 4,
+      "severity": 5,
       "preventable": true,
       "precautions": [
         "human-approval",
