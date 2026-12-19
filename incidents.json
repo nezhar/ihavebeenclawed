@@ -4267,7 +4267,7 @@
     },
     {
       "id": "pi-env-key-router-leak",
-      "displayId": "PI-ROUTER-KEY-2026",
+      "displayId": "HN-50895210",
       "title": "A Pi agent session read a .env file and the OpenAI key inside was abused a month later",
       "originalTitle": "How I got hacked and now treat local security with more care",
       "summary": "A developer running the Pi agent with a DeepSeek model through a third-party LLM router saw the model read a .env file holding an OpenAI key; about a month later the key was abused and OpenAI billed him about $40 over his limit.",
