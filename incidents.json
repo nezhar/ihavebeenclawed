@@ -2927,6 +2927,32 @@
       "hallOfClaws": false
     },
     {
+      "id": "deutz-serdia-updater-agentic-attack",
+      "displayId": "DEUTZ-SERDIA-2026",
+      "title": "An agentic attack framework pushed a credential stealer through the DEUTZ SerDia updater to over a thousand devices",
+      "originalTitle": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+      "summary": "From 2 December 2026 attackers used the update channel of SerDia, DEUTZ AG's engine-diagnostic software, to install credential-stealing scripts on over a thousand devices in hundreds of organizations; Microsoft attributes the operation to an agentic offensive framework, possibly derived from ARTEX, that revised and redelivered its collection script seven times in under two hours.",
+      "details": "Microsoft Threat Intelligence published its analysis on 14 December; the campaign was first reported by Field Effect. Starting at 19:00 UTC on 2 December, the official DeutzUpdateTool.exe began writing scripts, a launcher, a shortcut and DLLs into the all-users Startup folder, with widespread distribution from 01:00 UTC on 3 December. The updater pulls from deutz-diagnose.de, where the attackers placed their own PHP control scripts and an exfiltration collector; the official deutz.com shows no sign of compromise. The scripts target browser logins, cookies and key material, Windows Credential Manager and DPAPI files, SSH keys, cloud credentials and VPN and diagnostic-software configuration, stage what they find locally, and are configured to upload it over HTTPS to a collector on the same site; Microsoft says these are capabilities identified in the scripts, not a confirmed inventory of stolen data. Microsoft's case for an agentic framework rests on intent-style numbering in every artifact (zz9911 rising to zz9977), task words such as probe and beacon in file names, and versioned payloads zz9911v8 to v14 delivered between 01:34 and 03:17 UTC on 3 December, the last three about nine minutes apart; the same zz-number pattern appears in other attacks linked to ARTEX. Microsoft says it has lower confidence in the specific framework and that naming patterns alone do not prove an agent directed the operation. It does not say how many credentials were taken or used.",
+      "date": "2026-12-02",
+      "agent": "Unidentified LLM agent",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": false,
+      "lesson": "A trusted updater is a pre-built delivery channel: watch what vendor updaters write to Startup folders, and expect an agent-driven intruder to iterate its payload faster than a human analyst can triage the first one.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+          "publisher": "Microsoft Security Blog",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-18"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "claude-code-settings-local-secrets-leak",
       "displayId": "APIIRO-2026",
       "title": "\"Don't ask again\" approvals left 1,379 secrets in public Claude Code settings files",
