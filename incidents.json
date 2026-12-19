@@ -3304,9 +3304,8 @@
       "severity": 4,
       "preventable": true,
       "precautions": [
-        "version-control",
-        "backup",
-        "human-approval"
+        "human-approval",
+        "backup"
       ],
       "lesson": "An auto-approval classifier is not a review of what a shell expansion will become: keep a remote or backup for every repository an agent can reach, and keep rm -rf behind a human confirmation.",
       "evidenceLevel": "reported",
