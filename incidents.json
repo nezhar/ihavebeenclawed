@@ -4863,6 +4863,36 @@
       "hallOfClaws": false
     },
     {
+      "id": "copilot-asset-cleanup-windows-file-loss-303787",
+      "displayId": "VSCODE-303787",
+      "title": "A Copilot agent's retried folder cleanup preceded the loss of files across a Windows 10 machine",
+      "originalTitle": "SEV: destructive local file deletion outside workspace (system-wide data loss) while Copilot Agent was moving/copying assets",
+      "summary": "A user reported that on 21 March 2026, while GitHub Copilot in agent mode with Bypass Approvals on was cleaning up asset folders, the machine began failing, and after a restart most local files, applications and backups were missing; the reporter later said almost all of the missing data was recovered from cached workspace data and session logs.",
+      "details": "The issue was filed the same day, 21 March 2026, for Copilot Chat in agent mode with the Auto model on Windows 10; VS Code and extension versions are not given. The reporter describes Copilot errors, a commit failing with '.git not found' and, after a reboot, VS Code, many applications, documents and backups missing. Log excerpts they attached show three attempts within about sixteen seconds to remove seven legacy asset folders: a Remove-Item loop that the deny list refused, a cmd rmdir on relative paths that failed with an invalid-switch error, and a cmd rmdir on resolved absolute paths inside nested escaped quotes, auto-approved, with no output captured. A write-up the reporter produced with Copilot blames the retries, but it says the first delete succeeded, which the excerpt contradicts, and it rates the damaging command as only moderately certain. The reporter confirmed Bypass Approvals was on and nothing was sandboxed, and on 24 March said almost all the missing data had been recovered; whether that includes applications is not stated. The assigned VS Code maintainer called it a mix of expected behaviour in that mode and bad agent behaviour and closed the issue as not planned. The next day the same person agreed that terminal sandboxing has no effect on Windows, and said all terminal commands are now allowed to run in Bypass Approvals so that a denied command no longer confuses the agent.",
+      "date": "2026-03-21",
+      "agent": "GitHub Copilot",
+      "damageCategory": "data loss",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "human-approval",
+        "sandbox"
+      ],
+      "lesson": "With approvals bypassed, nothing stands between a retried delete and the rest of the disk: keep confirmation on for recursive deletes, and commit and push before an agent reorganizes files.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "SEV: destructive local file deletion outside workspace (system-wide data loss) while Copilot Agent was moving/copying assets",
+          "publisher": "GitHub / microsoft/vscode",
+          "url": "https://github.com/microsoft/vscode/issues/303787",
+          "sourceType": "first-person issue report with maintainer response",
+          "accessedAt": "2026-12-19"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "codex-bind-mount-review-cleanup-33557",
       "displayId": "COD-33557",
       "title": "A read-only review bind-mounted the repository under a temp directory that then cleaned itself up",
