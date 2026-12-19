@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -1805,6 +1805,44 @@
           "url": "https://github.com/anthropics/claude-code/issues/89014",
           "sourceType": "first-person issue report",
           "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "claude-shared-chats-search-indexing",
+      "displayId": "CLAUDE-SHARE-2025",
+      "title": "Shared Claude chats turned up in Google and Bing search results, and did so again ten months later",
+      "originalTitle": "Hundreds Of Anthropic Chatbot Transcripts Showed Up In Google Search",
+      "summary": "In September 2025 Forbes found hundreds of Claude conversations that users had turned into share links in Google's index; in July 2026 Wired reported that shared chats had turned up in Google and Bing again and that the pages carried no noindex tag.",
+      "details": "Forbes reported on 8 September 2025 that Google estimated it had indexed just under 600 shared Claude conversations, and that the results disappeared that Monday. According to Forbes the transcripts included prompts written by Anthropic staff, work chats that revealed names and email addresses, and replies quoting parts of uploaded files. An Anthropic spokesperson said the pages were visible on Google and Bing only because users had posted the links themselves and that its robots.txt tells crawlers to stay away; one identifiable user told Forbes they had not posted their work chat online. Wired reported on 27 July 2026 that people had found shared chats in search results again over the preceding weekend, apparently first flagged on Reddit, among them a question about which political party to join, one about whether attorneys must self-report an ethics violation, and erotic role play. Bing still showed about 612 results for claude.ai/share. Wired found that the pages it sampled had no noindex tag, which Google and Bing both say they look for in addition to robots.txt, and that the tag was still missing after Google's results had cleared. Anthropic said the links are not guessable and did not answer why the tag was absent. How many users were affected is not known.",
+      "date": "2025-09-08",
+      "agent": "Claude",
+      "damageCategory": "leaked secrets",
+      "severity": 3,
+      "preventable": null,
+      "precautions": [
+        "secret-hygiene"
+      ],
+      "lesson": "A share link is a public web page with no login: keep names, work material and credentials out of chats you share, and revoke links you no longer need under Settings, Privacy, Shared chats.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Hundreds Of Anthropic Chatbot Transcripts Showed Up In Google Search",
+          "publisher": "Forbes",
+          "url": "https://www.forbes.com/sites/iainmartin/2025/09/08/hundreds-of-anthropic-chatbot-transcripts-showed-up-in-google-search/",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20260807213835/https://www.forbes.com/sites/iainmartin/2025/09/08/hundreds-of-anthropic-chatbot-transcripts-showed-up-in-google-search/"
+        },
+        {
+          "title": "Private Claude Chats Exposed in Google and Bing Search Results",
+          "publisher": "WIRED",
+          "url": "https://www.wired.com/story/private-claude-chats-exposed-in-google-and-bing-search-results/",
+          "sourceType": "follow-up reporting with company statement",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261209061630/https://www.wired.com/story/private-claude-chats-exposed-in-google-and-bing-search-results/"
         }
       ],
       "featured": false,
