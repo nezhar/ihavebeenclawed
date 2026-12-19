@@ -2293,6 +2293,49 @@
       "hallOfClaws": false
     },
     {
+      "id": "character-ai-homepage-refresh-chat-exposure",
+      "displayId": "AIAAIC1848",
+      "title": "A Character.AI homepage update made parts of some users' accounts and chats visible to other users for ten minutes",
+      "originalTitle": "Sharing More About the Recent Incident",
+      "summary": "In December 2024 Character.AI said that an attempt to refresh the featured Characters on its homepage had mistakenly made parts of a small number of users' account pages, in some cases including the first page of a chat, visible to other users for about ten minutes.",
+      "details": "Character.AI's post, published on 18 December 2024 (UTC), does not give the date of the incident. It says the change exposed parts of affected users' account pages, which depending on the user could include a username, name, bio, Characters, personas, voices or chats. In most cases only a single section was visible, and where chats were involved the majority of affected users had just the first page of one conversation with one Character shown. The company puts the window at about ten minutes and the share of users with anything visible at under 0.01%, without giving a number. It apologised, called the incident a failure of users' trust, and said it was revising its process for changes to critical infrastructure and adding technical controls. From the outside it looked different: Futurism reported on 13 December 2024 that many users on Reddit and X said they had been signed into a stranger's account and could see chat history, personas and identifying information, and a spokesperson at that point confirmed only that an issue had been found and quickly corrected. The company's later account does not mention account mix-ups, and neither source reconciles the two descriptions. AIAAIC lists the event as AIAAIC1848, dated December 2024. The exposure came from a change the company made to its platform, not from anything a chatbot did.",
+      "date": null,
+      "agent": "Character.AI",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": false,
+      "lesson": "A routine content change should not be able to alter who can see private data: keep visibility controls apart from homepage publishing, and test the change path before it reaches production.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Sharing More About the Recent Incident",
+          "publisher": "Character.AI",
+          "url": "https://blog.character.ai/sharing-more-about-the-recent-incident/",
+          "sourceType": "official company statement",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261125134934/https://blog.character.ai/sharing-more-about-the-recent-incident/"
+        },
+        {
+          "title": "Controversial Chatbot Company Character.AI Appears to Have Accidentally Let Users See Each Others' Chat Histories",
+          "publisher": "Futurism",
+          "url": "https://futurism.com/chatbot-character-ai-chat-histories",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261208041632/https://futurism.com/chatbot-character-ai-chat-histories"
+        },
+        {
+          "title": "Character AI users are able to see each others' chat histories",
+          "publisher": "AIAAIC Repository",
+          "url": "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/character-ai-users-are-able-to-see-each-others-chat-histories",
+          "sourceType": "curated incident record",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20260817141013/https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/character-ai-users-are-able-to-see-each-others-chat-histories"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "coomer-lindell-ai-citation-sanctions",
       "displayId": "DCOLO-22-1129",
       "title": "Mike Lindell’s lawyers were sanctioned over AI-hallucinated citations",
