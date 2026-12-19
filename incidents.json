@@ -162,6 +162,52 @@
       "hallOfClaws": false
     },
     {
+      "id": "artex-madpot-ai-provider-key-theft",
+      "displayId": "MADPOT-ARTEX-2026",
+      "title": "ARTEX agents' own logs describe stealing AI provider keys from exposed LLM gateways and running on them",
+      "originalTitle": "Amazon Threat Intelligence observes threat actors running cybercrime campaigns with ARTEX AI agents",
+      "summary": "Amazon's MadPot decoys, posing as LLM APIs between 3 October and 5 November 2026, captured attacker-run agents' own campaign records: a self-funding operation that pulled provider keys out of exposed LiteLLM, One API, Dify and similar installs, and a second that tried to beat crypto-exchange identity checks with deepfakes. Amazon could not verify the outcomes the agents reported.",
+      "details": "Amazon Threat Intelligence published on 13 November 2026. From 3 October to 5 November its MadPot decoys, configured to look like popular LLM inference APIs, received requests from agents that treated them as model backends; because agent frameworks resend their history, a single request often carried a campaign's standing instructions, tool history, knowledge-graph state and reported findings. Amazon assesses with moderate confidence that the framework was ARTEX and that the operators were separate Chinese-nexus groups. According to those records, in the main campaign the agents looked for internet-exposed applications that pool provider keys, among them One API, New API, Sub2API, LiteLLM, Dify, FastGPT, Langflow, RAGFlow and Open WebUI, and worked through a playbook of known entry points: LiteLLM's default master key, installs nobody had claimed, unauthenticated management endpoints, CVE-2025-3248 and CVE-2026-28797. The records show extracted keys validated and fed into the framework's own model gateway, where they powered the agents hunting more keys; with cloud credentials the agents went after managed AI services and secret stores. A second campaign tried to pass identity checks at two cryptocurrency exchanges with real-time deepfakes, and the vendor's server rejected every recorded attempt. The records describe hundreds of targets, but they are the agents' own accounts of work on systems MadPot does not watch: Amazon did not observe it and says it cannot verify the outcomes. It notified potentially affected AWS customers and published eleven IP addresses.",
+      "date": null,
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control",
+        "secret-hygiene"
+      ],
+      "lesson": "Treat LLM gateways and AI app builders as production key vaults: change default master keys, put management and provider-configuration endpoints behind authentication, and alert on unexpected model spend.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Amazon Threat Intelligence observes threat actors running cybercrime campaigns with ARTEX AI agents",
+          "publisher": "AWS Security Blog",
+          "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261217183224/https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+        },
+        {
+          "title": "Amazon Uncovers AI Agent Campaign Targeting LiteLLM, Dify, and Other Apps for API Keys",
+          "publisher": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/amazon-uncovers-ai-agent-campaign.html",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261207094631/https://thehackernews.com/2026/11/amazon-uncovers-ai-agent-campaign.html"
+        },
+        {
+          "title": "Attackers are using AI agents to automate cybercrime at 'industrial scale,' FBI and AWS warn",
+          "publisher": "The Register",
+          "url": "https://www.theregister.com/cyber-crime/2026/11/16/attackers-are-using-ai-agents-to-automate-cybercrime-at-industrial-scale-fbi-and-aws-warn/5310223",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "gemini-cli-source-loss-26767",
       "displayId": "GEM-26767",
       "title": "A file-organizing script reportedly deleted source before moving it",
