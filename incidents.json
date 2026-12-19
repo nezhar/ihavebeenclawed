@@ -1981,7 +1981,7 @@
     },
     {
       "id": "mandiant-accounting-agent-denial-of-wallet",
-      "displayId": "MANDIANT-2026",
+      "displayId": "MANDIANT-CASE-STUDY-6",
       "title": "An accounting agent stuck in a retry loop ran up about $50,000 in cloud charges in under an hour",
       "originalTitle": "AI Risk and Resilience in 2026: A Mandiant Special Report",
       "summary": "A Mandiant report describes an unnamed financial services provider whose ledger-reconciliation agent hit a corrupted value, retried in an unbounded loop, and made more than 15,000 costly API calls in under an hour, producing a bill spike of about $50,000 and locking a database that live transactions depended on.",
