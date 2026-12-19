@@ -6345,6 +6345,44 @@
       "hallOfClaws": false
     },
     {
+      "id": "vanderbilt-peabody-chatgpt-condolence-email",
+      "displayId": "VANDERBILT-2023",
+      "title": "A Vanderbilt office sent students a condolence email about a campus shooting that credited ChatGPT",
+      "originalTitle": "Peabody EDI Office responds to MSU shooting with email written using ChatGPT",
+      "summary": "On 16 February 2023 the equity, diversity and inclusion office of Vanderbilt's Peabody College emailed students about the Michigan State University shooting with a closing line crediting a paraphrase from ChatGPT; the office apologised the next day, and an associate dean and an assistant dean who had signed it stepped back from their responsibilities during a review.",
+      "details": "The Vanderbilt Hustler, the student newspaper, reported the note at the bottom of the email, which CNN quoted as citing a paraphrase from OpenAI's ChatGPT, a personal communication dated 15 February 2023. The message spoke in general terms about inclusive environments, mentioned Peabody once, and referred to recent Michigan shootings in the plural although there had been one. Students and a graduate quoted by the paper called it disrespectful to victims and at odds with a message about community. On 17 February the associate dean for equity, diversity and inclusion sent a follow-up calling the use of ChatGPT poor judgment and saying it contradicted the college's values. A university spokesperson told the Hustler that the university does not use ChatGPT or other AI systems to generate messages. On 21 February, CNN reported, Vanderbilt said the associate dean and an assistant dean who had signed the email had stepped back from their responsibilities while the college carried out a review, and the dean of Peabody College said in a statement that the email had not gone through the college's normal layers of review and that administrators including herself had not known of it before it was sent. Neither source reports the outcome of that review. No source describes a malfunction by the tool; the failure they describe was choosing it for this message and sending the result without the usual review.",
+      "date": "2023-02-16",
+      "agent": "ChatGPT",
+      "damageCategory": "embarrassment",
+      "severity": 2,
+      "preventable": true,
+      "precautions": [
+        "output-review"
+      ],
+      "lesson": "Decide which messages a person must write, and keep the review step for anything sent in the institution's name; a disclosure line does not make a generated condolence acceptable.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Peabody EDI Office responds to MSU shooting with email written using ChatGPT",
+          "publisher": "The Vanderbilt Hustler",
+          "url": "https://vanderbilthustler.com/2023/02/17/peabody-edi-office-responds-to-msu-shooting-with-email-written-using-chatgpt/",
+          "sourceType": "student newspaper reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261031032034/https://vanderbilthustler.com/2023/02/17/peabody-edi-office-responds-to-msu-shooting-with-email-written-using-chatgpt/"
+        },
+        {
+          "title": "Vanderbilt University apologizes for using ChatGPT to write mass-shooting email",
+          "publisher": "CNN Business",
+          "url": "https://www.cnn.com/2023/02/22/tech/vanderbilt-chatgpt-shooting-email",
+          "sourceType": "reporting with official statement",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261104213805/https://www.cnn.com/2023/02/22/tech/vanderbilt-chatgpt-shooting-email/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "samsung-chatgpt-source-upload",
       "displayId": "SAMSUNG-2023",
       "title": "Samsung engineers uploaded source code and meeting notes to ChatGPT",
