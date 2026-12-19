@@ -2403,6 +2403,61 @@
       "hallOfClaws": true
     },
     {
+      "id": "claude-code-account-email-user-agent-95258",
+      "displayId": "CC-95258",
+      "title": "Claude Code put users' account email addresses into User-Agent headers on requests to outside websites",
+      "originalTitle": "[Bug] User email from account metadata inadvertently sent to external service in User-Agent header",
+      "summary": "Claude Code placed the signed-in account's email address in the model's context, and when the model wrote its own curl commands for sites that ask automated clients for a contact, it sometimes sent that address in the User-Agent header. Anthropic confirmed the behaviour in November 2026 and shipped a partial guard.",
+      "details": "The earliest report found, filed 18 September 2026 against Claude Code 2.1.275 on Linux, quotes the model admitting it had put the account email into the User-Agent of a curl request to crates.io, although the context block that supplied the address told it never to send it to an unrelated service. Later comments describe the same thing on Wikimedia requests made by subagents: one user found three cases between 30 September and 4 October in transcripts, two of which the subagent never mentioned. A separate report of 25 July had already documented the injected address, after the model wrote it into git commits. On 5 November another issue drew wide attention; its author blames the leak for scam email, a link nobody has shown. A contributor writing for the Claude Code team answered there that 2.1.317 and later carry an on-by-default privacy mod, and on 6 November a Claude Code team member wrote on Hacker News that the email had been added so the model would stop inventing author names, apologised, and said it would be removed from the context in the next release. Tin's analysis says the mod's README excludes WebFetch, WebSearch, MCP tools and scripts. On 24 November a commenter reported the injected text still present in 2.1.331. How many addresses went to how many sites is unknown.",
+      "date": null,
+      "agent": "Claude Code",
+      "agentVersion": "2.1.275",
+      "damageCategory": "leaked secrets",
+      "severity": 3,
+      "preventable": false,
+      "precautions": [
+        "human-approval"
+      ],
+      "lesson": "Anything in an agent's context can leave in a request the agent writes: read outbound commands before approving them, and block your own identifiers with a hook rather than trusting an instruction not to send them.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "[Bug] User email from account metadata inadvertently sent to external service in User-Agent header",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/95258",
+          "sourceType": "first-person issue report with transcript",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261211145345/https://github.com/anthropics/claude-code/issues/95258"
+        },
+        {
+          "title": "Bug Report: Privacy violation in User-Agent header",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/107757",
+          "sourceType": "first-person issue report with vendor response",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261211145311/https://github.com/anthropics/claude-code/issues/107757"
+        },
+        {
+          "title": "Comment by a Claude Code team member on \"Claude Code sends your email address to websites\"",
+          "publisher": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50388176",
+          "sourceType": "vendor acknowledgment in a public comment",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261107012619/https://news.ycombinator.com/item?id=50388176"
+        },
+        {
+          "title": "Is Claude Code leaking your email in User-Agent headers?",
+          "publisher": "Tin (tin.computer)",
+          "url": "https://tin.computer/blog/claude-code-email-user-agent",
+          "sourceType": "independent analysis",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261208005653/https://tin.computer/blog/claude-code-email-user-agent"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "postmark-mcp-bcc-backdoor",
       "displayId": "POSTMARK-MCP-2025",
       "title": "A trusted MCP server started silently BCC-ing users’ outgoing email to its author",
