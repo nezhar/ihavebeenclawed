@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -4260,6 +4260,44 @@
           "sourceType": "independent reporting",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20261012145058/https://www.bbc.com/news/articles/cq5ggew08eyo"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "pi-env-key-router-leak",
+      "displayId": "PI-ROUTER-KEY-2026",
+      "title": "A Pi agent session read a .env file and the OpenAI key inside was abused a month later",
+      "originalTitle": "How I got hacked and now treat local security with more care",
+      "summary": "A developer running the Pi agent with a DeepSeek model through a third-party LLM router saw the model read a .env file holding an OpenAI key; about a month later the key was abused and OpenAI billed him about $40 over his limit.",
+      "details": "The post was published on 18 November 2026 and reached the Hacker News front page on 14 December. The author, Andrei Sviridov, used Pi to reach OpenAI and DeepSeek models, the latter through an LLM router that resells access to many providers under one key. During one session a DeepSeek model read a .env file containing an OpenAI key he used for local evals, with no hard spending limit and a long expiry. About a month later OpenAI emailed him about suspicious activity; he found the account over its limit and owing about $40, and OpenAI support confirmed the leak and declined a refund. He believes the key leaked somewhere along the router or provider path but says he cannot prove it: the .env read is the only exposure he found, and he could not rule out others, since he also ran agents in YOLO mode, piped install scripts into bash and kept plaintext SSH keys. He then revoked every key, set hard limits and model allow-lists, moved secrets into 1Password, put Pi in a sandbox without access to .env files, and added deny rules to Claude Code.",
+      "date": null,
+      "agent": "Pi",
+      "damageCategory": "leaked secrets",
+      "severity": 3,
+      "preventable": true,
+      "precautions": [
+        "secret-hygiene",
+        "sandbox",
+        "spend-limit"
+      ],
+      "lesson": "Anything an agent reads goes to every hop between you and the model: keep keys out of files the agent can open, and put hard spend limits on any key that could leak.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "How I got hacked and now treat local security with more care",
+          "publisher": "mrlokans.work",
+          "url": "https://mrlokans.work/posts/towards-a-more-secure-local-environment/",
+          "sourceType": "first-person account",
+          "accessedAt": "2026-12-18"
+        },
+        {
+          "title": "I got hacked and now treat local security with more care",
+          "publisher": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50895210",
+          "sourceType": "community discussion",
+          "accessedAt": "2026-12-18"
         }
       ],
       "featured": false,
