@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -3595,6 +3595,52 @@
           "sourceType": "first-person issue report",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20260912140241/https://github.com/anthropics/claude-code/issues/65563"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "withers-aberdeen-ai-citations-both-sides-sanctions",
+      "displayId": "NDMISS-24-218",
+      "title": "A federal judge removed all four lawyers from a Mississippi case after both sides filed AI-hallucinated citations",
+      "originalTitle": "Sanctions Order, Withers v. City of Aberdeen",
+      "summary": "In Withers v. City of Aberdeen, a fee dispute in the Northern District of Mississippi, briefs from both the plaintiff's and the city's lawyers cited cases that do not exist; on 8 June 2026 the court fined all four attorneys, removed them from the case and barred the two out-of-state drafters from the district for two years.",
+      "details": "The court found six nonexistent cases in three filings from late 2025: four in two memoranda for the City of Aberdeen and two in the plaintiff's opposition to summary judgment. It issued a show-cause order on 10 December 2025, and both sides then admitted in motions to correct that the citations came from unverified AI use. At the 20 January 2026 hearing the plaintiff's out-of-state counsel said she had drafted with First Drafts, an AI drafting program, for about six months and did not know it could invent cases, an explanation the judge did not believe. The city's out-of-state counsel said she had used unnamed research software that her firm had been using for only ninety days before the show-cause order and that, the court found, she knew was not built for Mississippi law. Both local counsel had signed the filings, or let their signature be added, without checking them. After the hearing the court stayed the case and cancelled a trial set for 23 March 2026. The sanctions order revoked both pro hac vice admissions, fined the drafters $2,500 and $3,500, disqualified the two local counsel and fined them $1,000 each, sent the order to three state bars, and gave the parties sixty days to find new lawyers. The Mississippi Free Press notes the judge has accused neither client of wrongdoing.",
+      "date": "2026-06-08",
+      "agent": "Multiple AI tools",
+      "damageCategory": "legal harm",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "output-review"
+      ],
+      "lesson": "Whoever signs a filing owns its citations: read every cited authority yourself before it is filed, including the ones co-counsel or their tool supplied.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Sanctions Order, Withers v. City of Aberdeen, No. 1:24-cv-218 (N.D. Miss.), document 123",
+          "publisher": "U.S. District Court for the Northern District of Mississippi / CourtListener",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.msnd.50181/gov.uscourts.msnd.50181.123.0.pdf",
+          "sourceType": "court order",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261210192844/https://storage.courtlistener.com/recap/gov.uscourts.msnd.50181/gov.uscourts.msnd.50181.123.0.pdf"
+        },
+        {
+          "title": "Mississippi Judge Boots Lawyers From Both Sides of Case for 'Blindly Relying on' AI",
+          "publisher": "Mississippi Free Press",
+          "url": "https://www.mississippifreepress.org/ai-hallucinations-prompt-mississippi-judge-to-boot-all-lawyers-from-case-for-blindly-relying-on-technology/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20260628131817/https://www.mississippifreepress.org/ai-hallucinations-prompt-mississippi-judge-to-boot-all-lawyers-from-case-for-blindly-relying-on-technology/"
+        },
+        {
+          "title": "Federal judge removes attorneys from Mississippi case for irresponsible AI use",
+          "publisher": "Mississippi Today",
+          "url": "https://mississippitoday.org/2026/06/11/mississippi-judge-ousts-lawyers-ai/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261007041927/https://mississippitoday.org/2026/06/11/mississippi-judge-ousts-lawyers-ai/"
         }
       ],
       "featured": false,
