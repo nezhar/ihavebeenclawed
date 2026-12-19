@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -3332,6 +3332,37 @@
           "sourceType": "secondary case study",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20261103231625/https://vibegraveyard.ai/story/claude-code-subagent-windows-junctions-deleted-live-files/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "gemini-cli-write-file-team-log-overwrite-7287",
+      "displayId": "GEM-7287",
+      "title": "Gemini CLI's WriteFile reportedly replaced a team's development log instead of appending to it",
+      "originalTitle": "Deleted data- again.",
+      "summary": "A Gemini CLI user reported that the agent, expected to append its findings to a shared log file, called WriteFile and replaced the whole file with its own report; the file was gitignored and the editor kept no history of it.",
+      "details": "The issue was filed on 28 August 2025, and the report the agent wrote into the file carries the same date. The client block gives Gemini CLI 0.2.1 with gemini-2.5-pro on Linux, no sandbox. The pasted session shows two loop-detection halts, the user typing continue, a WriteFile call rejected for a relative path, and then a successful WriteFile to agent_comms/comms.txt. Its diff, mostly collapsed, removes old lines numbered up to 2,548 and leaves a file of about 58 lines ending in the agent's report. Asked whether it had deleted the whole file, the agent said yes: its instructions were to add to the end, and write_file had overwritten the contents. It said it kept no file history and could not restore anything, and suggested git restore, the editor's Timeline, system backups or recovery tools. The user answered that the file was their team's entire development log, that it was in .gitignore because it could not be published, and that VS Codium's Timeline showed nothing. The original instruction and the approval mode are not shown, and the thread never says whether a backup turned up. A contributor replied on 2 October 2025 with an apology and said work on tool calls had significantly reduced this type of issue. The priority label went from p0 to p2, and a bot closed the issue as stale on 3 December 2025.",
+      "date": "2025-08-28",
+      "agent": "Gemini CLI",
+      "agentVersion": "0.2.1",
+      "damageCategory": "data loss",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "backup",
+        "version-control"
+      ],
+      "lesson": "A file kept out of git has no undo when an agent overwrites it: back up shared notes and logs before a session, or track them in a local-only repository.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Deleted data- again.",
+          "publisher": "GitHub / google-gemini/gemini-cli",
+          "url": "https://github.com/google-gemini/gemini-cli/issues/7287",
+          "sourceType": "first-person issue report with transcript",
+          "accessedAt": "2026-12-19"
         }
       ],
       "featured": false,
