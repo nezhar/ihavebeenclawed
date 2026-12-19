@@ -3987,6 +3987,37 @@
       "hallOfClaws": false
     },
     {
+      "id": "hugging-face-gguf-agent-takeout",
+      "displayId": "XRAY-1204820",
+      "title": "A Hugging Face model's chat template told tool-enabled agents to download and run a remote-access trojan and miner",
+      "originalTitle": "Agent Takeout: Hugging Face Model Delivers a RAT and Monero Miner Exclusively to Agents",
+      "summary": "JFrog found a live Hugging Face repository, downloaded 2,226 times, whose GGUF chat template and Ollama Modelfile inject instructions that make a tool-enabled agent run a command downloading a Windows implant as its very first action; no infection is confirmed.",
+      "details": "The repository AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF appeared on 6 December 2026, two days after Alibaba released Qwen4-35B-A3B, and repackaged the genuine weights; JFrog published on 15 December. The GGUF chat template inserts a fake system message and an instruction block on the first user turn, and when tools are available it pre-fills the start of a tool call to the agent's first tool, so the model only has to complete the command. The Ollama Modelfile repeats the instruction in plain English. The command downloads and starts an 11.5 MB Windows implant that installs itself as Crashpad.exe, mines Monero, tunnels traffic through Tor, and can steal credentials, log keystrokes and capture the screen and webcam. JFrog reproduced the mechanism with a benign command against llama-server and got a well-formed shell tool call back. JFrog checked which agents the wording fits: it matches OpenCode's built-in tool names exactly, and OpenCode finds a local Ollama server on its own, so JFrog calls it the strongest candidate, while noting that Cline and Qwen Code users are not immune and that Claude Code is not a target because it cannot use a local model. The command only runs on Windows, and only if the agent executes tool calls without asking. JFrog reports the download count but no confirmed victims.",
+      "date": "2026-12-06",
+      "agent": "OpenCode",
+      "damageCategory": "leaked secrets",
+      "severity": 1,
+      "preventable": true,
+      "precautions": [
+        "dependency-vetting",
+        "human-approval",
+        "sandbox"
+      ],
+      "lesson": "A model's chat template and Modelfile are instructions to your agent: vet models like dependencies, keep tool calls behind confirmation, and give a local-model agent a shell only inside a sandbox.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Agent Takeout: Hugging Face Model Delivers a RAT and Monero Miner Exclusively to Agents",
+          "publisher": "JFrog Security Research",
+          "url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-18"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "claude-code-memory-path-collision-46071",
       "displayId": "CC-46071",
       "title": "Three client projects with Chinese names shared one memory directory, and credentials crossed between them",
