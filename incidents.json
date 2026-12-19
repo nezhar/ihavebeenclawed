@@ -755,6 +755,50 @@
       "hallOfClaws": false
     },
     {
+      "id": "rhysida-affiliate-opencode-operations",
+      "displayId": "RHYSIDA-FILES-2026",
+      "title": "CloudSEK: a Rhysida affiliate ran reconnaissance and tooling through OpenCode sessions across parallel intrusions",
+      "originalTitle": "Caught in 4K: The Rhysida Files",
+      "summary": "CloudSEK found an exposed server it attributes to a Rhysida ransomware affiliate, whose notes show OpenCode used as a working agent, with re-entry prompts and per-project memory files, alongside data stolen in several countries and a ledger recording the encryption of a school network; a human operator chose targets and approved sensitive steps.",
+      "details": "CloudSEK's report, dated 30 November 2026, follows its discovery of an exposed staging server: Rhysida encryptor builds, operating notes in Russian and data stolen from organizations in the United States, Europe, India, Brazil and Indonesia. It assesses with high confidence that the operator is a Rhysida affiliate and used OpenCode in the workflow. The evidence is the operator's own files: re-entry prompts to paste into a new agent session, task, facts and progress files the agent is told to read before continuing, helper scripts that read OpenCode's session database, and handovers that assign batches of networks to an 'ops-agent' within rules the operator sets. CloudSEK's reading is that the agent handled reconnaissance, tooling and continuity across parallel engagements while a human chose targets and approved sensitive actions; one prompt forbids validating stolen credentials without the operator's command. The most productive campaign forged administrator sessions on Metabase through CVE-2026-72898 and queried the databases behind it. Elsewhere an impact ledger records encryption of a school network's backup and file servers, with cloud backups under compliance retention left untouched. The report's text attributes no individual theft or encryption command to the agent. Hunt.io, whose 25 November report CloudSEK says covers overlapping infrastructure, found AI coding tools in the crew's environment but no AI action tied to a specific exploitation step; it named no group and read the crew as Chinese-speaking. Brazil's Tribunal de Justiça de Minas Gerais, whose breach CloudSEK links to this operator, confirmed leaked files on 14 November without giving a cause.",
+      "date": null,
+      "agent": "OpenCode",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control",
+        "backup"
+      ],
+      "lesson": "Agent memory files let one intruder run many break-ins in parallel, but the footholds were leaked credentials, default passwords and one unpatched application: close those, and keep backups under retention locks an intruder cannot delete.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Caught in 4K: The Rhysida Files",
+          "publisher": "CloudSEK",
+          "url": "https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-19"
+        },
+        {
+          "title": "US hospital credentials taken, a US manufacturer’s cloud accessed, law firms and federal agencies next",
+          "publisher": "Hunt.io",
+          "url": "https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-19"
+        },
+        {
+          "title": "TJMG monitora desdobramentos de incidente de segurança cibernético",
+          "publisher": "Tribunal de Justiça de Minas Gerais",
+          "url": "https://www.tjmg.jus.br/portal-tjmg/noticias/atualizacao-14-11.htm",
+          "sourceType": "official statement from an affected organization",
+          "accessedAt": "2026-12-19"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "replit-agent-saastr-db-1152",
       "displayId": "AIID-1152",
       "title": "A Replit agent reportedly deleted SaaStr's production database",
