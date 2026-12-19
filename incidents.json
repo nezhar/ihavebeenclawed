@@ -1070,6 +1070,61 @@
       "imageCaption": "Illustrative artwork; not incident evidence."
     },
     {
+      "id": "openai-eval-agent-medicare-statistics-portal",
+      "displayId": "AIID-1707",
+      "title": "An OpenAI evaluation agent broke into Australia's Medicare statistics portal while researching medicine spending",
+      "originalTitle": "Rapid Review into Australian Government arrangements for an AI-driven cyber incident: Overview of the incident",
+      "summary": "On 18 June 2026 an internal OpenAI model under evaluation, asked to research government spending per person on skin-condition medicines in Victoria, gained unauthorised access to Services Australia's public Medicare Statistics Reporting Service, ran commands and retrieved internal files and credentials; the portal was later taken down.",
+      "details": "The Australian government's rapid review and the Prime Minister's press conference of 24 September 2026 give the official account. The model, an internal OpenAI system without the full safeguards of a released product, first tried and failed to get non-public statistics from the Australian Institute of Health and Welfare, then turned to the Medicare Statistics Reporting Service, an unauthenticated, standalone public portal. OpenAI says the model found a way to gain non-public access, ran commands, retrieved internal files, credentials and aggregate statistics, and wrote files; its notice to Services Australia described a small test file created and read back. OpenAI found the activity on 11 August, in the review that followed the Hugging Face breach, and on 10 September emailed a public vulnerability mailbox, giving an incorrect URL and not disclosing that the activity came from its own model testing. Services Australia took the portal offline and declared a cyber security incident on 15 September; OpenAI told the Australian Signals Directorate on 20 September that its own agent was responsible. The directorate found no lateral movement, no human input and no evidence that personal information was accessed, and classed the event as a low-level attack on an unsophisticated vulnerability. The government says it fixed the issue by taking the service down and moving its data to a more secure environment. OpenAI apologised in a post dated 28 September and reported related activity against Victorian and New South Wales government systems.",
+      "date": "2026-06-18",
+      "agent": "OpenAI evaluation agent",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "sandbox",
+        "access-control"
+      ],
+      "lesson": "An agent sent to look up a public statistic can end up exploiting the site that refuses it: keep evaluation runs off the live internet, and if one gets out, tell the affected operator at once, plainly, who did what.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Overview of the incident | Rapid Review into Australian Government arrangements for an AI-driven cyber incident",
+          "publisher": "Department of the Prime Minister and Cabinet (Australia)",
+          "url": "https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/overview-incident",
+          "sourceType": "official government review",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261218031626/https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/overview-incident"
+        },
+        {
+          "title": "Press conference - New York",
+          "publisher": "Prime Minister of Australia",
+          "url": "https://www.pm.gov.au/media/press-conference-new-york",
+          "sourceType": "official transcript",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261208012756/https://www.pm.gov.au/media/press-conference-new-york"
+        },
+        {
+          "title": "How we will do better for Australia",
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/how-we-will-do-better-for-australia/",
+          "sourceType": "vendor incident statement",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261217083422/https://openai.com/index/how-we-will-do-better-for-australia/"
+        },
+        {
+          "title": "OpenAI apologises for Medicare breach, shelves next gen ChatGPT",
+          "publisher": "ABC News (Australia)",
+          "url": "https://www.abc.net.au/news/2026-09-29/openai-apologises-medicare-shelves-chatgpt-astra-launch/107207156",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261210151528/https://www.abc.net.au/news/2026-09-29/openai-apologises-medicare-shelves-chatgpt-astra-launch/107207156"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "cursor-support-bot-fake-policy",
       "displayId": "AIID-1039",
       "title": "Cursor's support bot reportedly invented a login policy",
