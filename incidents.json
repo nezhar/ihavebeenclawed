@@ -1962,6 +1962,60 @@
       "imageCaption": "Illustrative artwork; not incident evidence."
     },
     {
+      "id": "miou-fake-mcp-servers-beretta-stealer",
+      "displayId": "MIOU",
+      "title": "Fake MCP servers for two crypto exchanges ran a stealer and a clipboard hijacker once an AI client started them",
+      "originalTitle": "MIOU After Disclosure: 910 Live Malicious Repos, Fake MCP Servers Back at #1, and a 27,170 USDT Clipper Payment",
+      "summary": "A malware operation that Apiiro named MIOU publishes trojanized Python MCP servers and crypto tools on GitHub; when Claude Desktop, Cursor or Cline launches one on Windows, it loads the Beretta infostealer and a clipboard hijacker before the first tool call, and the hijacker's wallets took in a single 27,170 USDT payment on 18 November 2026.",
+      "details": "Apiiro reported 36 live repositories to GitHub on 17 and 18 November 2026 and published its analysis on 26 November; StepSecurity measured the aftermath on 4 December. Each fake server's README offers a ready-to-paste client configuration. A user has to clone the repository and add it to the agent's config; from then on the client starts it at every launch, and a decorator on the entry point downloads an encrypted Windows payload in a background thread before any tool approval is asked for. It runs Beretta, an in-memory stealer aimed at browser data and wallet and password-manager extensions, and installs a hijacker that swaps copied crypto addresses for one of 23 attacker addresses. StepSecurity counted 910 live repositories carrying the loader, 882 of them forks and 38 named as Lighter or Aster MCP servers, found 15 new originals created after Apiiro's report, and saw the Glama and LobeHub directories still listing fake servers. The hijacker's addresses had received about $49,900 by 16 November, according to Apiiro, and about $29,200 more by 4 December, most of it the 18 November transfer, which was moved to Ethereum and swapped for DAI within 16 minutes. Those sums are money arriving in attacker wallets across all of MIOU's lures, not confirmed victim losses; no victim count has been published, and none of the sources documents an individual infected through an MCP server. The Hacker News notes that the attack uses no flaw in the coding agents.",
+      "date": null,
+      "agent": "Multiple AI tools",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "dependency-vetting",
+        "sandbox"
+      ],
+      "lesson": "An MCP server is a program your agent runs with your permissions before it asks about any tool: read what it does at startup, ignore stars and directory rank, and try a new server in a VM first.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "MIOU After Disclosure: 910 Live Malicious Repos, Fake MCP Servers Back at #1, and a 27,170 USDT Clipper Payment",
+          "publisher": "StepSecurity",
+          "url": "https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261208004415/https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure"
+        },
+        {
+          "title": "miou-detection: Detection rules for the MIOU MCP-server malware operation and the Beretta stealer",
+          "publisher": "GitHub / apiiro/miou-detection",
+          "url": "https://github.com/apiiro/miou-detection",
+          "sourceType": "researcher detection rules and indicators",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261204151516/https://github.com/apiiro/miou-detection"
+        },
+        {
+          "title": "Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware",
+          "publisher": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261213152328/https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html"
+        },
+        {
+          "title": "MIOU: Trojanized MCP Servers That Run Before Approval Prompts",
+          "publisher": "Cloud Security Alliance",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-miou-mcp-server-pre-approval-execution-202/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-19"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "mchire-default-credentials-exposure",
       "displayId": "MCHIRE-2025",
       "title": "McDonald’s McHire chatbot platform sat behind the password 123456",
