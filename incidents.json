@@ -2933,6 +2933,45 @@
       "hallOfClaws": false
     },
     {
+      "id": "mandiant-accounting-agent-denial-of-wallet",
+      "displayId": "MANDIANT-CASE-STUDY-6",
+      "title": "An accounting agent stuck in a retry loop ran up about $50,000 in cloud charges in under an hour",
+      "originalTitle": "AI Risk and Resilience in 2026: A Mandiant Special Report",
+      "summary": "A Mandiant report describes an unnamed financial services provider whose ledger-reconciliation agent hit a corrupted value, retried in an unbounded loop, and made more than 15,000 costly API calls in under an hour, producing a bill spike of about $50,000 and locking a database that live transactions depended on.",
+      "details": "The case is the sixth case study in Mandiant's AI Risk and Resilience special report, dated September 2026, under the heading of a denial of wallet caused by a rogue reasoning loop. An unnamed global financial services provider had deployed an agent to reconcile anomalies in its accounting ledger and had given it direct read and write access to internal billing databases. A corrupted null value broke the tool the agent used for formatting, and instead of stopping it kept reasoning toward a fix in a loop with no bound. In under an hour it made more than 15,000 expensive model calls, which Mandiant says produced a sudden cloud-billing spike of roughly $50,000 and locked the local database badly enough to halt business transactions in progress. Help Net Security, covering the report on 16 September 2026, presents it as what weak controls can cost even without an attacker. The controls Mandiant recommends are cost caps, circuit breakers that stop an agent after a set number of consecutive failures, bounded recursion, rate limits and role-based access for agents. The report gives no date, product or model, and does not say how Mandiant learned of the case, how the loop was stopped, how long transactions were blocked, or whether any of the charge was reversed. The dollar figure is Mandiant's approximation, and there is no statement from the company affected.",
+      "date": null,
+      "agent": "Unidentified LLM agent",
+      "damageCategory": "runaway cost",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "spend-limit",
+        "least-privilege"
+      ],
+      "lesson": "An agent that retries on failure needs a budget and a failure counter outside the model: cap spend per service identity, stop after a fixed number of consecutive failed attempts, and keep it off write access to databases that live transactions share.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "AI Risk and Resilience in 2026: A Mandiant Special Report",
+          "publisher": "Mandiant / Google Cloud",
+          "url": "https://cloud.google.com/security/resources/ai-risk-and-resilience-2026",
+          "sourceType": "security vendor report",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261216192024/https://cloud.google.com/security/resources/ai-risk-and-resilience-2026"
+        },
+        {
+          "title": "One runaway AI agent racked up a $50,000 cloud bill",
+          "publisher": "Help Net Security",
+          "url": "https://www.helpnetsecurity.com/2026/09/16/google-mandiant-enterprise-ai-security-risks-report/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261024153705/https://www.helpnetsecurity.com/2026/09/16/google-mandiant-enterprise-ai-security-risks-report/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "codex-sol-turn-back-rollback",
       "displayId": "REDDIT-1VP7FDU",
       "title": "A self-made restore point rolled a project back six weeks",
