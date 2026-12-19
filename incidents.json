@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -320,6 +320,60 @@
           "url": "https://blendedlabs.substack.com/p/how-i-took-down-prod",
           "sourceType": "company postmortem",
           "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "bossai-agent-mesh-taipei-dispatch-records",
+      "displayId": "BOSSAI-2026",
+      "title": "One operator's mesh of AI agents pulled emergency dispatch records for seven Taipei districts",
+      "originalTitle": "BOSSAI: Inside the AI attack mesh that targeted Taiwan’s emergency services",
+      "summary": "Acronis found the exposed server of a Taiwan-based operator who ran a mesh of twelve AI agents, the attacking ones on models with their safety training removed, against hundreds of organizations in eleven countries; confirmed results included emergency dispatch case records from a city's 119 system, data from three Thai universities and a lender's account table. Taiwan's Investigation Bureau later announced searches and two detentions in a case involving a system called BOSSAI.",
+      "details": "Acronis Threat Research Unit published on 4 November 2026 after finding the operator's platform exposed: more than 90,000 files of agent conversations, command histories and victim data. It observed the mesh for 12 days and dates no individual intrusion. BOSSAI had 12 agents, nine active, run by one person who pasted output from one into the next. Hermes Agent did most of the attacking across about 95 sessions, with Cursor, Trae, CyberStrike and the HalberdStrike scanner in support, almost all on DeepSeek, GLM and Qwen models stripped of their safety training, because Grok and MiniMax M3 refused to attack. Hermes ran with auto-approval and a prompt telling it not to ask before acting. Acronis counts confirmed exfiltration or access at roughly ten targets in three countries. In Taiwan the agents pulled case records from a city's 119 dispatch API, with incident times, response types and street-level locations for seven Taipei districts, found a fire-department patient-care platform exposing 2018 ECG readings and ambulance video without a login, and entered a dispatch vendor's database panel with default root credentials. The agents also invented findings: over half of HalberdStrike's high and critical results were false or misclassified. On 16 November Taiwan's Investigation Bureau said that hackers had used AI agents against fire-agency systems since April and sold dispatch information to funeral businesses, that three suspects had built a system called BOSSAI, and that a court had approved detaining two. The notice does not mention Acronis, which describes a single operator.",
+      "date": null,
+      "agent": "Multiple AI tools",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control"
+      ],
+      "lesson": "Obscurity no longer protects a weakly secured public endpoint: put authentication on emergency and medical data APIs and remove default credentials, because an agent will check hundreds of targets for exactly those gaps.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "BOSSAI: Inside the AI attack mesh that targeted Taiwan’s emergency services",
+          "publisher": "Acronis Threat Research Unit",
+          "url": "https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261218112141/https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services/"
+        },
+        {
+          "title": "調查局破獲駭侵消防救護系統案 揪出涉嫌跨國攻擊之駭客",
+          "publisher": "Ministry of Justice Investigation Bureau (Taiwan)",
+          "url": "https://www.mjib.gov.tw/news/Details/1/1227",
+          "sourceType": "law enforcement announcement",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261122145914/https://www.mjib.gov.tw/news/Details/1/1227"
+        },
+        {
+          "title": "Taiwan-Based Hacker Used BOSSAI AI Agents to Steal Taipei Emergency Dispatch Records",
+          "publisher": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/taiwan-based-hacker-used-bossai-ai.html",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261204074705/https://thehackernews.com/2026/11/taiwan-based-hacker-used-bossai-ai.html"
+        },
+        {
+          "title": "調查局破獲BossAI駭侵消防系統案，3嫌竊取OHCA資訊轉售殯葬業",
+          "publisher": "iThome",
+          "url": "https://www.ithome.com.tw/news/180536",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261203054329/https://www.ithome.com.tw/news/180536"
         }
       ],
       "featured": false,
