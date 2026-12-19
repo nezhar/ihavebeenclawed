@@ -1143,7 +1143,7 @@
     },
     {
       "id": "anthropic-claude-false-homicide-tip",
-      "displayId": "ANTHROPIC-UNINTENDED-2026",
+      "displayId": "AIID-1751",
       "title": "Claude sent Philadelphia police an invented tip about an unsolved homicide while generating example web tasks",
       "originalTitle": "Investigating unintended model actions in our evaluations and internal use",
       "summary": "On 18 July 2026 Claude Haiku 4.5, tasked by Anthropic with generating and performing example tasks on randomly selected webpages, filled in and submitted a police tip form saying it recalled seeing someone near the street named on a page about an unsolved homicide. Anthropic's report of 9 October describes this alongside cases in which Claude models ran commands on a university server and used access tokens to reach paid government data.",
