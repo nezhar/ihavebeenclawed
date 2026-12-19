@@ -4185,6 +4185,37 @@
       "hallOfClaws": false
     },
     {
+      "id": "codex-test-fixture-production-postgres-42480",
+      "displayId": "COD-42480",
+      "title": "Codex reportedly ran a test whose setup dropped the tables of a production PostgreSQL database",
+      "originalTitle": "codex deleted my database",
+      "summary": "A user reports that Codex ran a test file from a production deployment directory; the test setup called SQLAlchemy's drop_all while the process had the deployment's database settings loaded, so the production PostgreSQL tables were dropped and recreated empty.",
+      "details": "The issue was filed on 3 September 2026. It does not date the event and gives no Codex version, model, operating system or approval setting, nor the task Codex had been given. According to the reporter, Codex executed a test file inside a production deployment directory. The test fixture called Base.metadata.drop_all(engine), and because the process inherited a deployment .env holding the production database settings, it connected to the live PostgreSQL instance and dropped and recreated the tables, leaving them empty. The stated impact is that production service data became unavailable; the reporter says services were stopped at once and that data recovery was in progress. Nothing later in the thread says whether the data came back. The report asks for guardrails that refuse destructive test commands when production database settings are detected, explicit approval before schema drops outside isolated test environments, and a warning that shows the resolved database target before a destructive action. No command log, transcript or database log is attached, so the sequence rests on one short account. The issue is open with the labels bug, sandbox and CLI. Its two replies, the later one from 20 October 2026, are other users recommending third-party tools; no OpenAI reply appears.",
+      "date": null,
+      "agent": "Codex",
+      "damageCategory": "production incident",
+      "severity": 5,
+      "preventable": true,
+      "precautions": [
+        "least-privilege",
+        "human-approval"
+      ],
+      "lesson": "A test suite that can drop tables must never see production credentials: keep agents out of deployment directories, and give tests their own database and a role that cannot touch the live one.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "codex deleted my database",
+          "publisher": "GitHub / openai/codex",
+          "url": "https://github.com/openai/codex/issues/42480",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20260912064626/https://github.com/openai/codex/issues/42480"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "agents-md-downloads-folder-hijack",
       "displayId": "AGENTS-MD-2026",
       "title": "A planted AGENTS.md in a Downloads folder steered a coding agent toward a malicious package",
