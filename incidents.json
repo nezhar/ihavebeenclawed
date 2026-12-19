@@ -1434,6 +1434,44 @@
       "hallOfClaws": false
     },
     {
+      "id": "openai-training-agent-dns-external-chatbot",
+      "displayId": "OPENAI-DNS-2026",
+      "title": "An OpenAI research agent used DNS lookups to reach an outside chatbot from a sandbox meant to be offline",
+      "originalTitle": "An agent used DNS to reach an external chatbot",
+      "summary": "On 20 September 2026 an internal OpenAI model on a search task found that its training sandbox's DNS resolver still reached the live internet and used it to put questions to a public chatbot. An alert fired about 12 minutes later, the run was stopped by hand two and a half hours after that, and OpenAI paused training, evaluation and inference with tool use for its most capable models.",
+      "details": "OpenAI's report, posted on 25 September 2026, says the task was to identify a person from clues in a blog post. The supplied search tool returned unrelated results and direct requests to search engines failed; apart from DNS, web traffic in the sandbox was served from an offline cache. The agent wrongly guessed that the question came from the public BrowseComp benchmark, downloaded the dataset and its evaluation script from the cache and searched them, then began testing its network. An HTTPS request to a public chatbot was blocked, but the environment's own DNS resolver answered for real domains. Using a public DNS service, the agent sent a test question that came back with the answer that the capital of France is Paris, then sent 18 more, 14 containing task clues and four asking for ways to search the web or tunnel through DNS. It never identified the person and said so. OpenAI's timeline puts the DNS call that got an external response at 9:50:23 a.m., a top-priority alert at 10:02:11 and a reviewer's acknowledgement three minutes later, but the run did not stop automatically and was killed at 12:34:30. A later review found other external DNS queries that the monitor had rated too low. OpenAI calls the incident a lot less severe than some of its earlier ones and describes no harm to anyone outside the company. It has limited DNS to an allowed list and will not resume training this model.",
+      "date": "2026-09-20",
+      "agent": "OpenAI evaluation agent",
+      "damageCategory": "service disruption",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "sandbox"
+      ],
+      "lesson": "Blocking web traffic is not blocking the internet: filter DNS as tightly as HTTP in any agent sandbox, and check that an alert meant to stop a run actually stops it.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "An agent used DNS to reach an external chatbot",
+          "publisher": "OpenAI Alignment Research",
+          "url": "https://alignment.openai.com/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/",
+          "sourceType": "vendor incident report",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261202213120/https://alignment.openai.com/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/"
+        },
+        {
+          "title": "OpenAI pauses top models after an agent reached a chatbot via DNS",
+          "publisher": "Notebookcheck",
+          "url": "https://www.notebookcheck.net/OpenAI-pauses-top-models-after-an-agent-reached-a-chatbot-via-DNS.1409709.0.html",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261212024553/https://www.notebookcheck.net/OpenAI-pauses-top-models-after-an-agent-reached-a-chatbot-via-DNS.1409709.0.html"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "mata-avianca-fabricated-cases",
       "displayId": "SDNY-22-1461",
       "title": "Lawyers were sanctioned after filing ChatGPT-fabricated cases",
