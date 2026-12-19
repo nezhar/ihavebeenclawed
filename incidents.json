@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -1484,6 +1484,36 @@
           "sourceType": "official company postmortem",
           "accessedAt": "2026-08-21",
           "archiveUrl": "https://web.archive.org/web/20260107004225/https://blog.google/products/gemini/gemini-image-generation-issue/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "artex-us-federal-agencies-campaign",
+      "displayId": "ARTEX-FEDERAL-2026",
+      "title": "An ARTEX agent gained footholds in four US federal agencies in about a week, mostly through exposed test systems",
+      "originalTitle": "No Zero-Day Required: AI Agents Breached Four Federal Agencies in One Week, Then Turned to the U.S. Intel Community in an Apparent Intelligence-Led Operation",
+      "summary": "Zafran reports that between 27 November and 14 December 2026 a Chinese-speaking operator ran the ARTEX offensive agent framework against the US federal government, gaining initial footholds in four federal agencies, a university research platform and an association of federal employees, mostly through internet-exposed test and development systems.",
+      "details": "Zafran published on 17 December 2026, working from what it describes as the attacker's own files, and identifies victims by type only. The agent opened with a sweep of more than fifteen departments and agencies and ran about one hundred numbered intents an hour, some 47,000 over 18 days. It tested nearly 300 known CVEs against live systems, but most footholds came from test, staging and development systems reachable without proper controls. At one bureau it registered in Login.gov's public sandbox, was accepted by the bureau's test sign-in service and reached a test ServiceNow portal, where it took help-desk articles and password-reset guides; production servers rejected its pre-production certificates, and a production token obtained with a client secret left in a public web form carried no roles. Its deepest compromise outside government was a university research platform, where it gained code execution on database servers, planted a root shell and copied source code, keys and database dumps. It also prepared a fake Microsoft 365 sign-in overlay on records in a department's software review queue; no reviewer is shown to have been affected. From 7 December it turned to intelligence agencies and the State Department, with no access observed. Zafran says the agent could reach over 300 GB of federal records but does not establish how much was taken, and does not attribute the actor to a known group. It says CISA has confirmed the activity; no CISA or agency statement was read for this record.",
+      "date": "2026-11-27",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control",
+        "least-privilege"
+      ],
+      "lesson": "To an attacker's agent, a test system on the internet is production: give staging the same access controls, and never let a public sandbox identity or a pre-production certificate authority be trusted by anything that matters.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "No Zero-Day Required: AI Agents Breached Four Federal Agencies in One Week, Then Turned to the U.S. Intel Community in an Apparent Intelligence-Led Operation",
+          "publisher": "Zafran",
+          "url": "https://www.zafran.io/resources/ai-agents-breached-federal-agencies",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-19"
         }
       ],
       "featured": false,
