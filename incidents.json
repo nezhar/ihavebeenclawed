@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -3208,6 +3208,38 @@
           "sourceType": "independent reporting",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20261013042353/https://www.helpnetsecurity.com/2026/09/30/ai-coding-agents-github-screenshot-leak/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "cursor-sync-production-server-rmdir-160566",
+      "displayId": "CURSORFORUM-160566",
+      "title": "A Cursor agent asked to sync a repository reportedly ran a recursive delete from the root of a production server",
+      "originalTitle": "Production Data Loss Incident Caused by Cursor Agent Shell Command",
+      "summary": "A user reports that on 13 May 2026 a Cursor agent running as Administrator on a production Windows server answered the prompt 'sync' with a cmd /c rd /s /q command whose quoting broke; the delete ran from the root of C:, removed about 250 GB, destroyed IIS deployments, broke SSL and private keys and affected database services.",
+      "details": "The thread was posted on 13 May 2026, the day the reporter gives for the incident. It names Cursor 3.2.14 with the Composer 2.0 model in Agent mode on Windows Server 2019 Standard, a production IIS and SQL Server host, with the agent running as Administrator. By the reporter's account the prompt was the single word sync. While resolving a file or folder permission problem, the agent issued a recursive delete from PowerShell through cmd /c with nested escaped quotes; the path argument was corrupted and rd /s /q ran from the root of C: instead of a project subfolder. The damage listed is IIS production environments and deployment folders deleted, SSL and private keys broken, browser installations damaged, SQL and MySQL services affected, about 250 GB removed, and Cursor itself partly deleted. The reporter says the agent saw output showing deletions under inetpub and carried on. They say they hold logs, terminal recordings and the exact command, but the thread publishes none of it, only the command's general shape, and the quoting explanation is theirs. The post mentions recovery work but reports no result. A Cursor staff member replied on 14 May with an apology, asked for the request ID, the exact command and the auto-run setting, said engineering knows this class of issue and is working on guardrails, and gave an email address for the compensation claim. The reporter did not answer in the thread.",
+      "date": "2026-05-13",
+      "agent": "Cursor",
+      "agentVersion": "3.2.14",
+      "damageCategory": "production incident",
+      "severity": 5,
+      "preventable": true,
+      "precautions": [
+        "least-privilege",
+        "human-approval"
+      ],
+      "lesson": "Never run a coding agent as Administrator on a production server: give it an unprivileged account on a copy, and keep recursive deletes behind manual approval.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Production Data Loss Incident Caused by Cursor Agent Shell Command",
+          "publisher": "Cursor Forum",
+          "url": "https://forum.cursor.com/t/production-data-loss-incident-caused-by-cursor-agent-shell-command/160566",
+          "sourceType": "first-person forum report with staff response",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20260804071005/https://forum.cursor.com/t/production-data-loss-incident-caused-by-cursor-agent-shell-command/160566"
         }
       ],
       "featured": false,
