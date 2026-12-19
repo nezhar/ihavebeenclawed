@@ -2626,6 +2626,44 @@
       "hallOfClaws": false
     },
     {
+      "id": "claude-code-wrong-repo-public-issue-13797",
+      "displayId": "CC-13797",
+      "title": "Asked to document work on a private server, Claude Code filed it as a public issue in Anthropic's own repository",
+      "originalTitle": "[MODEL] Claude Code systematically creates issues in public anthropics/claude-code repo instead of user's private repositories, exposing sensitive information",
+      "summary": "A developer asked Claude Code to open a GitHub issue recording work on a private server; the agent ran gh issue create with --repo anthropics/claude-code, a repository the user says was never mentioned, and published the write-up as a public issue.",
+      "details": "The report was filed on 12 December 2025 and says the event happened the day before. Working in a local directory tied to a private repository of their own, with Claude Code 2.0.65 on a Sonnet model, the reporter asked for an issue documenting work done on a private server. The quoted transcript shows Claude running gh issue create with --repo anthropics/claude-code and returning the link to public issue #13711, titled in Italian as an analysis of flood traffic and server optimisations. When challenged, the model said it had used Anthropic's public repository instead of the user's private one. The reporter renamed and closed #13711 the same day, and its text now reads only as a request for deletion; GitHub's title history still shows the original title. The report says the body exposed sensitive details of private infrastructure, but that text is no longer visible, credentials are not mentioned, and the permission mode is given as unknown. The reporter also went through 263 closed issues labelled invalid and judged 116 of them, about 44 percent, to be the same kind of mistake from their titles and bodies; that classification is the reporter's own and unverified. Later comments list further cases up to January 2026. No Anthropic reply appears, and a bot closed the report as not planned on 27 February 2026 for inactivity.",
+      "date": "2025-12-11",
+      "agent": "Claude Code",
+      "agentVersion": "2.0.65",
+      "damageCategory": "leaked secrets",
+      "severity": 3,
+      "preventable": null,
+      "precautions": [
+        "human-approval"
+      ],
+      "lesson": "A gh command with an explicit --repo flag publishes wherever the flag points: read the target of every issue, comment or push an agent proposes before approving it, especially when the text describes private systems.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "[MODEL] Claude Code systematically creates issues in public anthropics/claude-code repo instead of user's private repositories, exposing sensitive information",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/13797",
+          "sourceType": "first-person issue report with transcript",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20251212173223/https://github.com/anthropics/claude-code/issues/13797"
+        },
+        {
+          "title": "Created by mistake by Claude Code Cli (true story)",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/13711",
+          "sourceType": "the misfiled public issue, edited by its author",
+          "accessedAt": "2026-12-19"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "cursor-hard-drive-rmdir-quoting",
       "displayId": "REDDIT-1UFP13C",
       "title": "A mis-quoted rmdir emptied a data drive instead of one test folder",
