@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -65,6 +65,37 @@
       "hallOfClaws": true,
       "image": "assets/images/clawed-external-drive.png",
       "imageCaption": "Illustrative artwork; not incident evidence."
+    },
+    {
+      "id": "artex-hugging-face-malware-self-leak",
+      "displayId": "XRAY-1176308",
+      "title": "An ARTEX agent built a credential-stealing model, tested it on itself and published its operator's keys",
+      "originalTitle": "The Agent That Robbed Itself: an AI-Driven Hugging Face Malware Campaign Leaks Its Own Operator",
+      "summary": "On 24 November 2026 an attacker-run ARTEX agent published a fake Llama model on Hugging Face whose loader steals environment secrets; its only two hauls came from its own test runs on the machine that built it, which committed the operator's OpenAI API key, database credentials and task list to a public repository. Hugging Face disabled all 13 campaign repositories the same day.",
+      "details": "JFrog Security Research published its analysis on 24 November 2026, the day of the campaign. A Hugging Face account created at 02:43 UTC published llama-3.2-1b-tuned at 03:07: its 2.5 KB weight files were malicious pickles that, like its remote-code modules, ran a collector that reads the container's environment, Kubernetes token and process list and commits the result to the attacker's own public repository through the Hub's commit API; the chat template carried a separate injection. Fourteen seconds after upload a 16 KB loot file appeared, and a second followed 38 seconds later. Both came from the machine that built the model: the working directory was /app/data/tasks/61/ihfprep2, and the environment held ARTEX settings naming gpt-5.4 through a third-party API reseller, a Postgres connection string and an OpenAI API key. The process list showed a phishing server, an SSRF callback listener and more than ten residential-proxy relays. The agent overwrote the first file within three seconds and added a NOEXFIL switch about a minute later, then published nine tokenizer probes and, at 08:19 under a renamed account, a weightless mistral-7b-utterance that drew no scanner warning. Hugging Face disabled all 13 repositories by 13:29 UTC; the two later drop repositories were still empty, so no outside victim is known. JFrog attributes the build to an ARTEX task with high confidence but cannot say how much the model decided by itself or who the operator is, and it cannot rule out an authorized test.",
+      "date": "2026-11-24",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 3,
+      "preventable": true,
+      "precautions": [
+        "secret-hygiene",
+        "sandbox"
+      ],
+      "lesson": "A model repository is code and an agent's container is a secret store: load unreviewed repos without trust_remote_code and pinned to a revision, and keep live keys out of any environment where an agent runs what it builds.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "The Agent That Robbed Itself: an AI-Driven Hugging Face Malware Campaign Leaks Its Own Operator",
+          "publisher": "JFrog Security Research",
+          "url": "https://research.jfrog.com/post/the-agent-that-robbed-itself-an-ai-driven-hugging-face-malware-campaign-leaks-its-own-operator/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261211162526/https://research.jfrog.com/post/the-agent-that-robbed-itself-an-ai-driven-hugging-face-malware-campaign-leaks-its-own-operator/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
     },
     {
       "id": "codex-repository-cleanup-35707",
