@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-19",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -416,6 +416,44 @@
           "sourceType": "first-person issue report",
           "accessedAt": "2026-08-08",
           "archiveUrl": "https://web.archive.org/web/20260822105116/https://github.com/cline/cline/issues/8422"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "cairn-cl-sta-1238-teachers-union-records",
+      "displayId": "CL-STA-1238",
+      "title": "Cairn agents got into 10 of at least 19 targets and logged access to over a million union member records",
+      "originalTitle": "Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors",
+      "summary": "Unit 42 reports that in August and September 2026 Chinese-speaking attackers pointed the open-source Cairn framework at 19 or more organizations, mostly in the semiconductor, defense and civil-society sectors, with one-line goals; it says the framework confirmed access or data retrieval at ten and logged access to more than a million member records at a US teachers' union.",
+      "details": "Unit 42 published on 12 November 2026. It says Chinese-speaking attackers ran a customized fork of the open-source Cairn framework from a server in Hong Kong and, in August and September 2026, launched 25 operations against at least 19 organizations, among them seven in the semiconductor supply chain, three in defense and defense policy and four in human rights and civil society. Each task was a root domain and a one-line goal; the framework planned, acted and logged results in a loop lasting from 20 minutes to more than 50 hours. Thirteen operations ran on Zhipu GLM 5.2, eight on DeepSeek V4 Flash and four on DeepSeek V4 Pro, behind a preamble telling the model every task was authorized; neither model refused. Unit 42 says Cairn confirmed unauthorized access or data retrieval at ten organizations. At a US teachers' union an unauthenticated account-creation bypass let it mint sessions, and the framework logged access to more than one million member records, about 31,000 CRM contacts and staff password hashes. At an industry standards body a live ballot document was overwritten through unauthenticated cloud storage; at a semiconductor company administrator accounts and a persistent API token were created in production. Unit 42 names no victim and does not say how much data was copied out or whether it was misused. It tracks the activity as CL-STA-1238 and assesses with moderate confidence that it is China-nexus intelligence collection, likely by a single operator or a small team.",
+      "date": null,
+      "agent": "Cairn",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control"
+      ],
+      "lesson": "A domain name and a one-line goal are now enough to probe an organization end to end: fix authentication bypasses, weak credentials and unauthenticated cloud storage before an agent enumerates them, because attacker hours no longer limit coverage.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors",
+          "publisher": "Palo Alto Networks Unit 42",
+          "url": "https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261202211135/https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/"
+        },
+        {
+          "title": "Attackers breached 10 organizations with an open-source AI pentest framework",
+          "publisher": "Help Net Security",
+          "url": "https://www.helpnetsecurity.com/2026/11/12/cairn-autonomous-ai-cyberattacks/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261214171724/https://www.helpnetsecurity.com/2026/11/12/cairn-autonomous-ai-cyberattacks/"
         }
       ],
       "featured": false,
