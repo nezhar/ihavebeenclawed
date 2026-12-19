@@ -4375,11 +4375,7 @@
       "agent": "Grok",
       "damageCategory": "misinformation",
       "severity": 2,
-      "preventable": true,
-      "precautions": [
-        "output-review",
-        "least-privilege"
-      ],
+      "preventable": null,
       "lesson": "If one employee can push a system-prompt change to production without review, the prompt is unprotected: put prompt edits behind the same review as code.",
       "evidenceLevel": "reported",
       "sources": [
