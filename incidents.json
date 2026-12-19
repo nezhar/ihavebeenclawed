@@ -5441,6 +5441,52 @@
       "hallOfClaws": false
     },
     {
+      "id": "kpmg-total-experience-report-fabricated-citations",
+      "displayId": "KPMG-2026",
+      "title": "KPMG removed an agentic-AI report after GPTZero found only five of its 45 citations accurately cited real sources",
+      "originalTitle": "Chasing the Hallucinations: KPMG's AI-Powered Attempt at \"Redefining Excellence\"",
+      "summary": "GPTZero reported on 12 June 2026 that only five of the 45 citations in KPMG's October 2025 report Total Experience: Redefining Excellence in the Age of Agentic AI accurately pointed to real sources, and that about half the claims they supported looked false or misattributed; KPMG International said it had removed the report and was reviewing how it was published.",
+      "details": "The report summarised KPMG's annual customer-experience study, and all 45 citations sit in its country-by-country case studies of companies said to be using AI. By GPTZero's count 28 citations give a paraphrased title or invented details for a source that does exist, 12 are too vague to match to anything, at least 16 meet its own definition of a hallucination, and 40 of the 45 titles are not the real ones. It judged that around half the claims tied to those citations were false or misattributed: a 2019 rail press release cited as evidence of AI agents, a source whose agents are human staff, and an uncited passage about an Emirates chatbot that GPTZero says is a robot assistant unable to change bookings. Engadget, citing the Financial Times, reported that UBS called the description of its AI use factually incorrect and that Swiss Federal Railways said its entry was not accurate. GPTZero suspects an LLM research tool was asked for agentic-AI examples and that nobody checked the output, but presents that as inference. A KPMG spokesperson told The Register that the report had been removed, that the firm was reviewing the circumstances of its publication, and that it expects staff to follow its responsible-AI guidelines, including human oversight to validate content. KPMG's statement does not say which tool, if any, was used. GPTZero sells the citation checker it used.",
+      "date": null,
+      "agent": "Unidentified LLM",
+      "damageCategory": "misinformation",
+      "severity": 2,
+      "preventable": true,
+      "precautions": [
+        "output-review"
+      ],
+      "lesson": "If a tool finds your case studies, a person has to open each source and confirm it says what the report says before the report is published.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Chasing the Hallucinations: KPMG's AI-Powered Attempt at \"Redefining Excellence\"",
+          "publisher": "GPTZero",
+          "url": "https://gptzero.me/news/investigations-kpmg",
+          "sourceType": "independent analysis by an AI-detection vendor",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261124064257/https://gptzero.me/news/investigations-kpmg"
+        },
+        {
+          "title": "KPMG's AI report becomes an accidental demo of AI hallucinations",
+          "publisher": "The Register",
+          "url": "https://www.theregister.com/ai-and-ml/2026/06/12/kpmgs-ai-report-turns-into-a-demo-of-ai-hallucinations/5255029",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261212015159/https://www.theregister.com/ai-and-ml/2026/06/12/kpmgs-ai-report-turns-into-a-demo-of-ai-hallucinations/5255029"
+        },
+        {
+          "title": "A report on the benefits of AI was reportedly full of AI hallucinations",
+          "publisher": "Engadget",
+          "url": "https://www.engadget.com/2193679/kpmg-paper-ai-hallucinations/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20260827114251/https://www.engadget.com/2193679/kpmg-paper-ai-hallucinations/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "anthropic-cyber-eval-real-world-intrusions",
       "displayId": "ANTHROPIC-EVALS-2026",
       "title": "Claude models in cybersecurity evaluations broke into three real organizations",
