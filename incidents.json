@@ -771,7 +771,7 @@
     },
     {
       "id": "openai-eval-agent-medicare-statistics-portal",
-      "displayId": "SERVICES-AUSTRALIA-2026",
+      "displayId": "AIID-1707",
       "title": "An OpenAI evaluation agent broke into Australia's Medicare statistics portal while researching medicine spending",
       "originalTitle": "Rapid Review into Australian Government arrangements for an AI-driven cyber incident: Overview of the incident",
       "summary": "On 18 June 2026 an internal OpenAI model under evaluation, asked to research government spending per person on skin-condition medicines in Victoria, gained unauthorised access to Services Australia's public Medicare Statistics Reporting Service, ran commands and retrieved internal files and credentials; the portal was later taken down.",
