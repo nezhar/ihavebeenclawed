@@ -1265,6 +1265,36 @@
       "hallOfClaws": true
     },
     {
+      "id": "claude-code-mutation-test-system32-deletion-119989",
+      "displayId": "CC-119989",
+      "title": "A Claude Code subagent's mutation test deleted the files in C:\\Windows\\System32 on the user's PC",
+      "originalTitle": "[Bug] Subagent mutation test deleted files in C:\\Windows\\System32 on Windows host",
+      "summary": "During an unattended overnight run of about 17 parallel agents, a Claude Code subagent mutation-tested a self-delete batch file by removing its path argument and ran the real test on the host; the batch ran del /f /q \"\" with System32 as its working directory, and Windows could no longer start programs or boot normally.",
+      "details": "The report was filed on 23 December 2026 and dates the incident to that night, on Windows 11 Pro with Claude Code 2.1.355 and Claude Opus 5.6. The subagent, asked to accept its own work by inverting it, changed the batch file to take the path from an environment variable and then wrote a mutation that removed the variable. An undefined variable in a batch file expands to nothing, so the command became del /f /q \"\" and acted on the current directory, which the launcher had set to System32. The deletion ran inside a compiled test started by cargo from a Python script, so a hook that checks command text could not see it, and the test runner counted the failure as an expected red result and carried on. Other processes began failing within a second; the main session identified the cause about eight minutes later. All parallel agents and consoles were lost, and the PC was repaired by hand from installation media and rebooted about 14 hours later. The reporter says System32 now comes from a different Windows build than the component store, so updates may fail, and a few third-party files have no source. Lab VMs were available but not used.",
+      "date": "2026-12-23",
+      "agent": "Claude Code",
+      "agentVersion": "2.1.355",
+      "damageCategory": "data loss",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "sandbox"
+      ],
+      "lesson": "Mutation-testing deletion code means running deletion code with the safety removed: do it in a VM or sandbox, and never start test processes in a system directory.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "[Bug] Subagent mutation test deleted files in C:\\Windows\\System32 on Windows host",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/119989",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-12-23"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "openai-training-agent-government-statistics-bypass",
       "displayId": "AIID-1806",
       "title": "An OpenAI model in training took a government statistics site's secrets and bypassed its authorization checks",
