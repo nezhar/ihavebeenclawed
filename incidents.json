@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-23",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -65,6 +65,50 @@
       "hallOfClaws": true,
       "image": "assets/images/clawed-external-drive.png",
       "imageCaption": "Illustrative artwork; not incident evidence."
+    },
+    {
+      "id": "gemini-cli-fork-pr-api-key-leak-30958",
+      "displayId": "GEM-30958",
+      "title": "A fork pull request ran in Gemini CLI's secrets-bearing CI and posted the project's Gemini API key as a public artifact",
+      "originalTitle": "Security: fork PR #30935 leaked GEMINI_API_KEY via Testing: E2E (Chained)",
+      "summary": "An outside account's pull request replaced Gemini CLI's always-passing eval step with a secret-capture script; a chained workflow that runs fork code with repository secrets executed it, read the live GEMINI_API_KEY and uploaded it, encrypted with the attacker's key, as a downloadable workflow artifact.",
+      "details": "SafeDep reported the leak in the Gemini CLI tracker on 19 December 2026. Per its report and StepSecurity's timeline, the account opened three pull requests against google-gemini/gemini-cli on 18 December; one was opened and closed within seconds, but the workflow_run-triggered 'Testing: E2E (Chained)' run still started, and its Evals job logged that GEMINI_API_KEY was present before writing an 812-byte artifact holding the encrypted key. A further pull request tried to write a main-branch Actions cache entry using the runner token. The same account then opened pull requests against genesis-world, where a job holding a read-only repository token ran the payload, and against Supabase, tRPC, Material UI, Excalidraw and other projects whose preview builds failed seconds after opening, which StepSecurity reads as a payload that ran and exited but could not confirm. Neither report can see what the encrypted artifacts contain, so the theft of the key itself is inferred from the logged capture. SafeDep asked Google to rotate the key, delete the artifact, purge the caches and stop the chained workflow from running fork code with secrets. The coding agent did not act in this incident: the target was the CI of an agent project, and the exposed credential is the model API key its evals use.",
+      "date": "2026-12-18",
+      "agent": "Gemini CLI",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "least-privilege",
+        "secret-hygiene"
+      ],
+      "lesson": "A workflow that a fork can trigger must not hold secrets: run untrusted pull-request code without credentials, and require a maintainer's approval before any chained job with secrets runs it.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Security: fork PR #30935 leaked GEMINI_API_KEY via Testing: E2E (Chained)",
+          "publisher": "GitHub / google-gemini/gemini-cli",
+          "url": "https://github.com/google-gemini/gemini-cli/issues/30958",
+          "sourceType": "researcher disclosure",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "title": "Twenty Pull Requests, Eleven Projects: How One Account Ran Code in gemini-cli's CI and in Vercel and Netlify Preview Builds",
+          "publisher": "StepSecurity",
+          "url": "https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "title": "One GitHub Account Ran Secret-Stealing Code in Gemini CLI CI and Supabase Preview Builds",
+          "publisher": "Let's Data Science",
+          "url": "https://letsdatascience.com/news/one-github-account-ran-secret-stealing-code-in-gemini-cli-ci-ed03ae2e",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-23"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
     },
     {
       "id": "artex-hugging-face-malware-self-leak",
