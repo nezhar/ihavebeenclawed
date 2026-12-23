@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-23",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -1078,6 +1078,42 @@
           "sourceType": "first-person follow-up",
           "accessedAt": "2026-08-08",
           "archiveUrl": "https://web.archive.org/web/20260515013829/https://x.com/leojr94_/status/1902537756674318347"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "pentestcode-download-sites-malware-swap",
+      "displayId": "PENTESTCODE-2026",
+      "title": "An operator used the PentestCode agent to swap downloads on five game and software sites for malware",
+      "originalTitle": "How an operator swapped game downloads for malware",
+      "summary": "Working files left open on an attacker's server show a Russian-language operator directing PentestCode, an open-source AI penetration-testing agent, to break into Vimm's Lair, MyRealGames, Ziperto, Windows10Download and ETS2World and make their download links serve a Windows loader that installs a remote-control bot.",
+      "details": "Censys published its analysis on 22 December 2026 from 3,062 files in an open directory on the operator's server, including the agent's activity log, task records, per-target scripts and both payloads. The files record the attacks between 20 December 20:38 UTC and 22 December 10:53 UTC. The agent's goal record covers 36 target domains and 604 hosts, with the stated aim of substituting the sites' download links with the operator's installer; the operator steered it with short Russian instructions such as keeping the file up for an hour or two and hiding the changes from the admin. The agent found a different way into each site, including SQL injection, an authorization bypass, unrestricted file upload and a WP Rocket plugin vulnerability, planted PHP webshells on three of them, and changed database records or files so that download buttons returned the payload: a script on all 129,444 game pages of Vimm's Lair, 18,792 posts on Ziperto and 13,442 listings on Windows10Download, among others. On Vimm's Lair it added a database administrator login, took over dormant accounts and installed database triggers and a watchdog that restored its changes after the site removed them. The operator also copied account data from MemuPlay and from a SoftDeluxe employee application. The loader adds Microsoft Defender exclusions and installs a bot controlled from four domains; VirusTotal had received it 525 times from 453 sources by the evening of 22 December, many under ROM archive names. Censys does not say how many visitors ran it.",
+      "date": "2026-12-20",
+      "agent": "PentestCode",
+      "damageCategory": "production incident",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control"
+      ],
+      "lesson": "Offensive agents work through every unpatched plugin and weak admin password on a site at machine speed; an outdated download site is now a malware distribution point waiting to be claimed.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "How an operator swapped game downloads for malware",
+          "publisher": "Censys",
+          "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "title": "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
+          "publisher": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-23"
         }
       ],
       "featured": false,
