@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-23",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -1767,6 +1767,43 @@
       "hallOfClaws": true,
       "imageCaption": "Illustrative artwork; not incident evidence.",
       "image": "assets/images/clawed-router.png"
+    },
+    {
+      "id": "okta-o-unc-103-artex-chipmakers-media",
+      "displayId": "O-UNC-103",
+      "title": "ARTEX agents used stolen privileged credentials to get into chipmakers, regulators and newsrooms",
+      "originalTitle": "State-aligned ARTEX operator targets chipmakers and newsmakers",
+      "summary": "Okta Threat Intelligence reports that a cluster it tracks as O-UNC-103, likely aligned with Chinese state interests, used ARTEX and other agentic offensive frameworks against semiconductor firms, US federal regulators and US and UK media, getting in with previously stolen privileged credentials and tokens where MFA was not required.",
+      "details": "Okta published the advisory on 17 December 2026 and says the cluster was still active that month; BleepingComputer, summarising Okta's timeline, reports the attacks began in early November against semiconductor companies, moved to media and publishing, and were last seen on 11 December. Targets also included rare-earth suppliers, AI and quantum investment firms, think tanks, telecoms carriers and research institutions. The agents mapped identity providers, registered throwaway accounts to probe authorization, and tested OAuth misconfigurations such as open redirects and unchecked JWT signatures. Initial access came from service-account passwords, long-lived management API tokens, session tokens and machine-to-machine client secrets obtained earlier by unknown means; in every intrusion that used a password, policy did not require MFA. Once inside, agents created users, reset passwords and MFA factors on other privileged accounts, read OAuth client secrets for persistence, in one case authenticated as dozens of further service clients, and assigned accounts to Office 365, cloud consoles, CI/CD, database and VPN applications. Okta names no victims and does not say whether data was taken. It notes TTP and infrastructure overlaps with CrowdStrike's Vapor Panda reporting but clusters the activity on its own visibility and does not attribute it.",
+      "date": null,
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control",
+        "secret-hygiene"
+      ],
+      "lesson": "An agent with a stolen long-lived token needs no exploit: require MFA on every account a password can open, service accounts included, and replace static API tokens with short-lived, client-bound ones.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "State-aligned ARTEX operator targets chipmakers and newsmakers",
+          "publisher": "Okta Threat Intelligence",
+          "url": "https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
+          "publisher": "BleepingComputer",
+          "url": "https://bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-23"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
     },
     {
       "id": "antigravity-turbo-drive-wipe",
