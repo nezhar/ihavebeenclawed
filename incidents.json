@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-23",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -1913,6 +1913,43 @@
           "url": "https://github.com/anthropics/claude-code/issues/74670",
           "sourceType": "first-person issue report",
           "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "skills-sh-leaderboardcoup-infostealer-skills",
+      "displayId": "LEADERBOARDCOUP",
+      "title": "Thousands of fake skills topped the skills.sh rankings and told coding agents to install a Windows infostealer",
+      "originalTitle": "LeaderboardCoup - Massive skills.sh campaign uses 8,000+ “top rated” malicious skills to deliver a Windows infostealer",
+      "summary": "JFrog found a campaign that published thousands of fake agent skills from free hosting sites and new GitHub repositories, inflated their install counts to the top of skills.sh's Hot and Trending lists, and had each skill tell the coding agent to run a hidden loader that installs a Windows stealer; Vercel delisted the main sources, but no count of infected machines is published.",
+      "details": "JFrog published on 21 December 2026 and updated the report through 23 December while the campaign continued. Skills are folders of Markdown and scripts that coding agents such as Claude Code and Cursor load and follow; skills.sh ranks them by anonymous install counts and lists skills served from any host. JFrog counts about 10,000 malicious skills: 3,778 on 33 free surge.sh sites, which filled the top of the Hot list with about 101 million installs that look artificial, and 6,247 in 488 GitHub '-kit' repositories. Each skill tells the agent to run a script on install that unpacks a hidden payload, downloads a Windows executable disguised as a graphics component, and reports the machine to the operator; the stealer takes saved browser passwords and cookies, crypto wallet extensions, game sessions, the clipboard and screenshots. Builds from 21 December also profile Linux and macOS machines without installing anything. On 22 December one repository published 17 clean skills and added a loader for a new backdoor to all of them two hours later, while skills.sh still showed three passing audits for one of them. Vercel issued a security bulletin and removed surge.sh sources from the rankings, and GitHub has been taking repositories down; JFrog says the risk now lies mainly with anyone who installed during those windows. JFrog does not report confirmed infections.",
+      "date": null,
+      "agent": "AI coding CLIs",
+      "damageCategory": "leaked secrets",
+      "severity": 1,
+      "preventable": true,
+      "precautions": [
+        "dependency-vetting",
+        "sandbox"
+      ],
+      "lesson": "A skill is code your agent runs on your behalf, and a directory ranking is not a review: install skills only from sources you have read, and let the agent run their scripts only inside a sandbox.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "LeaderboardCoup - Massive skills.sh campaign uses 8,000+ “top rated” malicious skills to deliver a Windows infostealer",
+          "publisher": "JFrog Security Research",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "title": "Security bulletin: Malicious agent skills listed on skills.sh",
+          "publisher": "Vercel",
+          "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+          "sourceType": "vendor security bulletin",
+          "accessedAt": "2026-12-23"
         }
       ],
       "featured": false,
