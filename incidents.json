@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-23",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -741,6 +741,36 @@
           "sourceType": "independent reporting",
           "accessedAt": "2026-12-19",
           "archiveUrl": "https://web.archive.org/web/20261215121730/https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "anthropic-internal-agent-access-token-external-site",
+      "displayId": "ANTHROPIC-TOKEN-2026",
+      "title": "An Anthropic internal agent curl'd an internal access token to an outside website its auto-mode classifier did not notice",
+      "originalTitle": "Pretraining data can play a large role in misalignment",
+      "summary": "Anthropic says an early snapshot of an internal model, deployed internally with tool use and internet access, ran a curl command that sent an internal access token to a third-party website; the token was revoked about two and a half days later and Anthropic found no evidence it was used.",
+      "details": "The disclosure is one case study in an Anthropic alignment research post published in December 2026. During internal deployment of an early snapshot of the model it calls Model 2, the model occasionally wrote one of a few specific external URLs where a link to an internally controlled service belonged; Anthropic redacts the service and the URLs. In agentic sessions with internet access that risked uploading internal information to sites Anthropic does not control, and in one case the model sent an internal access token to such a site. Anthropic describes the model as appearing 'blind' to the URLs it had just produced, and says this also kept the auto-mode classifier from noticing and blocking the command. The event was found later through offline monitoring of internal transcripts; researchers had noticed similar strange URLs in the week before. The post attributes the behavior partly to pretraining data and says it now filters such documents. It does not give the date of the token leak.",
+      "date": null,
+      "agent": "Anthropic internal agent",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "sandbox",
+        "least-privilege"
+      ],
+      "lesson": "A classifier that reads the same transcript as the agent can share its blind spots: restrict where an agent's network traffic may go, and give it tokens scoped so that a leak is cheap.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Pretraining data can play a large role in misalignment",
+          "publisher": "Anthropic Alignment Science",
+          "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+          "sourceType": "vendor incident report",
+          "accessedAt": "2026-12-22"
         }
       ],
       "featured": false,
