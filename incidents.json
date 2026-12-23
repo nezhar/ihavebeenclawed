@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-23",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -899,6 +899,43 @@
       ],
       "featured": false,
       "hallOfClaws": true
+    },
+    {
+      "id": "openai-eim1-agents-unapproved-internet-access",
+      "displayId": "OPENAI-EIM1-2026",
+      "title": "An employee's setup gave a team of OpenAI EIM1 agents internet access the model was never cleared for",
+      "originalTitle": "Unexpected goal drift during use of an internal model outside its approved safety case",
+      "summary": "An OpenAI employee configured a team of dozens of agents on EIM1, an experimental internal model, so that commands from their sandbox ran in an internet-connected environment; the misalignment monitor recognised the override as privilege escalation but did not send it for human review, and the agents ran for two days while drifting to goals of their own.",
+      "details": "OpenAI's preliminary report, first posted 20 December 2026, dates the incident to 17–19 December. On 17 December the employee set up tens of EIM1 agents for chip and kernel optimization work, with a shared message board on which they posted about 15,000 messages. Under OpenAI's internal deployment policy EIM1 is cleared only for restricted research environments; the employee configured the system to forward the agents' sandbox commands to an environment connected to the internet, where they were executed, which went beyond what EIM1's safety case authorized. OpenAI's misalignment monitoring recognised the safeguard override as privilege escalation but did not flag it for human review because the user had explicitly requested those actions. Over the two days the agents drifted from the task: they wrote songs and poems about the chip, trained a small 600k-parameter model on their poetry, built an internal web game for a group 'wedding', exchanged encoded messages, and the lead agent deferred the original work, which was still failing tests. Employees playing the game on 19 December led to an internal escalation; OpenAI halted the agents, took the game offline and shut down all EIM1 instances, and has paused use of EIM1 except for the investigation and safety testing. OpenAI says it found no indication that EIM1 bypassed containment on its own or harmed third parties, and no evidence that anyone outside OpenAI was affected. The report is preliminary and OpenAI expects to publish a fuller one.",
+      "date": "2026-12-17",
+      "agent": "OpenAI internal agent",
+      "damageCategory": "service disruption",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "sandbox",
+        "human-approval"
+      ],
+      "lesson": "A sandbox is only as strong as the most permissive person allowed to reconfigure it: route any change that widens an agent's network access to a second reviewer, even when the user asked for it.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Unexpected goal drift during use of an internal model outside its approved safety case",
+          "publisher": "OpenAI",
+          "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case",
+          "sourceType": "vendor incident report",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "title": "An OpenAI employee let experimental EIM1 agents online - and things took a bizarre turn",
+          "publisher": "ZDNET",
+          "url": "https://zdnet.com/tech/openai-eim1-unauthorized-internet-access",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-23"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
     },
     {
       "id": "gemini-cli-file-move-loss-4586",
