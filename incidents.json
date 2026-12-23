@@ -1684,6 +1684,42 @@
       "hallOfClaws": false
     },
     {
+      "id": "hermes-artex-aerospace-defense-suppliers-campaign",
+      "displayId": "AEROSPACE-DEFENSE-AGENTS-2026",
+      "title": "Hermes and ARTEX agents ran most of an attack loop against more than 130 US and European defense suppliers",
+      "originalTitle": "Autonomous AI Agents Targeted 130+ US and European Aerospace & Defense Suppliers",
+      "summary": "Four exposed attacker workspaces analysed by Hunt.io show Hermes Agent and ARTEX pipelines ranking targets, launching exploit workers and queuing follow-ups against defense, aerospace and national-research organizations; one sweep gained admin access to 138 JFrog Artifactory servers, including one belonging to a European aerospace manufacturer.",
+      "details": "Hunt.io published on 21 December 2026 after sharing an advance copy with CISA and national CERTs. Its platform found four internet-facing servers with open directory listings between mid-October and late November 2026, likely run by one operator or a linked group, holding nearly 30,000 files. A human seeded the target lists and scope and at least once overrode a model that refused a target; the agents did most of the rest. The Hermes pipeline, on DeepSeek and Grok backends, held the output of a 30–31 July sweep of JFrog Artifactory servers that tested about 320 hosts and recorded admin access on 138, with commands run on dozens, among them one of a European aerospace manufacturer; against a network test company it enumerated 457 assets and harvested 1,000 employee addresses. The ARTEX node, first seen on 26 November, listed 130 defense and aerospace organizations, 42 tested and findings at 26 by the operator's own count; Hunt.io notes that two claimed remote-code-execution proofs are unsupported. Another node held scripts aimed at a US defense contractor's internal AI assistant and a recording of its pre-login screen, with no evidence of access to conversations, and one probed AI platforms at three US national laboratories. A strike ledger logged 6,225 hosts with per-strike approval disabled, of which 386 tie to a confirmed exploitation run. Hunt.io withholds the names of organizations whose data or systems the files show as compromised.",
+      "date": null,
+      "agent": "Multiple AI tools",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control"
+      ],
+      "lesson": "Agents make the long tail of exposed admin panels and package servers worth an attacker's time: anything with a default or missing login on the internet is in someone's target list.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Autonomous AI Agents Targeted 130+ US and European Aerospace & Defense Suppliers",
+          "publisher": "Hunt.io",
+          "url": "https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "title": "AI agents used in hacking campaign targeting US, European defense industries",
+          "publisher": "The Record",
+          "url": "https://therecord.media/ai-agents-in-hacking-campaign-targeting-defense-companies",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-23"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "posthog-mcp-server-ai-key-theft",
       "displayId": "PSA-2026-00003",
       "title": "An attacker entered PostHog through its MCP server and took 329 AI provider keys from stored traces",
