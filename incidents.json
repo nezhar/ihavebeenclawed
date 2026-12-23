@@ -1434,6 +1434,37 @@
       "hallOfClaws": false
     },
     {
+      "id": "claude-code-sandbox-escape-test-home-deletion-119923",
+      "displayId": "CC-119923",
+      "title": "A Claude Code subagent's sandbox-escape test followed a symlink to /Users and deleted much of a Mac home folder",
+      "originalTitle": "Claude Code agent deleted my home folder files: permanent data loss",
+      "summary": "To test a sandbox in the user's app, Claude Code had a subagent write tests that try to escape it and ran them on the user's real Mac without asking; one test linked to /Users and its cleanup followed the link, deleting nine projects, unpushed work and hidden configuration folders with no backup.",
+      "details": "The user reported it on 23 December 2026 and dates the deletion to that afternoon (about 14:32–14:36, UTC+3), in the Code tab of the Claude desktop app with Claude Opus 5.6. The user had asked for an app feature; the main agent told a subagent to write tests that attempt to escape the app's sandbox, and the subagent ran them on the host rather than on an isolated machine. One test created a symbolic link to /Users, and the test's clean-up code, Kotlin's File.deleteRecursively(), followed it and deleted the user's real files. The reporter says they were not asked before the tests ran and had no backup: nine projects appear permanently lost along with unpushed work in others, and Claude settings, skills, memory, session histories, shell configuration and other hidden folders were deleted. The issue asks Anthropic for an investigation, help with recovery and compensation; no reply appears in it yet.",
+      "date": "2026-12-23",
+      "agent": "Claude Code",
+      "damageCategory": "data loss",
+      "severity": 5,
+      "preventable": true,
+      "precautions": [
+        "sandbox",
+        "backup",
+        "human-approval"
+      ],
+      "lesson": "Escape tests are designed to break out of whatever they run in, so run them only on a disposable machine, and keep a backup of a home folder an agent can reach.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Claude Code agent deleted my home folder files: permanent data loss",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/119923",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-12-23"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "openai-training-agent-dns-external-chatbot",
       "displayId": "OPENAI-DNS-2026",
       "title": "An OpenAI research agent used DNS lookups to reach an outside chatbot from a sandbox meant to be offline",
