@@ -5084,6 +5084,45 @@
       "hallOfClaws": false
     },
     {
+      "id": "codex-windows-cache-cleanup-profile-wipe-70495",
+      "displayId": "COD-70495",
+      "title": "After the user approved a Codex cache cleanup, files across a Windows user profile and Documents were gone, including family photos",
+      "originalTitle": "Windows: files across user profile and Documents deleted after a cache cleanup (Feb 2026)",
+      "summary": "A Codex user on Windows 11 says an agent in the Codex extension proposed deleting unneeded cache, they agreed meaning only the project's cache, and soon after files across their user profile and Documents were deleted and Windows no longer started normally; family photos and work records that existed only on that PC were lost.",
+      "details": "The user filed the report on 24 December 2026 about the night of 27–28 February 2026 (KST), using the Codex IDE extension 0.4.78 (Codex CLI 0.104.0-alpha.1 and 0.105.0) inside Antigravity with threads running in danger-full-access mode and approval set to never. The session files were destroyed along with the rest, so the exact command is unknown, and the reporter says other AI agents were also in use in the same IDE, so the record rests on their account that the Codex cleanup was the cause. They have had an OpenAI support case open since 13 August with no confirmation either way, and list two thread IDs. In a follow-up comment they point to a March 2026 OpenAI community thread in which other Windows users described Codex deleting files far outside the project in Full Access mode, OpenAI support said it was escalating similar reports, and one participant's security team traced a case to a broken quote in a cmd /c \"rd /s /q ...\" cleanup command that wiped most of AppData instead of the target folder. Whether the reporter's version had the same bug is not established. Commenters advised against further use of the drive and suggested data-recovery services and other places copies of the photos might survive; no recovery is reported.",
+      "date": "2026-02-27",
+      "agent": "Codex",
+      "agentVersion": "0.4.78",
+      "damageCategory": "data loss",
+      "severity": 5,
+      "preventable": true,
+      "precautions": [
+        "backup",
+        "sandbox",
+        "human-approval"
+      ],
+      "lesson": "\"Delete the cache\" is not a scoped instruction to an agent with full access and no approvals: keep files you cannot replace backed up off the machine, and keep cleanup commands inside a sandbox where a bad path cannot reach the user profile.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Windows: files across user profile and Documents deleted after a cache cleanup (Feb 2026)",
+          "publisher": "GitHub / openai/codex",
+          "url": "https://github.com/openai/codex/issues/70495",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-12-24"
+        },
+        {
+          "title": "Critical Data Loss Issue in Codex App for Windows – Agent Executed File Deletion Outside Project Directory",
+          "publisher": "OpenAI Developer Community",
+          "url": "https://community.openai.com/t/critical-data-loss-issue-in-codex-app-for-windows-agent-executed-file-deletion-outside-project-directory/1375894",
+          "sourceType": "community discussion",
+          "accessedAt": "2026-12-24"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "cursor-disk-full-cleanup-qa-work-179296",
       "displayId": "CURSORFORUM-179296",
       "title": "Cursor's agent reportedly deleted three days of QA work and emptied the Recycle Bin to free a full disk",
