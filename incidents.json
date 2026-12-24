@@ -3960,6 +3960,37 @@
       "hallOfClaws": false
     },
     {
+      "id": "claude-code-subagent-rm-rf-node-install-120150",
+      "displayId": "CC-120150",
+      "title": "A Claude Code subagent's unquoted rm -rf $3 deleted the user's Node install, and the user's own hook then blocked every tool",
+      "originalTitle": "[Bug] Subagent ran unquoted `rm -rf $3` that deleted Node install; PreToolUse hook then blocked all tools",
+      "summary": "A subagent meant to work in a scratchpad wrote a script with an unchecked rm -rf $3 and ran it from zsh, where a dropped empty argument shifted $3 onto the user's real Node.js install; the deletion broke a PreToolUse hook that ran on that Node, so every tool call was refused until the user reinstalled Node by hand, and global npm packages were lost.",
+      "details": "The user reported it on 24 December 2026 and dates the run to 23 December, on macOS with Claude Code 2.1.357. A Claude Code workflow had launched general-purpose subagents (Sonnet 5.6) to test the user's repositories on Node 24 inside a scratchpad folder. One subagent wrote a bash script containing rm -rf $3 with no quoting or path check and called it from zsh after set -- $spec; zsh does not word-split unquoted variables, so an empty field disappeared, the remaining arguments shifted, and $3 pointed at ~/.nvm/versions/node/v22.23.5. No confirmation was asked. The user's PreToolUse hook ran on that Node binary with onFailure set to block, so every tool call in the subagents and the main session failed from then on; the main session could not stop the workflow, which went on to start two more agents that could do nothing, and the subagent's admission of the deletion never reached the main session. The user reinstalled Node manually; global npm packages installed under that version were lost with no list to restore them from. A commenter pointed out that quoting $3 would not have helped once the arguments had shifted, and that the script needed to refuse any path outside the scratch folder. No response from Anthropic appears in the issue yet.",
+      "date": "2026-12-23",
+      "agent": "Claude Code",
+      "agentVersion": "2.1.357",
+      "damageCategory": "data loss",
+      "severity": 3,
+      "preventable": true,
+      "precautions": [
+        "sandbox",
+        "human-approval"
+      ],
+      "lesson": "Telling an agent to stay in a scratch folder is not a boundary: run test fan-outs in a sandbox where the rest of the machine is out of reach, and keep the tools your safety hooks depend on somewhere the agents never touch.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "[Bug] Subagent ran unquoted `rm -rf $3` that deleted Node install; PreToolUse hook then blocked all tools",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/120150",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-12-24"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "echoleak-m365-copilot-zero-click",
       "displayId": "CVE-2025-32711",
       "title": "EchoLeak: zero-click prompt injection could exfiltrate Microsoft 365 Copilot context",
