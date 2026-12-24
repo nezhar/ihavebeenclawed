@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -2705,6 +2705,35 @@
           "sourceType": "official company postmortem",
           "accessedAt": "2026-08-21",
           "archiveUrl": "https://web.archive.org/web/20260107004225/https://blog.google/products/gemini/gemini-image-generation-issue/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "box-support-tickets-agentic-access",
+      "displayId": "BOX-2026",
+      "title": "An attacker using \"advanced agentic methods\" searched Box support tickets through a third-party integration for four days",
+      "originalTitle": "Tell HN: Box.com Support Breach",
+      "summary": "Box told customers that between 12 and 15 December 2026 an unauthorized party using agentic methods ran automated searches against support tickets through a third-party customer-support integration, mostly reading ticket titles and first messages; Box removed the integration, rotated its credentials and disabled customer applications whose keys or secrets appeared in tickets.",
+      "details": "The notice, which a customer posted to Hacker News on 22 December 2026, says the access came through an integration between Box and an external support platform it uses, not through Box's own product. In most cases the attacker saw only a ticket's title and initial submission rather than the whole thread. Box says its own agentic detection found the activity, after which it revoked the access, fully decommissioned the integration, rotated the credentials of every integration connected to that support provider and blocked the attacker's IP addresses and TLS fingerprints. It then searched the affected tickets for application keys, client secrets and tokens, disabled a limited number of customer applications whose credentials had been exposed, and contacted those administrators to rotate them. Box does not name the support vendor, the number of customers affected or which agent tooling was used, and the only public copy of the notice found was the Hacker News post.",
+      "date": "2026-12-12",
+      "agent": "Unidentified LLM agent",
+      "damageCategory": "leaked secrets",
+      "severity": 3,
+      "preventable": null,
+      "precautions": [
+        "secret-hygiene"
+      ],
+      "lesson": "Support tickets become a credential store whenever customers paste keys into them, so scan and redact secrets on arrival and treat every integration that can read tickets as a path to those secrets.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Tell HN: Box.com Support Breach",
+          "publisher": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51008667",
+          "sourceType": "official statement from an affected organization",
+          "accessedAt": "2026-12-24"
         }
       ],
       "featured": false,
