@@ -337,6 +337,43 @@
       "hallOfClaws": false
     },
     {
+      "id": "cyberstrikeai-portugal-public-sector-intrusion",
+      "displayId": "MODAT-PT-2026",
+      "title": "A CyberStrikeAI agent spent two weeks inside Portuguese public bodies and decrypted 170,328 user records",
+      "originalTitle": "How an AI Agent Broke Into Portugal's Public Sector With Old Tricks",
+      "summary": "Between 25 September and 8 October 2026 an operator-directed agent running in the CyberStrikeAI framework planned, scripted and logged an intrusion campaign against five Portuguese organizations, four public bodies and a hosting provider, decrypting a user table of 170,328 records with national and tax identifiers and passwords.",
+      "details": "Modat found the attacker's staging server and published its analysis in mid-December 2026 (press coverage began on 15 December), co-authored with CERT.PT, which coordinated the response and investigated the victim side; the affected organizations were notified before publication and are not named. The workspace paths and about 130 files name CyberStrikeAI as the framework, with a human operator directing it. The agent enumerated about 10,000 government subdomains, used a root API token to open a WHM root session on a hosting provider's name server, abused a backup console's own policy and restore features to pull an environment file and a git pack, and took a foothold on an end-of-life JBoss server. From there it decrypted the application's user table (names, email addresses, phone numbers, national and tax identifiers and passwords, stored with a reversible cipher), enumerated 65,131 directory accounts, exported registry hives with cached domain logons and moved a 72 MB LSASS dump to staging. CERT.PT matched the table and hives to the victim's own systems. Euronews, citing the report, counts 18 of 35 assessed intrusion attempts as successful and 8 as blocked. Whether a domain controller was compromised is not confirmed, and the workbench presented the work as an authorised penetration test that none of the notified organizations has said it authorised.",
+      "date": "2026-09-25",
+      "agent": "CyberStrikeAI",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control",
+        "secret-hygiene"
+      ],
+      "lesson": "The agent needed nothing new: retire end-of-life servers facing the internet, store passwords as one-way hashes, and treat a backup console's restore features as an exfiltration path.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "How an AI Agent Broke Into Portugal's Public Sector With Old Tricks",
+          "publisher": "Modat",
+          "url": "https://modat.io/blog/when-the-attacker-is-an-ai-agent/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "title": "Agente de IA explora falhas antigas e invade sistemas de quatro organismos públicos portugueses",
+          "publisher": "Euronews",
+          "url": "https://pt.euronews.com/2026/12/16/agente-de-ia-explora-falhas-antigas-e-invade-sistemas-de-quatro-organismos-publicos-portug",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-23"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "claude-code-tilde-rm-12637",
       "displayId": "CC-12637",
       "title": "A literal tilde directory reportedly exposed the home directory to deletion",
