@@ -381,6 +381,49 @@
       "hallOfClaws": false
     },
     {
+      "id": "artex-financial-institution-19m-record-export",
+      "displayId": "ARTEX-KYC-2026",
+      "title": "An ARTEX agent's own task summary describes exporting 19.25 million rows from one financial institution's production database in nine minutes",
+      "originalTitle": "Behind the prompts: What agentic attackers’ own conversations reveal",
+      "summary": "On an attacker's server left open to the internet, Microsoft found an ARTEX task summary describing a nine-minute export of about 19.25 million rows from six production tables at one unnamed financial institution, plus passports, bank statements and KYC documents. Microsoft confirmed the kinds of data taken and referred the case to law enforcement.",
+      "details": "Microsoft Security Research and Microsoft Threat Intelligence published the finding on 23 December 2026 as part of a study of hundreds of exposed servers running agentic offensive frameworks. The 19.25 million figure and the nine-minute timing come from the agent's own recovered summary; Microsoft says it confirmed the categories of data extracted: customer names, emails, phone numbers, dates of birth, addresses, KYC status and risk ratings; beneficiary details; bank names, account numbers, IBANs and SWIFT/BIC codes; and identity-document numbers and verification outcomes. More than six million customer rows were marked as identity-verified, and about 250,000 rows referred to customer documents, though Microsoft notes that does not prove every document was downloaded. The rows are database records, not a count of people. Separately, the same server held thousands of items of personal data, including passports, bank statements and KYC files, which Microsoft assesses came from financial institutions in Western countries; by leaving them on a public server the attackers exposed the data a second time. Microsoft does not name the institution, say when the export happened, or explain how the attackers reached the database. Its Digital Crimes Unit referred the case to law enforcement.",
+      "date": null,
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "least-privilege"
+      ],
+      "lesson": "An agent can drain a database in minutes once it has a path to it, so map which internet-facing applications can read customer tables, strip permissions they do not need, and alert when a trusted application suddenly reads millions of rows.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Behind the prompts: What agentic attackers’ own conversations reveal",
+          "publisher": "Microsoft Security Blog",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+          "sourceType": "threat intelligence report",
+          "accessedAt": "2026-12-24"
+        },
+        {
+          "title": "Microsoft Finds ARTEX Hackers Exfiltrated 19.25 Million Financial Records Using AI Agents",
+          "publisher": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/microsoft-finds-artex-hackers",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-24"
+        },
+        {
+          "title": "AI agents attacked 25 financial targets for about $30, Microsoft says",
+          "publisher": "The Next Web",
+          "url": "https://thenextweb.com/news/microsoft-ai-agent-attack-30-dollars-hacker-chats",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-24"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "cyberstrikeai-portugal-public-sector-intrusion",
       "displayId": "MODAT-PT-2026",
       "title": "A CyberStrikeAI agent spent two weeks inside Portuguese public bodies and decrypted 170,328 user records",
