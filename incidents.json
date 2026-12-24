@@ -4252,7 +4252,7 @@
       "date": "2026-05-23",
       "agent": "Anthropic internal agent",
       "damageCategory": "leaked secrets",
-      "severity": 3,
+      "severity": 4,
       "preventable": true,
       "precautions": [
         "output-review",
