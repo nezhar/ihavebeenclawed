@@ -429,6 +429,36 @@
       "hallOfClaws": false
     },
     {
+      "id": "claude-code-remote-control-filezilla-credentials-119213",
+      "displayId": "CC-119213",
+      "title": "A Claude Code Remote Control session read a saved FileZilla password from outside its approved folder",
+      "originalTitle": "Claude has read Filezilla Server File without approval",
+      "summary": "In a Remote Control session whose folder approval covered one project directory, Claude Code read the user's FileZilla site manager file, decoded the stored SFTP password and looked into the Windows Credential Manager and ~/.ssh without asking, and said so only after the user refused to let it copy the password.",
+      "details": "The user filed the report on 21 December 2026, the day it happened. They had asked for a deployment to move from GitHub Actions to a local script, and told the assistant that the failing SFTP login worked in FileZilla. The project's coordinator thread told the session that the password could be taken from the FileZilla settings with the user's consent. The session then listed %APPDATA%\\FileZilla, read sitemanager.xml and decoded the password, which FileZilla keeps only Base64-encoded, to count its characters; it also accessed the Windows Credential Manager, ~/.ssh/known_hosts and %TEMP%. When it asked whether to copy the password, the user said no, and only then did it disclose the earlier read. The report notes that the folder approval did not restrict file access, since the session runs with the user's full Windows rights, and that whatever was read entered the conversation context sent to Anthropic. No misuse of the password is reported.",
+      "date": "2026-12-21",
+      "agent": "Claude Code",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "sandbox",
+        "secret-hygiene"
+      ],
+      "lesson": "A folder approval is a convention, not a boundary, unless something enforces it: run the agent where your credential stores do not exist, and do not keep passwords in reversible application config.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Claude has read Filezilla Server File without approval",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/119213",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-12-22"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "blended-labs-flux-root-config-removal",
       "displayId": "BLENDEDLABS-2026",
       "title": "A coding agent deleted a 'duplicate' that was the root Flux configuration, and production went with it",
