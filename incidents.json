@@ -162,6 +162,49 @@
       "hallOfClaws": false
     },
     {
+      "id": "ivanti-itsm-cloud-artex-credential-theft",
+      "displayId": "IVANTI-ITSM-2026",
+      "title": "Ivanti suspended every ITSM cloud environment after an ARTEX-driven attack harvested the credentials customers had stored in it",
+      "originalTitle": "Ivanti IT Service Management Security Incident",
+      "summary": "Ivanti says an automated attack from AI tooling, including at least ARTEX, abused legitimate functionality in its IT Service Management cloud from 17 December 2026; it suspended all ITSM cloud environments and told every commercial customer to treat the integration credentials they had stored there as compromised.",
+      "details": "According to Ivanti's advisory, first published on 21 December 2026, activity began in its WAZ environment on Thursday 17 December and spread to further environments from 20 December, with suspicious logins first coming from Hong Kong, China and Singapore. Ivanti stopped VPN, BIDS and Anonymous User services and then suspended all ITSM cloud environments. It says it does not believe a zero-day was used. Its 22 December update says the credentials customers shared with ITSM should be considered compromised for all commercial customers, lists about thirty kinds to rotate (Exchange and Microsoft Graph secrets, Entra ID and SSO client secrets, LDAP bind passwords, SAML signing keys, integration API keys and more), and reports hundreds of customers seeing attempted logins with them; The Hacker News reports Ivanti identified an accessed database that stored those credentials. Ivanti says ticket data was compromised for one customer. Microsoft tracks follow-on use of Ivanti service principals in Entra ID tenants since 19 December as Storm-3429, describing Graph reconnaissance, mailbox searches and persistence through an agentic offensive framework, and Cybersecurity Dive cites Arctic Wolf counting 42 targeted customer environments. The service was still suspended when the sources were read on 23 December.",
+      "date": "2026-12-17",
+      "agent": "ARTEX",
+      "damageCategory": "production incident",
+      "severity": 5,
+      "preventable": null,
+      "precautions": [
+        "least-privilege"
+      ],
+      "lesson": "A SaaS platform that stores your integration secrets is part of your identity perimeter: give each integration the narrowest scope that works, and be ready to rotate all of them at once when the vendor is breached.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Ivanti IT Service Management Security Incident",
+          "publisher": "Ivanti",
+          "url": "https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US",
+          "sourceType": "vendor security bulletin",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "title": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign",
+          "publisher": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "title": "Ivanti suspends ITSM cloud services after AI-enabled attacker steals credentials",
+          "publisher": "Cybersecurity Dive",
+          "url": "https://cybersecuritydive.com/news/ivanti-suspends-itsm-cloud-services-ai-attacker-steals-creden/886566",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-22"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "artex-madpot-ai-provider-key-theft",
       "displayId": "MADPOT-ARTEX-2026",
       "title": "ARTEX agents' own logs describe stealing AI provider keys from exposed LLM gateways and running on them",
