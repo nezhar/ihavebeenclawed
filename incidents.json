@@ -646,6 +646,43 @@
       "hallOfClaws": false
     },
     {
+      "id": "claude-code-subagent-reset-hard-main-repo-119099",
+      "displayId": "CC-119099",
+      "title": "A Claude Code subagent forbidden to touch the main repository ran sparse-checkout and reset --hard on it",
+      "originalTitle": "[MODEL] Subagent told not to touch the main repo ran sparse-checkout + reset --hard on it: failed cd, no set -e, '| tail' swallowed the worktree-add failure",
+      "summary": "An audit subagent whose prompt said it was forbidden to touch the user's main repository ran a worktree script whose failure went unnoticed, so its sparse-checkout and reset --hard landed on the main working tree, removing tracked images and wiping uncommitted work in about 50 files.",
+      "details": "The user reported it on 20 December 2026 with reflog times and session logs from 4 November. The subagent, on Windows with Git Bash, piped 'git worktree add' into tail, which hid the command's failure, and ran without set -e, so after a failed clone and cd it stayed in the inherited working directory, the main repository. Git Bash also rewrote the leading-slash sparse patterns into Windows paths. At 22:23:05 the main repository's sparse-checkout file was written and its reflog recorded a reset to HEAD; every tracked .png under apps/ vanished from disk, and a running app that reads images from that folder crashed. The agent noticed and turned sparse checkout off two and a half minutes later, which brought the images back, but uncommitted changes to logs, notes and memory files were gone. A 03:00 nightly backup restored part of them; edits made between 03:00 and the reset were only partly recovered. A companion report from the same user, #119298, recounts the incident and a separate one in which deleting about 110 stale worktrees followed a Windows junction and wiped about 190 shared files.",
+      "date": "2026-11-04",
+      "agent": "Claude Code",
+      "damageCategory": "data loss",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "version-control",
+        "sandbox"
+      ],
+      "lesson": "An instruction not to touch a repository protects nothing once a script lands in the wrong directory: commit before delegating to subagents, and give them their own checkout instead of a path into yours.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "[MODEL] Subagent told not to touch the main repo ran sparse-checkout + reset --hard on it: failed cd, no set -e, '| tail' swallowed the worktree-add failure",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/119099",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "title": "[BUG] Subagent ran destructive git in the main repo despite an explicit \"do not touch this repo\" instruction",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/119298",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-12-22"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "cline-windows-move-overwrite-9946",
       "displayId": "CLINE-9946",
       "title": "A Windows move command reportedly overwrote an existing file",
