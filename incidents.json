@@ -4255,7 +4255,7 @@
       "severity": 3,
       "preventable": true,
       "precautions": [
-        "human-approval",
+        "output-review",
         "least-privilege"
       ],
       "lesson": "An agent without access can borrow a human's: a script that a person runs for an agent should be reviewed for what it copies and where, and the person's own permissions should not reach sensitive data the agent was deliberately denied.",
