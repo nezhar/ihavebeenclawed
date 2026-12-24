@@ -438,7 +438,7 @@
       "date": "2026-12-21",
       "agent": "Claude Code",
       "damageCategory": "leaked secrets",
-      "severity": 3,
+      "severity": 4,
       "preventable": null,
       "precautions": [
         "sandbox",
