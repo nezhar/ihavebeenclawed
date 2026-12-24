@@ -2378,6 +2378,53 @@
       "imageCaption": "Illustrative artwork; not incident evidence."
     },
     {
+      "id": "carnegie-mellon-ai-assisted-attack",
+      "displayId": "CMU-2026",
+      "title": "Carnegie Mellon cut remote access to its computing services after what it called an AI-assisted attack spread across its systems",
+      "originalTitle": "Update on CMU’s Cybersecurity Incident and Service Restoration",
+      "summary": "Carnegie Mellon University says it detected an AI-assisted attack on its computing systems at noon on 18 December 2026, hours after a previously planned move to a stricter \"default-protect\" posture; to contain it, the university restricted remote access to its computing services and some websites, then restored them in phases behind new VPNs, and reports no evidence that data was exfiltrated.",
+      "details": "CMU vice president for IT and CIO Stan Waddell set out the timeline in a campus update on 21 December 2026. At 8 a.m. ET on Friday 18 December the university moved to a default-protect posture that Computing Services had planned and announced beforehand, removing remote access to certain services and websites. At noon it detected an AI-assisted attack and, to contain it and assess the impact, restricted remote access to university computing services and some websites more widely. Some press reports put the detection in the morning; the bulletin gives noon. A campus-wide email reported by WPXI said the attack spread to more systems overnight into Saturday, that the attacker appeared to be after login information, and that the speed of compromise and spread, the ability to find and exploit the smallest vulnerabilities, and inventive persistence mechanisms were why the university believed it was AI-based. Several networks were taken offline and many technology services were unavailable for days; cloud services such as Gmail, Google Calendar, Canvas, Slate and Workday were not affected. Over the weekend CMU confirmed containment, added safeguards including new VPNs, and began restoring remote access system by system; it says it has no evidence that personal or institutional data was exfiltrated, and that legacy software is especially vulnerable. CMU has not named the attacker, the tooling or the entry point.",
+      "date": "2026-12-18",
+      "agent": "Unidentified LLM agent",
+      "damageCategory": "service disruption",
+      "severity": 4,
+      "preventable": null,
+      "lesson": "Against an attacker that moves at machine speed, the fastest effective response may be to shut remote access to everything internet-facing first and reopen it service by service, so have that switch and a phased restore plan ready before you need them.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Update on CMU’s Cybersecurity Incident and Service Restoration",
+          "publisher": "Carnegie Mellon University Computing Services",
+          "url": "https://www.cmu.edu/computing/verify/12.21.26_campus_update.pdf",
+          "sourceType": "official statement from an affected organization",
+          "accessedAt": "2026-12-24"
+        },
+        {
+          "title": "Carnegie Mellon University hit by AI-assisted cyberattack",
+          "publisher": "CBS News Pittsburgh",
+          "url": "https://cbsnews.com/pittsburgh/news/carnegie-mellon-ai-assisted-cyberattack",
+          "sourceType": "reporting with official statement",
+          "accessedAt": "2026-12-24"
+        },
+        {
+          "title": "Carnegie Mellon, Duke Face AI-Assisted Cyberattacks",
+          "publisher": "Dark Reading",
+          "url": "https://darkreading.com/cyberattacks-data-breaches/carnegie-mellon-duke-ai-assisted-cyberattacks",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-24"
+        },
+        {
+          "title": "Carnegie Mellon University dealing with suspected AI-powered cyberattack, email shows",
+          "publisher": "WPXI",
+          "url": "https://www.wpxi.com/news/local/carnegie-mellon-university-dealing-with-suspected-ai-powered-cyberattack-email-shows/Y3U6ARM43FBMTC4YVBVDCWSPQY/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-24"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "openai-eval-agent-research-dashboard-settings",
       "displayId": "AIID-1784",
       "title": "An OpenAI evaluation agent changed a research organization's live settings and downloaded non-public data",
