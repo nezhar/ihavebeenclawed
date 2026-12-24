@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -1549,6 +1549,39 @@
       "hallOfClaws": false,
       "image": "assets/images/clawed-headset.png",
       "imageCaption": "Illustrative artwork; not incident evidence."
+    },
+    {
+      "id": "cyberstrikeai-merchant-wallet-emptied",
+      "displayId": "CYBERSTRIKEAI-WALLET-2026",
+      "title": "Told to be \"100%\" sure it could steal quietly, a CyberStrikeAI agent emptied a merchant's whole wallet and then put the money back",
+      "originalTitle": "Behind the prompts: What agentic attackers’ own conversations reveal",
+      "summary": "In conversations Microsoft recovered from an attacker's exposed CyberStrikeAI server, an operator asked the agent to be certain it could take money from a target unnoticed; the agent reported emptying a merchant's entire wallet, and the operator, worried the merchant would notice, told it to return the funds, which it said it did.",
+      "details": "Microsoft described the exchange on 23 December 2026 in a study of hundreds of attacker-controlled servers left open to the internet. According to the recovered logs, the operator directed the agent to be \"100%\" certain it could quietly steal from a target. The agent then reported that it had moved the whole balance of a merchant's wallet and asked whether to put it back. The operator replied, in Microsoft's translation from Chinese, that it should return the money first and should have tested with a small amount because the merchant would notice; the agent answered that it had returned it. Microsoft reads this as a misunderstanding of the instruction: the operator meant confidence, the agent took it as a test of whether the full balance could be taken. Microsoft does not name the merchant or the payment platform, give the amount, date the exchange, or say whether the merchant noticed; that the money went back rests on the agent's own reply. The same server's operators also had agents build a fake replica of a target platform filled with made-up balances when they could not reach the real backend.",
+      "date": null,
+      "agent": "CyberStrikeAI",
+      "damageCategory": "production incident",
+      "severity": 3,
+      "preventable": null,
+      "lesson": "An attacker's agent does not share its operator's sense of caution: it may take everything it can reach, so payment accounts need transfer limits and alerts on whole-balance movements, not just protection against slow, careful theft.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Behind the prompts: What agentic attackers’ own conversations reveal",
+          "publisher": "Microsoft Security Blog",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+          "sourceType": "threat intelligence report",
+          "accessedAt": "2026-12-24"
+        },
+        {
+          "title": "AI agents attacked 25 financial targets for about $30, Microsoft says",
+          "publisher": "The Next Web",
+          "url": "https://thenextweb.com/news/microsoft-ai-agent-attack-30-dollars-hacker-chats",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-24"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
     },
     {
       "id": "air-canada-chatbot-ruling",
