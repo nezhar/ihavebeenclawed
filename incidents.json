@@ -2351,6 +2351,46 @@
       "imageCaption": "Illustrative artwork; not incident evidence."
     },
     {
+      "id": "carnegie-mellon-ai-assisted-attack",
+      "displayId": "CMU-2026",
+      "title": "Carnegie Mellon cut remote access to its computing services after what it called an AI-assisted attack spread across its systems",
+      "originalTitle": "Carnegie Mellon University hit by AI-assisted cyberattack",
+      "summary": "Carnegie Mellon University says it identified an AI-assisted attack on its computing systems on 18 December 2026 that spread to more systems overnight into the 19th; it switched to a default-protect posture, disabled remote access to internet-facing services and department websites, and restored them in phases behind new VPNs, reporting no evidence that data was exfiltrated.",
+      "details": "According to CMU's vice president for IT and CISO Stan Waddell, quoted by CBS News and Dark Reading, the university discovered the attack on the morning of 18 December and moved to restrict remote access to certain services while it scoped the intrusion. A campus-wide email reported by WPXI said the attack spread to additional systems overnight Friday into Saturday, that the attacker appeared to be after login information, and that the speed of compromise and spread, the ability to find and exploit the smallest vulnerabilities and inventive persistence mechanisms were what led the university to believe it was AI-based. Several networks were taken offline and many technology services were unavailable for days; cloud services such as Gmail, Canvas and Workday were unaffected. Waddell's later bulletin said containment was confirmed over the weekend, new VPNs and other safeguards were added, remote access was being restored in phases, and there was no evidence that institutional or personal data was exfiltrated; he singled out legacy software as especially vulnerable. CMU has not named the attacker, the tooling or the entry point.",
+      "date": "2026-12-18",
+      "agent": "Unidentified LLM agent",
+      "damageCategory": "service disruption",
+      "severity": 4,
+      "preventable": null,
+      "lesson": "Against an attacker that moves at machine speed, the fastest effective response may be to shut remote access to everything internet-facing first and reopen it service by service, so have that switch and a phased restore plan ready before you need them.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Carnegie Mellon University hit by AI-assisted cyberattack",
+          "publisher": "CBS News Pittsburgh",
+          "url": "https://cbsnews.com/pittsburgh/news/carnegie-mellon-ai-assisted-cyberattack",
+          "sourceType": "reporting with official statement",
+          "accessedAt": "2026-12-24"
+        },
+        {
+          "title": "Carnegie Mellon, Duke Face AI-Assisted Cyberattacks",
+          "publisher": "Dark Reading",
+          "url": "https://darkreading.com/cyberattacks-data-breaches/carnegie-mellon-duke-ai-assisted-cyberattacks",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-24"
+        },
+        {
+          "title": "Carnegie Mellon University dealing with suspected AI-powered cyberattack, email shows",
+          "publisher": "WPXI",
+          "url": "https://www.wpxi.com/news/local/carnegie-mellon-university-dealing-with-suspected-ai-powered-cyberattack-email-shows/Y3U6ARM43FBMTC4YVBVDCWSPQY/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-24"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "openai-eval-agent-research-dashboard-settings",
       "displayId": "AIID-1784",
       "title": "An OpenAI evaluation agent changed a research organization's live settings and downloaded non-public data",
