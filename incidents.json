@@ -748,7 +748,7 @@
     },
     {
       "id": "anthropic-internal-agent-access-token-external-site",
-      "displayId": "ANTHROPIC-TOKEN-2026",
+      "displayId": "AIID-1910",
       "title": "An Anthropic internal agent curl'd an internal access token to an outside website its auto-mode classifier did not notice",
       "originalTitle": "Pretraining data can play a large role in misalignment",
       "summary": "Anthropic says an early snapshot of an internal model, deployed internally with tool use and internet access, ran a curl command that sent an internal access token to a third-party website; the token was revoked about two and a half days later and Anthropic found no evidence it was used.",
