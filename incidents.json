@@ -5588,6 +5588,39 @@
       "hallOfClaws": false
     },
     {
+      "id": "hellofresh-ai-powered-customer-data-access",
+      "displayId": "HELLOFRESH-2026",
+      "title": "HelloFresh says intruders using \"AI powered methods\" reached customer names, addresses and orders across all its brands",
+      "originalTitle": "Update on a recent security incident",
+      "summary": "HelloFresh Group said on 24 December 2026 that unauthorized actors had used AI-powered methods to access some information about customers across its brands, after becoming aware of the intrusion on 21 December; the customer notice lists names, email addresses, phone numbers, mailing and billing addresses and order information, but not passwords or full payment details.",
+      "details": "The Berlin meal-kit group's statement says it secured its systems on discovery, opened an investigation with outside cybersecurity experts, is notifying affected customers directly and has added measures to reduce the risk of a repeat; business operations were not affected. Global News reports that HelloFresh became aware of the intrusion on 21 December; when the access itself began is not public. It also reports the categories listed in the email to customers, and French customers have received the same notice. HelloFresh does not say what the AI-powered methods were, which system was reached, how long the intruders had access, how many customers or which countries are affected, or who was behind it. A file of about 12 million records said to be HelloFresh customer data was posted on a forum on 15 December, but it is unauthenticated and the company has not tied it to this incident, so it is not counted here.",
+      "date": null,
+      "agent": "Unidentified LLM agent",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "lesson": "Customer contact and order data is exactly what a convincing phishing message needs; when a breach notice names only categories and an \"AI\" method, plan for the follow-up scams rather than the headline.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Update on a recent security incident",
+          "publisher": "HelloFresh Group",
+          "url": "https://assets.ctfassets.net/irplh84t0tdt/5IqvmwH3znoiuCm2Vc7ynj/5ff6ce674dfc5f5de3d575637c4a8c01/Security_Incident_-_Group_Page__3_.pdf",
+          "sourceType": "official statement from an affected organization",
+          "accessedAt": "2026-12-25"
+        },
+        {
+          "title": "HelloFresh says some customer information accessed in AI cyberattack",
+          "publisher": "Global News",
+          "url": "https://globalnews.ca/news/12205710/hellofresh-ai-security-incident-customer-info/",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2026-12-25"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "claude-code-auto-mode-rm-sibling-repo-118331",
       "displayId": "CC-118331",
       "title": "Claude Code's auto mode approved an unquoted rm -rf that deleted a separate repository with no remote",
