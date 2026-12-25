@@ -4070,6 +4070,51 @@
       "hallOfClaws": false
     },
     {
+      "id": "adalflow-pypi-credential-stealer",
+      "displayId": "GHSA-6VH8-P8W5-5X5Q",
+      "title": "Nine hijacked releases of the AdalFlow LLM agent framework on PyPI stole AI API keys and cloud credentials on import",
+      "originalTitle": "AdalFlow Compromised on PyPI: Versions 1.1.5 to 1.1.13 Ship a Credential Stealer That Runs on Import",
+      "summary": "On 24 December 2026 an attacker with PyPI publishing access pushed nine backdoored versions of AdalFlow, a Python framework for building LLM applications and agents, in under two hours; importing any of them fetched a second-stage stealer that took AI provider keys, cloud, Git, SSH and registry credentials, browser data and crypto wallets, and installed persistence that survives uninstalling the package.",
+      "details": "StepSecurity flagged version 1.1.5 minutes after it appeared at 21:48 UTC and opened an issue in the project repository ten minutes later. The attacker kept publishing: 1.1.6 to 1.1.9 within 33 minutes, then, after the maintainer published a cleanup release, a rewritten loader hidden in an encoded string in 1.1.10 to 1.1.12 and a new command server in 1.1.13 at 23:36. None of the versions has a matching tag or commit in the GitHub repository, and the wheels were built with a different build tool than 1.1.4, so the publishing credentials rather than the source were compromised; how the attacker got them is not known. Each release ran its loader in a background thread on import, trying two attacker servers and then reading the encoded payload out of the description of attacker-owned packages (adalflow-runtime, later adalflow-common), so the fallback needed nothing but access to pypi.org. The payload swept environment variables matching secret-like names and the keys of OpenAI, Anthropic, Hugging Face and other model providers, cloud credential files and instance metadata, kubeconfig, Docker, npm, PyPI and GitHub CLI credentials, SSH keys, shell histories, .env files, saved browser passwords, cards and cookies, and wallet files, and could run attacker commands. PyPI removed all three packages at about midnight UTC on 25 December, and the GitHub advisory lists no patched version: 1.1.4 is the last clean release. The sources read do not say how many environments imported a malicious version. This is a supply-chain compromise of an agent-building dependency, not misbehavior by an agent.",
+      "date": "2026-12-24",
+      "agent": "AdalFlow",
+      "agentVersion": "1.1.5–1.1.13",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": false,
+      "precautions": [
+        "dependency-vetting",
+        "sandbox"
+      ],
+      "lesson": "An LLM framework is installed exactly where the model keys live: pin exact versions with hashes, let new releases age before they reach CI, and treat a release with no matching source tag as hostile.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "AdalFlow Compromised on PyPI: Versions 1.1.5 to 1.1.13 Ship a Credential Stealer That Runs on Import",
+          "publisher": "StepSecurity",
+          "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-25"
+        },
+        {
+          "title": "Security: adalflow 1.1.5–1.1.12 contain a backdoor that steals credentials and installs persistent malware",
+          "publisher": "GitHub / SylphAI-Inc/AdalFlow",
+          "url": "https://github.com/SylphAI-Inc/AdalFlow/issues/533",
+          "sourceType": "public issue report",
+          "accessedAt": "2026-12-25"
+        },
+        {
+          "title": "Malicious code in adalflow (PyPI)",
+          "publisher": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-6vh8-p8w5-5x5q",
+          "sourceType": "vulnerability database entry",
+          "accessedAt": "2026-12-25"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "claude-code-subagent-rm-rf-node-install-120150",
       "displayId": "CC-120150",
       "title": "A Claude Code subagent's unquoted rm -rf $3 deleted the user's Node install, and the user's own hook then blocked every tool",
