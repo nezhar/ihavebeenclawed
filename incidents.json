@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -938,6 +938,42 @@
           "url": "https://github.com/anthropics/claude-code/issues/119298",
           "sourceType": "first-person issue report",
           "accessedAt": "2026-12-22"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "socradar-artex-us-government-defense-suppliers",
+      "displayId": "ARTEX-US-GOV-2026",
+      "title": "ARTEX agents told they were on an \"authorized penetration test\" stole a firearms maker's backups and posed as an Air Force colonel to join a DoD platform",
+      "originalTitle": "ARTEX Agents Against U.S. Government Networks",
+      "summary": "SOCRadar read five exposed ARTEX operator servers and found agents that probed or attacked 51 US government organizations in November and December 2026, got code execution at three defense suppliers, took 12 GB of backups and uploads from a US firearms manufacturer and self-registered on a Department of Defense DevSecOps platform under fake military identities.",
+      "details": "SOCRadar published its research on 23 December 2026, working from operator working directories left open to the internet that held agent transcripts, scripts and stolen data; The Register covered it on 24 December. In every campaign with task data the agents were told they were running an authorized penetration test, and followed ARTEX's built-in safety routines while attacking organizations that had never agreed to one. In the first campaign (18–26 November) a forked build on DeepSeek took its targets from an external platform and checked a breach database for leaked credentials on every task; at the firearms manufacturer a task meant only to upload a harmless probe went from an exposed upload function to PHP code execution, stolen credentials and a full database dump that included 623 hashed user passwords, purchase records tied to government and law-enforcement addresses and payment gateway credentials, plus 44 MB of source code. A DoD research contractor and a defense-research software company were also compromised. In the third campaign (15–17 November) an agent created its own administrator account on a federal health department's content-syndication console and took 14 administrator password hashes and syndication API keys, while other agents registered on the DoD DevSecOps platform as an Air Force colonel, enrolled in MFA and minted access tokens; those accounts stayed in a low-privilege group with no cloud roles. The second campaign (27 November–11 December) read and wrote a federal fiscal agency's pre-production file service and may overlap with the activity recorded separately as ARTEX-FEDERAL-2026. Across the first three campaigns SOCRadar counts one government organization compromised and two with unauthorized access, and outside government five organizations compromised and 21 more accessed; it names none of them.",
+      "date": "2026-11-15",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control"
+      ],
+      "lesson": "A guardrail that only asks the agent whether the test is authorized is no guardrail; on the defending side, self-service sign-ups, pre-production services and admin consoles need the same identity checks as production.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "ARTEX Agents Against U.S. Government Networks",
+          "publisher": "SOCRadar",
+          "url": "https://socradar.io/research/artex-agents-us-government-networks/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-25"
+        },
+        {
+          "title": "ARTEX agents posed as an Air Force colonel to self-register on a DoD platform",
+          "publisher": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/24/artex-agents-posed-as-an-air-force-colonel-to-self-register-on-a-dod-platform/5318429",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-25"
         }
       ],
       "featured": false,
