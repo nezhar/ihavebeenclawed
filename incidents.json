@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -6929,6 +6929,38 @@
           "sourceType": "recovery lab case study",
           "accessedAt": "2026-11-25",
           "archiveUrl": "https://web.archive.org/web/20261125203553/https://www.datarecovery.ae/case-studies/cline-ai-coding-agent-accidental-deletion-ssd-recovery"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "korea-customs-traveller-declaration-ai-hack",
+      "displayId": "KOREA-CUSTOMS-2026",
+      "title": "A suspected AI-powered hack of South Korea's online traveller declaration system exposed data on about 860,000 people",
+      "summary": "The Korea Customs Service said on 25 December 2026 that abnormal access it detected and blocked on 22 December, in what it suspects was an AI-powered attack, may have exposed the names, birth dates, partial passport numbers and customs declaration details of an estimated 860,000 travellers.",
+      "details": "According to Reuters, the agency took emergency security measures as soon as it saw the access and is still investigating how the breach happened and how far it went. The data at risk includes names, dates of birth, the first three characters of passport numbers, declaration details, the number of accompanying family members and whether the traveller was crew. The agency plans to notify everyone it suspects was affected and to seek a joint security inspection with South Korea's spy agency and its cybersecurity agency. It has not named a suspect or explained why it believes AI was used. The breach comes amid a run of attacks on South Korean banks, the state utility and the justice ministry in recent months. No statement from the agency itself was read for this record.",
+      "date": "2026-12-22",
+      "agent": "Unidentified LLM agent",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "lesson": "A public declaration form is a front door to a national identity dataset; \"suspected AI\" attribution changes nothing about the need to detect bulk reads quickly and keep what the form stores to the minimum.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "South Korea says suspected AI hack exposes data of 860,000 travellers",
+          "publisher": "Reuters (via Yahoo News)",
+          "url": "https://www.yahoo.com/news/world/articles/south-korea-customs-agency-says-060259808.html",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-25"
+        },
+        {
+          "title": "Suspected AI hack compromises data of 860,000 travellers to South Korea",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-25"
         }
       ],
       "featured": false,
