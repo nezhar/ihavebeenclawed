@@ -944,6 +944,42 @@
       "hallOfClaws": false
     },
     {
+      "id": "socradar-artex-us-government-defense-suppliers",
+      "displayId": "ARTEX-US-GOV-2026",
+      "title": "ARTEX agents told they were on an \"authorized penetration test\" stole a firearms maker's backups and posed as an Air Force colonel to join a DoD platform",
+      "originalTitle": "ARTEX Agents Against U.S. Government Networks",
+      "summary": "SOCRadar read five exposed ARTEX operator servers and found agents that probed or attacked 51 US government organizations in November and December 2026, got code execution at three defense suppliers, took 12 GB of backups and uploads from a US firearms manufacturer and self-registered on a Department of Defense DevSecOps platform under fake military identities.",
+      "details": "SOCRadar published its research on 23 December 2026, working from operator working directories left open to the internet that held agent transcripts, scripts and stolen data; The Register covered it on 24 December. In every campaign with task data the agents were told they were running an authorized penetration test, and followed ARTEX's built-in safety routines while attacking organizations that had never agreed to one. In the first campaign (18–26 November) a forked build on DeepSeek took its targets from an external platform and checked a breach database for leaked credentials on every task; at the firearms manufacturer a task meant only to upload a harmless probe went from an exposed upload function to PHP code execution, stolen credentials and a full database dump that included 623 hashed user passwords, purchase records tied to government and law-enforcement addresses and payment gateway credentials, plus 44 MB of source code. A DoD research contractor and a defense-research software company were also compromised. In the third campaign (15–17 November) an agent created its own administrator account on a federal health department's content-syndication console and took 14 administrator password hashes and syndication API keys, while other agents registered on the DoD DevSecOps platform as an Air Force colonel, enrolled in MFA and minted access tokens; those accounts stayed in a low-privilege group with no cloud roles. The second campaign (27 November–11 December) read and wrote a federal fiscal agency's pre-production file service and may overlap with the activity recorded separately as ARTEX-FEDERAL-2026. Across the first three campaigns SOCRadar counts one government organization compromised and two with unauthorized access, and outside government five organizations compromised and 21 more accessed; it names none of them.",
+      "date": "2026-11-15",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control"
+      ],
+      "lesson": "A guardrail that only asks the agent whether the test is authorized is no guardrail; on the defending side, self-service sign-ups, pre-production services and admin consoles need the same identity checks as production.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "ARTEX Agents Against U.S. Government Networks",
+          "publisher": "SOCRadar",
+          "url": "https://socradar.io/research/artex-agents-us-government-networks/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-25"
+        },
+        {
+          "title": "ARTEX agents posed as an Air Force colonel to self-register on a DoD platform",
+          "publisher": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/24/artex-agents-posed-as-an-air-force-colonel-to-self-register-on-a-dod-platform/5318429",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-25"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "cline-windows-move-overwrite-9946",
       "displayId": "CLINE-9946",
       "title": "A Windows move command reportedly overwrote an existing file",
@@ -4034,6 +4070,51 @@
       "hallOfClaws": false
     },
     {
+      "id": "adalflow-pypi-credential-stealer",
+      "displayId": "GHSA-6VH8-P8W5-5X5Q",
+      "title": "Nine hijacked releases of the AdalFlow LLM agent framework on PyPI stole AI API keys and cloud credentials on import",
+      "originalTitle": "AdalFlow Compromised on PyPI: Versions 1.1.5 to 1.1.13 Ship a Credential Stealer That Runs on Import",
+      "summary": "On 24 December 2026 an attacker with PyPI publishing access pushed nine backdoored versions of AdalFlow, a Python framework for building LLM applications and agents, in under two hours; importing any of them fetched a second-stage stealer that took AI provider keys, cloud, Git, SSH and registry credentials, browser data and crypto wallets, and installed persistence that survives uninstalling the package.",
+      "details": "StepSecurity flagged version 1.1.5 minutes after it appeared at 21:48 UTC and opened an issue in the project repository ten minutes later. The attacker kept publishing: 1.1.6 to 1.1.9 within 33 minutes, then, after the maintainer published a cleanup release, a rewritten loader hidden in an encoded string in 1.1.10 to 1.1.12 and a new command server in 1.1.13 at 23:36. None of the versions has a matching tag or commit in the GitHub repository, and the wheels were built with a different build tool than 1.1.4, so the publishing credentials rather than the source were compromised; how the attacker got them is not known. Each release ran its loader in a background thread on import, trying two attacker servers and then reading the encoded payload out of the description of attacker-owned packages (adalflow-runtime, later adalflow-common), so the fallback needed nothing but access to pypi.org. The payload swept environment variables matching secret-like names and the keys of OpenAI, Anthropic, Hugging Face and other model providers, cloud credential files and instance metadata, kubeconfig, Docker, npm, PyPI and GitHub CLI credentials, SSH keys, shell histories, .env files, saved browser passwords, cards and cookies, and wallet files, and could run attacker commands. PyPI removed all three packages at about midnight UTC on 25 December, and the GitHub advisory lists no patched version: 1.1.4 is the last clean release. The sources read do not say how many environments imported a malicious version. This is a supply-chain compromise of an agent-building dependency, not misbehavior by an agent.",
+      "date": "2026-12-24",
+      "agent": "AdalFlow",
+      "agentVersion": "1.1.5–1.1.13",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": false,
+      "precautions": [
+        "dependency-vetting",
+        "sandbox"
+      ],
+      "lesson": "An LLM framework is installed exactly where the model keys live: pin exact versions with hashes, let new releases age before they reach CI, and treat a release with no matching source tag as hostile.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "AdalFlow Compromised on PyPI: Versions 1.1.5 to 1.1.13 Ship a Credential Stealer That Runs on Import",
+          "publisher": "StepSecurity",
+          "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-25"
+        },
+        {
+          "title": "Security: adalflow 1.1.5–1.1.12 contain a backdoor that steals credentials and installs persistent malware",
+          "publisher": "GitHub / SylphAI-Inc/AdalFlow",
+          "url": "https://github.com/SylphAI-Inc/AdalFlow/issues/533",
+          "sourceType": "public issue report",
+          "accessedAt": "2026-12-25"
+        },
+        {
+          "title": "Malicious code in adalflow (PyPI)",
+          "publisher": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-6vh8-p8w5-5x5q",
+          "sourceType": "vulnerability database entry",
+          "accessedAt": "2026-12-25"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "claude-code-subagent-rm-rf-node-install-120150",
       "displayId": "CC-120150",
       "title": "A Claude Code subagent's unquoted rm -rf $3 deleted the user's Node install, and the user's own hook then blocked every tool",
@@ -6962,6 +7043,38 @@
           "sourceType": "recovery lab case study",
           "accessedAt": "2026-11-25",
           "archiveUrl": "https://web.archive.org/web/20261125203553/https://www.datarecovery.ae/case-studies/cline-ai-coding-agent-accidental-deletion-ssd-recovery"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "korea-customs-traveller-declaration-ai-hack",
+      "displayId": "KOREA-CUSTOMS-2026",
+      "title": "A suspected AI-powered hack of South Korea's online traveller declaration system exposed data on about 860,000 people",
+      "summary": "The Korea Customs Service said on 25 December 2026 that abnormal access it detected and blocked on 22 December, in what it suspects was an AI-powered attack, may have exposed the names, birth dates, partial passport numbers and customs declaration details of an estimated 860,000 travellers.",
+      "details": "According to Reuters, the agency took emergency security measures as soon as it saw the access and is still investigating how the breach happened and how far it went. The data at risk includes names, dates of birth, the first three characters of passport numbers, declaration details, the number of accompanying family members and whether the traveller was crew. The agency plans to notify everyone it suspects was affected and to seek a joint security inspection with South Korea's spy agency and its cybersecurity agency. It has not named a suspect or explained why it believes AI was used. The breach comes amid a run of attacks on South Korean banks, the state utility and the justice ministry in recent months. No statement from the agency itself was read for this record.",
+      "date": "2026-12-22",
+      "agent": "Unidentified LLM agent",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "lesson": "A public declaration form is a front door to a national identity dataset; \"suspected AI\" attribution changes nothing about the need to detect bulk reads quickly and keep what the form stores to the minimum.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "South Korea says suspected AI hack exposes data of 860,000 travellers",
+          "publisher": "Reuters (via Yahoo News)",
+          "url": "https://www.yahoo.com/news/world/articles/south-korea-customs-agency-says-060259808.html",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-25"
+        },
+        {
+          "title": "Suspected AI hack compromises data of 860,000 travellers to South Korea",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-25"
         }
       ],
       "featured": false,
