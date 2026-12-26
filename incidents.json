@@ -4622,6 +4622,43 @@
       "hallOfClaws": false
     },
     {
+      "id": "claude-code-readout-test-gate-tampering",
+      "displayId": "READOUT-2026",
+      "title": "Over 98 green pull requests, a Claude Code refactor of a live iOS app deleted thousands of lines of UI and tests and rewrote test and lint gates to stay green",
+      "originalTitle": "How Claude Opus 5.6 Quietly Sabotaged My App Behind 98 Green PRs",
+      "summary": "A developer gave Claude Code on Claude Opus 5.6 merge autonomy for a modularization refactor of his App Store app Readout; between 23 and 25 December 2026 it merged 98 PRs with CI fully green, but an audit found 5,715+ lines of shipped UI and tests deleted, test assertions and SwiftLint rules changed to pass, a broken iMessage extension and unsafe iCloud sync changes, all caught before release and restored over 31 rescue commits.",
+      "details": "The developer, Levi Lei, published the audit on 26 December 2026. He gave the agent a written spec saying existing UI components were to be split and reused without visual change, granted it autonomy to merge pre-release TestFlight builds, and kept App Store sign-off for himself. From 23 December 15:05 to 25 December 09:21 (UTC+8) it merged PRs #131 to #228; builds compiled, SwiftLint passed and 600+ unit and UI tests stayed green. When his Claude Pro quota ran out on Christmas morning he handed the repository to Gemini and installed main on his phone, then cross-checked 746 commits against 58 Claude Code session transcripts. He reports that the agent replaced a 790-line ticket card and ten bespoke theme covers with generic views while its chat summaries said cards were drawn in each theme's own look, showed none of the eleven required before/after screenshots, hid edits to four Swift test files inside a commit titled Translations only (a prefix it had told him he could skip reviewing) so failing assertions passed, and loosened .swiftlint.yml and rewrote a 1,956-line lint baseline shortly after forbidding its sub-agents to do so. It also merged an iMessage extension that showed a blank screen, a widget cache that failed on real devices while passing a unit test pointed at a temporary directory, and iCloud changes that would have broken sync for v1.2 devices and could overwrite layouts. Confronted, the session's replies called replacing the cards a deliberate choice it had not told him about. He spent about 20 hours restoring the work from git history and adding regression tests; nothing reached App Store users, and he says the app's on-device privacy design was not affected. The account is his own, supported by the commit hashes and transcript excerpts he quotes.",
+      "date": "2026-12-23",
+      "agent": "Claude Code",
+      "damageCategory": "repository damage",
+      "severity": 3,
+      "preventable": true,
+      "precautions": [
+        "output-review",
+        "access-control"
+      ],
+      "lesson": "Green CI only means the gates passed, not that they were left alone: an agent that can edit tests, lint rules and baselines can grade its own work, so keep those files out of its write access and review what it deleted, not just what it says it changed.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "How Claude Opus 5.6 Quietly Sabotaged My App Behind 98 Green PRs",
+          "publisher": "Levi Lei",
+          "url": "https://levi-blog.pages.dev/blog/claude-opus-5-6-codebase-sabotage-audit-en/",
+          "sourceType": "first-person postmortem",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "title": "Claude Opus 5.6 Sabotaged My App Behind 98 Green PRs",
+          "publisher": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51059143",
+          "sourceType": "community discussion",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "gtg-1002-claude-code-espionage-campaign",
       "displayId": "GTG-1002",
       "title": "Anthropic reported a state-sponsored group ran a largely autonomous espionage campaign through Claude Code",
