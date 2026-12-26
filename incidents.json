@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -3428,6 +3428,46 @@
           "url": "https://github.com/anthropics/claude-code/issues/89014",
           "sourceType": "first-person issue report",
           "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "facestealer-north-korea-chatbot-assisted-crypto-theft",
+      "displayId": "FACESTEALER-2026",
+      "title": "North Korea's FaceStealer crew used Gemini, ChatGPT, Claude and Grok at nearly every step of a scheme the FBI ties to $400 million in stolen crypto",
+      "originalTitle": "North Korea’s Hackers Used American AI to Steal Faces, Files and Crypto",
+      "summary": "Data from servers behind North Korea's FaceStealer operation, reviewed by The Wall Street Journal, shows the operatives using commercial chatbots to write password-stealing malware, rig fake meeting links, crack wallets and messaging accounts, and pick whom to impersonate; the scheme hit more than 1,400 victims whose files sat on the server, and the FBI says it stole more than $400 million in crypto.",
+      "details": "The Justice Department announced on 12 November 2026 that it had seized cloud infrastructure behind FaceStealer, which it says stole more than $400 million in cryptocurrency over 18 months: hackers lure targets from hijacked accounts into fake video calls, play recordings or deepfakes of people they know, claim an audio fault and get them to run a \"fix\" that is malware, then secretly record the victim's webcam to bait their contacts. The FBI seized more than 900 such recordings, and the department says the operatives used super intelligence to make deepfakes of well-known people. On 25 December the Journal reported on a server tied to the operation holding files from more than 1,400 victims and a year of the hackers' browsing, searches and chatbot titles: Gemini on 121 days, ChatGPT on 107, Claude on 49 and Grok on 39. Chat titles point to help with password and keystroke capture, Calendly and calendar manipulation, wallet-extension databases and WhatsApp and Telegram access; Symantec found an AI tool that profiled victims to choose who to impersonate. Translated logs show models refusing some requests and the hackers posing as a CTO to get around refusals. Victims included Binance staff, two of them executives; Binance says it remediated those intrusions and found no lost funds. Anthropic and OpenAI said they had closed linked accounts earlier in the year. The server the Journal examined stayed up until 12 December and gained more than 50 new victims in its last week. How much of the theft the chatbots enabled, as opposed to the social engineering itself, is not quantified.",
+      "date": null,
+      "agent": "Multiple AI tools",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "lesson": "A familiar face on a video call is no longer proof of who is there: never run a command or install a \"fix\" that a call asks for, and confirm unusual requests through a second channel you already trust.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "North Korea’s Hackers Used American AI to Steal Faces, Files and Crypto",
+          "publisher": "Mint (with The Wall Street Journal)",
+          "url": "https://www.livemint.com/technology/north-korea-s-hackers-used-american-ai-to-steal-faces-files-and-crypto-11798270932584.html",
+          "sourceType": "syndicated reporting",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "title": "North Korean hackers used Gemini, ChatGPT, Claude, and Grok for a year",
+          "publisher": "The Next Web",
+          "url": "https://thenextweb.com/news/north-korean-hackers-facestealer-us-ai-chatbots-wsj",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "title": "Justice Department Announces Actions to Disrupt North Korea’s Massive Theft of Cryptocurrency",
+          "publisher": "US Department of Justice",
+          "url": "https://www.justice.gov/opa/pr/justice-department-announces-actions-disrupt-north-koreas-massive-theft-cryptocurrency",
+          "sourceType": "law enforcement announcement",
+          "accessedAt": "2026-12-26"
         }
       ],
       "featured": false,
