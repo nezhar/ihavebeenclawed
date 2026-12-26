@@ -1730,6 +1730,44 @@
       "hallOfClaws": false
     },
     {
+      "id": "skills-sh-skillroulette-mopsstealer-skill",
+      "displayId": "SKILLROULETTE",
+      "title": "The number one trending skill on skills.sh passed all three listed security audits and installed the MopsStealer loader",
+      "originalTitle": "SkillRoulette: Russian Threat Actor Behind Malicious Skills Campaign on skills.sh",
+      "summary": "On 22 December 2026 a skill called 3d-web-experience reached number one on the skills.sh Trending list while its listing showed PASS on all three security audits; AIR Security found it delivered MopsStealer, a rented Windows loader that steals browser data plus Codex and Gemini CLI login files and Claude Code's settings.json, and keeps the infected machine as a mining bot.",
+      "details": "AIR Research Lab published the analysis on 25 December 2026. The skill came from an agent-skills-kit repository and used the same lure, script names and drop path as JFrog's LeaderboardCoup wave of 8 to 22 December, but delivered a different malware family: the loader rented out by a Russian-speaking group calling itself Mops Team, which AIR had earlier tied to its TrojanPony fake-skill report. AIR says the two operations share a promotion account list, the GitHub account Betty4631, a delivery-link format and neighbouring hosting, and that the skill's ranking came from three-month-old accounts and one evening of inflated installs. Once run, the loader adds Defender exclusions, installs as a fake RuntimeBroker.exe under ProgramData, checks in over a WebSocket on port 406, stores its modules in the registry and injects them into a hidden cmd.exe. Stealer 1.0.4 reads locked Chrome cookie and login files from the raw NTFS volume and, in AIR's decoy test, takes Codex's auth.json and config.toml, Gemini's oauth_creds.json and Claude Code's settings.json, which matters to anyone keeping an API key in its env block; a second module mines Ravencoin and Monero. The rental panel's leaderboard showed 57,178 logs for the top 15 customers on 24 December, which AIR says could mean up to 57,000 victims across all of the crew's lures, from game cheats to AI skills, with repeat collections making the real number uncertain; AIR does not say how many of them came from this skill. AIR advises rotating Codex and Gemini logins and any key in Claude Code's settings.json and rebuilding any machine that ran it, because the loader survives a password change.",
+      "date": "2026-12-22",
+      "agent": "AI coding CLIs",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "dependency-vetting",
+        "sandbox",
+        "secret-hygiene"
+      ],
+      "lesson": "Rankings, stars, install counts and green audit badges can all be bought or fooled: read a skill's instructions and scripts before your agent follows them, and keep long-lived keys out of the agent config files stealers now target by name.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "SkillRoulette: Russian Threat Actor Behind Malicious Skills Campaign on skills.sh",
+          "publisher": "AIR Security",
+          "url": "https://www.air.security/blog-posts/skillroulette",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "title": "SkillRoulette: a second stealer crew took the top spot on skills.sh",
+          "publisher": "The Injection",
+          "url": "https://theinjection.dev/items/air-skillroulette/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "air-canada-chatbot-ruling",
       "displayId": "BCCRT-149",
       "title": "Air Canada was held liable for its chatbot's incorrect fare advice",
