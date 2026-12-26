@@ -778,6 +778,46 @@
       "hallOfClaws": false
     },
     {
+      "id": "orlando-health-artex-cyberattack",
+      "displayId": "ORLANDO-HEALTH-2026",
+      "title": "Orlando Health took its hospital IT offline and went back to paper after a cyberattack it attributes to the ARTEX agent framework",
+      "originalTitle": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "summary": "Florida hospital group Orlando Health took select IT systems offline on the evening of 20 December 2026, sending staff to paper records and taking down phone lines and most of the MyChart portal; on 24 December it named ARTEX, an AI agent framework that automates each stage of an intrusion, as the tool behind the attack, and on 26 December said it believes the attack is contained.",
+      "details": "Orlando Health runs 28 hospitals and 15 freestanding emergency rooms in Florida, Alabama and Puerto Rico. Its public updates page first called the outage a cyber event, then said it was actively defending against a cyberattack by Artex, an AI-enabled hacking tool, after purposefully taking systems offline on 20 December. BleepingComputer and The Next Web report the knock-on effects: staff switched to pen and paper, some operations were delayed and appointments moved to January, imaging centres asked for paper orders, the group received approval to use watermarked paper prescription forms, employees had to reset passwords, and Epic supplied 400 Chromebooks. MyChart was partly restored on 24 December, with scheduling, bill payment and refill requests still unavailable, and the group warned that full restoration could take days to weeks. On 26 December it said that based on its investigation to date it believes the incident is contained, and that electronic health records will come back once its consultants confirm systems are clean. Orlando Health has not said how the attackers got in, who they are, or whether patient or employee data was taken, and has published no technical evidence for the ARTEX attribution. Three proposed class actions have been filed; two cite an earlier claim by the extortion group Vortex to have taken 10.91 GB of files in November, which the hospital has not confirmed and which TNW found no evidence linking to this attack. ARTEX is an open-source agentic penetration-testing framework released in July 2026 that the FBI warned in November was being used against healthcare and other sectors.",
+      "date": "2026-12-20",
+      "agent": "ARTEX",
+      "damageCategory": "production incident",
+      "severity": 5,
+      "preventable": null,
+      "lesson": "An agent that runs every stage of an intrusion at machine speed turns ordinary exposed services into a hospital-wide outage within hours; practise running clinical operations on paper before you need to, because containment is measured in days and restoration in weeks.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Updates: Cyber Event",
+          "publisher": "Orlando Health",
+          "url": "https://www.orlandohealth.com/updates",
+          "sourceType": "official statement from an affected organization",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+          "publisher": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "title": "Orlando Health cyberattack sent its hospitals back to paper records",
+          "publisher": "The Next Web",
+          "url": "https://thenextweb.com/news/orlando-health-cyberattack-artex-ai-hospitals",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "compiler-explorer-automated-ai-assisted-intrusion",
       "displayId": "COMPILER-EXPLORER-2026",
       "title": "An automated, likely AI-assisted attacker rooted Compiler Explorer with kernel exploits, read its stored secrets and ran a GPU node on its AWS bill",
