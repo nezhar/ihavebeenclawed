@@ -1771,7 +1771,7 @@
     },
     {
       "id": "skills-sh-skillroulette-mopsstealer-skill",
-      "displayId": "SKILLROULETTE",
+      "displayId": "SKILLROULETTE-2026",
       "title": "The number one trending skill on skills.sh passed all three listed security audits and installed the MopsStealer loader",
       "originalTitle": "SkillRoulette: Russian Threat Actor Behind Malicious Skills Campaign on skills.sh",
       "summary": "On 22 December 2026 a skill called 3d-web-experience reached number one on the skills.sh Trending list while its listing showed PASS on all three security audits; AIR Security found it delivered MopsStealer, a rented Windows loader that steals browser data plus Codex and Gemini CLI login files and Claude Code's settings.json, and keeps the infected machine as a mining bot.",
