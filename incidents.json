@@ -2303,6 +2303,39 @@
       "hallOfClaws": false
     },
     {
+      "id": "china-payment-firms-erp-ai-bank-transfer-theft",
+      "displayId": "CHINA-PAYMENTS-2026",
+      "title": "Attackers using AI tools broke into corporate ERP systems behind bank-enterprise direct links at more than 50 Chinese payment firms and forged transfer instructions",
+      "originalTitle": "黑客借助AI攻击多家银企直联支付账户 有企业被盗划数百万元",
+      "summary": "Caixin reported on 26 December 2026 that settlement accounts behind the bank-enterprise direct-connection services of more than 50 Chinese third-party payment institutions were hit by intrusions carried out with AI tools; attackers got into company-side ERP and OA systems such as Kingdee and Yonyou through vulnerabilities, changed their code and sent forged transfer instructions straight to banks, and at least one company lost several million yuan.",
+      "details": "Caixin's sources are several people in the payment industry. Bank-enterprise direct connections let a company's own ERP or office-automation system send payment instructions to its bank without a manual step; most of the affected companies ran Kingdee or Yonyou ERP software with that service enabled. According to Caixin, attackers entered the company-side ERP and OA systems through system vulnerabilities, modified system code and issued transfer instructions to banks through the direct-connection interface, with some third-party payment institutions involved in the payment chain. Two industry sources told Caixin that one company with losses got its direct-connection interface from an agent of a Shanghai third-party payment institution, a so-called fourth-party provider, and one put the amount diverted at several million yuan; English-language coverage reports losses of hundreds of thousands to several million yuan per affected account and says UnionPay confirmed that a fourth-party provider's interface was compromised. The most recent wave was on the night of 24 December. Caixin calls it the first mainland Chinese case in the wave of AI-assisted attacks on financial systems since late September 2026. It does not name the AI tools, the attackers or the specific vulnerabilities, or give a total loss.",
+      "date": null,
+      "agent": "Unidentified LLM agent",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "lesson": "A link that lets internal software send payment orders straight to a bank makes that software part of the bank's perimeter: an ERP with known vulnerabilities and no out-of-band approval on transfers is a cash machine for an attacker who can move as fast as an AI-assisted one.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "黑客借助AI攻击多家银企直联支付账户 有企业被盗划数百万元",
+          "publisher": "Caixin",
+          "url": "https://finance.caixin.com/2026-12-26/102519369.html",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "title": "Hackers using AI tools stole millions of yuan from over 50 Chinese payment firms, Caixin reports",
+          "publisher": "Crypto Briefing",
+          "url": "https://cryptobriefing.com/ai-cyberattack-chinese-payment-firms-millions-yuan/",
+          "sourceType": "syndicated reporting",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "posthog-mcp-server-ai-key-theft",
       "displayId": "PSA-2026-00003",
       "title": "An attacker entered PostHog through its MCP server and took 329 AI provider keys from stored traces",
