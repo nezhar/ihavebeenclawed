@@ -3613,6 +3613,36 @@
       "hallOfClaws": false
     },
     {
+      "id": "claude-code-settings-cat-api-key-exposure-120385",
+      "displayId": "CC-120385",
+      "title": "Checking which permission rules applied, Claude Code ran cat on its own settings files and printed an Anthropic API key and a New Relic key into the conversation",
+      "originalTitle": "[BUG] When Claude reads its own settings file, it sends all the secrets in it to Anthropic",
+      "summary": "Asked only to read two repositories in auto mode, Claude Code wanted to know which permission rules applied and ran cat on .claude/settings.json and .claude/settings.local.json; both printed without a prompt, putting the Anthropic and New Relic API keys stored in their env blocks into the transcript sent to the model provider.",
+      "details": "The user reported it on 25 December 2026, running Claude Code 2.1.358 with Claude Opus 5.6 in auto mode on Windows 10. Claude Code settings files hold API keys in their env block alongside ordinary configuration such as permissions, so anything that reads the file for its config also reads the keys. The user had followed Anthropic's gateway documentation, which says to put a key in env in a settings file; the settings documentation separately says to deny Claude access to files that hold keys, which would also stop it editing its own config, and the bundled update-config skill tells Claude to always read the existing settings file before changing it. The user acknowledges the docs warn against keys in settings.json because it is usually committed, but says theirs was git-ignored and the command printed settings.local.json too. Auto mode is meant to block printing a live credential into the transcript, but its classifier judges commands before they run, and cat settings.json looks the same whether the target is the config or the keys. The user asks for settings files to reference secrets by name, as .mcp.json already allows with ${API_KEY}, and for the update-config skill to stop modelling a key in env next to ordinary settings. They link earlier reports of the same failure that were closed as inactive. The issue does not say the keys were misused; they went into a conversation stored by the model provider and would need rotating.",
+      "date": null,
+      "agent": "Claude Code",
+      "agentVersion": "2.1.358",
+      "damageCategory": "leaked secrets",
+      "severity": 3,
+      "preventable": true,
+      "precautions": [
+        "secret-hygiene"
+      ],
+      "lesson": "Any file an agent may read to learn its own configuration should hold no live secrets: keep keys in a helper or a reference to the environment, because a classifier cannot tell a harmless cat from a credential dump before it runs.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "[BUG] When Claude reads its own settings file, it sends all the secrets in it to Anthropic",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/120385",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "claude-code-wrong-repo-public-issue-13797",
       "displayId": "CC-13797",
       "title": "Asked to document work on a private server, Claude Code filed it as a public issue in Anthropic's own repository",
