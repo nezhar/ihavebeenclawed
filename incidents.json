@@ -359,6 +359,46 @@
       "hallOfClaws": false
     },
     {
+      "id": "kansas-kdol-unemployment-ai-agent-breach",
+      "displayId": "KANSAS-KDOL-2026",
+      "title": "Kansas confirmed an AI agent took personal data on everyone who filed for unemployment since 2018, and its claims system stayed offline for weeks",
+      "originalTitle": "Governor Laura Kelly Issues Disaster Declaration, Executive Order in Response to Cyberattack, KDOL Provides Update On AI Cyberattack Impacts",
+      "summary": "The Kansas Department of Labor found suspicious activity in its vendor-run unemployment insurance system on 7 December 2026, took it offline the next day, and on 21 December confirmed that an AI agent had accessed and obtained personal information, possibly including Social Security numbers and banking details, of anyone who filed a claim between July 2018 and December 2026; the governor declared a state of disaster emergency so claims could be backdated while the system stays down.",
+      "details": "According to the Kansas governor's office, KDOL cybersecurity staff spotted suspicious activity on 7 December in the UI system, which a third-party vendor maintains. Public access was disabled on 8 December and staff access afterwards, and on 15 December KDOL said the attack was AI-enabled. On 21 December Governor Laura Kelly proclaimed a state of disaster emergency and signed Executive Order 26-08, which waives the two-week limit on backdating claims because the public side of the unemployment system had not been securely restored. The same release says KDOL has confirmed an AI agent accessed and obtained some personal information; depending on the person it may include name, date of birth, phone number, address, Social Security number or banking information, for anyone who filed between 1 July 2018 and 9 December 2026. KDOL will mail letters and offer free credit and identity monitoring, says the attack is contained, and found no sign that claim records were changed, accounts taken over or fraudulent claims filed. It gave no date for restoring full public access; claimants could file only missed weekly certifications through a stopgap from 19 December. KDOL says it was one of more than 30 states whose unemployment systems were targeted in the same spree; Maryland declared an emergency on 11 December and Missouri on 15 December. Neither the state nor its reporting names the agent, the attacker or how the agent got in.",
+      "date": "2026-12-07",
+      "agent": "Unidentified LLM agent",
+      "damageCategory": "leaked secrets",
+      "severity": 5,
+      "preventable": null,
+      "lesson": "Public-benefits systems hold years of the most sensitive data a state keeps and are run by vendors few citizens can name; when an agent can work through them at machine speed, the first defence that works is taking the system offline, so plan how claimants get paid while it is down.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Governor Laura Kelly Issues Disaster Declaration, Executive Order in Response to Cyberattack, KDOL Provides Update On AI Cyberattack Impacts",
+          "publisher": "Kansas Office of the Governor",
+          "url": "https://www.governor.ks.gov/Home/Components/News/News/1192/56",
+          "sourceType": "official statement from an affected organization",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "title": "Kansas Joins Missouri, Maryland in State of Emergency Over Cyberattacks",
+          "publisher": "Security Magazine",
+          "url": "https://www.securitymagazine.com/articles/102833-kansas-joins-missouri-maryland-in-state-of-emergency-over-cyberattacks",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "title": "Kansas governor issues disaster declaration after AI-driven cyberattack",
+          "publisher": "FOX4 Kansas City",
+          "url": "https://fox4kc.com/news/kansas-governor-issues-disaster-declaration-after-ai-driven-cyberattack/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "claude-cli-macos-home-wipe",
       "displayId": "REDDIT-1PGXCKK",
       "title": "A cleanup command ending in the home path reportedly wiped a Mac",
