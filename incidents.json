@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -1105,6 +1105,46 @@
           "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
           "sourceType": "vendor incident report",
           "accessedAt": "2026-12-22"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "artex-claude-code-south-korean-banks",
+      "displayId": "KOREA-BANKS-ARTEX-2026",
+      "title": "An operator running ARTEX and Claude Code broke into several South Korean banks and left the sessions in an open directory",
+      "originalTitle": "Unknown Threat Actor Uses AI-Driven ARTEX to Target South Korean Finance",
+      "summary": "From late September to early October 2026 a likely Chinese-speaking, financially motivated operator used the agentic pentesting tool ARTEX alongside Claude Code sessions to breach South Korean financial institutions, including a bank's loan-broker inquiry service and another's employee mobile system; reporting puts the exposed personal and card data at about 68,000 people, and some banks had outages.",
+      "details": "CrowdStrike published its analysis on 7 October 2026 after finding the operator's infrastructure: one server hosted an ARTEX instance and an open directory with a CLAUDE.md containing a Chinese-language pentesting prompt, and a Hong Kong server held Claude Code session histories, ARTEX configuration files and Claude memory files covering the campaign. ARTEX ran mainly on DeepSeek v4.1-flash, likely bought through an API reseller, and the operator used GLM-5.3 and Grok 4.6 for additional Claude Code sessions. According to the industry reports CrowdStrike cites, one bank's loan progress inquiry service for brokers and another bank's employee mobile work-support system were breached; BleepingComputer names Shinhan Bank, KB Kookmin Bank and Hana Bank among the targets and reports exposed personal and credit card data, outages at some banks and an emergency government meeting. The sessions also show the operator asking Claude where Korean breach data is sold and having it write a security-researcher résumé listing the intrusions, which included personal details (a 26-year-old in Maoming, Guangdong) that CrowdStrike says it cannot confirm belong to the operator. CrowdStrike does not count the affected organizations; the Financial Times, as reported by Anadolu on 26 December, says up to nine large banks were penetrated and the personal and card data of 68,000 people was taken. After the attacks became public, ARTEX's developer closed the project's source.",
+      "date": null,
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "lesson": "An agent that can chain an exposed broker portal or staff mobile service into customer data in hours turns every forgotten internet-facing service at a bank into a front door; inventory and authenticate them before an automated attacker does.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Unknown Threat Actor Uses AI-Driven ARTEX to Target South Korean Finance",
+          "publisher": "CrowdStrike",
+          "url": "https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/",
+          "sourceType": "threat intelligence report",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "title": "ARTEX AI, Claude agents used in cyberattacks on South Korean banks",
+          "publisher": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hacker-used-artex-ai-and-claude-agents-to-target-south-korean-banks/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "title": "Banks face surge in cyberattacks powered by artificial intelligence: Report",
+          "publisher": "Anadolu Agency",
+          "url": "https://aa.com.tr/en/economy/banks-face-surge-in-cyberattacks-powered-by-artificial-intelligence-report/4171462",
+          "sourceType": "syndicated reporting",
+          "accessedAt": "2026-12-26"
         }
       ],
       "featured": false,
