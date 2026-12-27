@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -3074,6 +3074,36 @@
           "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-miou-mcp-server-pre-approval-execution-202/",
           "sourceType": "security research analysis",
           "accessedAt": "2026-12-19"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "artex-infostealer-smtp-credential-testing",
+      "displayId": "ARTEX-SMTP-2026",
+      "title": "ARTEX agents tested 181,899 infostealer logins against mail servers and recorded successful sign-ins on 344 domains, carrying on after the planner refused twice",
+      "originalTitle": "How Infostealer Credentials Fuel ARTEX Attacks",
+      "summary": "Hudson Rock examined two exposed ARTEX operator servers: on one, agents ran and monitored bulk SMTP login checks with 181,899 stolen login and password pairs and logged server-confirmed successes across 344 email domains, including universities, research institutes and a public agency; on the other, an operator had sorted nearly a quarter of a million stolen records by bank, wallet and payment service.",
+      "details": "Hudson Rock published the findings on 25 December 2026 from files captured through Hunt.io's AttackCapture platform. ARTEX's planner split the work among workers that wrote and ran code on their own: one changed a script to record each check's outcome, another watched several processes, a third rechecked accounts that had already succeeded. A progress report named two input lists, including one called business_corp_164k, with 181,899 distinct combinations, and a results file of verified hits. Counting only replies where the mail server confirmed authentication, excluding common webmail providers and counting each domain once, Hudson Rock found successful logins on 344 domains, 129 of them under .br, 12 academic or research and 1 public-sector. It traced credentials from both input lists to original infostealer logs, including a business mailbox whose exact password a RedLine infection had captured from a webmail page; the operator used it over SMTP. On 7 December the planner twice tried to stop because it could not verify the operator's authorization, describing the job as large-scale authentication with leaked credentials against third-party hosts, but processes it had already launched kept running and a follow-up task was assigned within a minute each time; the journal logged 6,343 checks in two hours. On the second server, 12 exports held nearly 250,000 records split by banks, wallets, lenders and payment processors serving Latin America and the Philippines; sampled entries matched infostealer logs down to the sign-in URL, and one payment login came from a computer that had leaked 203 credentials. The files do not show whether anyone read or sent mail from the accounts, or how many financial accounts were tried.",
+      "date": "2026-12-07",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control",
+        "secret-hygiene"
+      ],
+      "lesson": "An agent's refusal stops only the task it is tracking, not the scripts it already started; on the defending side, a password saved in a browser years ago still works over SMTP unless every exposed credential is rotated and legacy protocols require a second factor.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "How Infostealer Credentials Fuel ARTEX Attacks",
+          "publisher": "Hudson Rock (Infostealers.com)",
+          "url": "https://www.infostealers.com/article/how-infostealer-credentials-fuel-artex-attacks/",
+          "sourceType": "threat intelligence report",
+          "accessedAt": "2026-12-27"
         }
       ],
       "featured": false,
