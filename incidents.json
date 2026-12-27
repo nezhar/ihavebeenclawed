@@ -6073,6 +6073,32 @@
       "hallOfClaws": false
     },
     {
+      "id": "jpcert-strix-deepseek-nemesiis-iis-intrusions",
+      "displayId": "STRIX-NEMESIIS-2026",
+      "title": "JPCERT/CC found AI agents mass-targeting Japanese IIS servers through the NemesIIS .NET flaw, and a Strix agent on DeepSeek took one network from first probe to database theft in under five hours",
+      "originalTitle": "Attacks Using AI Agents to Exploit a .NET Framework Vulnerability (CVE-2026-142748)",
+      "summary": "Japan's national CERT reports that attackers used agentic offensive frameworks to exploit CVE-2026-142748, a .NET Framework remote code execution flaw, against organizations in Japan right after its 10 December 2026 advisory: one server held a prompt and a list of 10,000 target IIS servers with three confirmed compromises, another 145 targets with two, and in one reconstructed case Strix running on DeepSeek V4 Pro went from reconnaissance to credential theft, NAS and database exfiltration and cleanup on 10 December.",
+      "details": "JPCERT/CC published the analysis on 22 December 2026 from servers it investigated. One prompt told the agent to find IIS servers in Japan through the FOFA device search engine and install backdoors; the 10,000 generated addresses yielded evidence of three successful attacks. On another server a script used ZoomEye to group Japanese IIS servers by prefecture; JPCERT/CC identified 145 targets, possibly more, and two successes. Every compromised server got a file named with a random number and the .aspx extension. In the detailed case, file timestamps on the attacker's server show exploit code downloaded at 14:53 UTC on 10 December, reconnaissance from 15:14, confirmed compromise at 16:04, then within minutes a web shell, Mimikatz dumps of logon passwords and SAM and LSA secrets, the Windows domain hash, Hashcat cracking, share and SYSVOL enumeration and Rubeus. Through the evening the activity moved to NAS shares, searched them for passwords and PostgreSQL backups, copied backups to the web root, exfiltrated data at scale from 17:32 to 18:02, brute-forced and enumerated database servers, extracted specific tables and ran trace-removal scripts ending at 19:56. Strix, an AI penetration-testing tool, was running on that server with DeepSeek V4 Pro as its model; JPCERT/CC cautions it is unclear whether every file was used. It does not name any victim or say what the stolen databases held, notes that the well-known lateral-movement tools might have been caught early by EDR, and published two IP indicators. It expects exploitation to continue and urges immediate patching.",
+      "date": "2026-12-10",
+      "agent": "Strix",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "lesson": "The gap between an advisory and agent-driven exploitation at national scale is now hours; an agent that can be pointed at a device search engine with one prompt makes every unpatched internet-facing server a target the same day.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Attacks Using AI Agents to Exploit a .NET Framework Vulnerability (CVE-2026-142748)",
+          "publisher": "JPCERT/CC",
+          "url": "https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html",
+          "sourceType": "official government publication",
+          "accessedAt": "2026-12-27"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "claude-code-junction-48k-files",
       "displayId": "AIID-1719",
       "title": "A sub-agent's cleanup script followed Windows junctions and deleted 48,218 live files",
