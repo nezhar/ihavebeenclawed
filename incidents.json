@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -4586,6 +4586,39 @@
           "sourceType": "incident database entry",
           "accessedAt": "2026-08-22",
           "archiveUrl": "https://web.archive.org/web/20260822123337/https://oecd.ai/en/incidents/2025-03-18-06ed"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "vaudoise-ai-agents-connected-app-data-theft",
+      "displayId": "VAUDOISE-2026",
+      "title": "Swiss insurer Vaudoise says criminals using AI agents pulled customer contact details and some claims data out through an application connected to its systems",
+      "originalTitle": "La Vaudoise Assurances confrontée à un vol de données",
+      "summary": "Vaudoise Assurances announced on 22 December 2026 that cybercriminals using AI agents had extracted personal data of customers and injured parties through an application connected to its systems; it discovered the theft on 10 December, cut off the affected access, restored its systems and reported the incident to the authorities.",
+      "details": "In its EQS press release of 22 December 2026, the Lausanne insurer says most of the stolen data is contact information: first and last name, address, email, phone number, date of birth and policyholder number. A limited amount of data from claim declarations was also taken, and the people concerned are to be told by post. Swiss press reports citing the insurer's FAQ add that bank details are among the affected categories and that former customers are included. Vaudoise says it secured the access and started investigating as soon as it found the theft on 10 December, disabled access to the affected systems, quickly restored all systems, and that no customer portal passwords were taken. It warns that the data could be used for phishing that cites a real policyholder number to ask for a payment or new bank details, or for identity fraud such as buying on credit in someone's name, and says it never asks for passwords or payment to a new account by message. The company does not name the application, the agent or model, the attacker or how many people are affected, and gives no technical basis for saying AI agents were used.",
+      "date": "2026-12-10",
+      "agent": "Unidentified LLM agent",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "lesson": "A connected application with broad read access is a bulk export path for anyone who gets into it, and agents drain such paths fast; limit what each integration can read, and warn customers that stolen policy numbers make the next phishing call sound genuine.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "La Vaudoise Assurances confrontée à un vol de données",
+          "publisher": "Vaudoise Assurances (EQS News, via FT Markets)",
+          "url": "https://markets.ft.com/data/announce/detail?dockey=600-202612220900DGAP____CORPNEWS_corporate_2457412_fr-1",
+          "sourceType": "official statement from an affected organization",
+          "accessedAt": "2026-12-27"
+        },
+        {
+          "title": "Cyberattaque chez la Vaudoise: des données sensibles dérobées par IA",
+          "publisher": "Le Matin",
+          "url": "https://www.lematin.ch/story/cyberattaque-la-vaudoise-assurances-victime-d-un-vol-de-donnees-par-ia-103690233",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-27"
         }
       ],
       "featured": false,
