@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -97,6 +97,37 @@
       "hallOfClaws": true,
       "image": "assets/images/clawed-external-drive.png",
       "imageCaption": "Illustrative artwork; not incident evidence."
+    },
+    {
+      "id": "exaforce-agent-sandbox-imds-entra-calendar-theft",
+      "displayId": "EXA-2026-004",
+      "title": "Code run in an AI agent platform's sandbox fetched the node's cloud keys, and secrets found with them opened more than 1,000 mailboxes' calendars",
+      "originalTitle": "An AI Agent Sandbox Handed Over Its Node's Cloud Keys. Four Minutes After the Secret Dump, the Attacker Signed In to Entra ID",
+      "summary": "Exaforce describes an attacker who guessed a test account's password on an unnamed customer's AI agent platform, started agent runs whose sandboxed code asked the EC2 metadata service for the node's IAM role, dumped Parameter Store and Secrets Manager with the stolen sessions in four tenants, then signed in to Entra ID as apps whose client secrets it had just taken and read calendar events from more than 1,000 mailboxes.",
+      "details": "Exaforce published the case, which it tracks as Jailbreak Braniac (EXA-2026-004), on 26 December 2026 from the customer's CloudTrail, EKS audit and Entra logs; it strips calendar dates from its timeline and names neither the customer nor the platform. The platform ran agent code in gVisor sandbox pods, which keeps a process off the host kernel but not off the network: the nodes used IMDSv2 with a hop limit of 2 and no network policy blocked 169.254.169.254, so a pod could obtain the node's role credentials. After about 21,700 failed logins in six hours one test account fell to password guessing, and any logged-in user could start a run that executes code. Six node role sessions were stolen from sandbox nodes in four tenants and used from one hosting address; with them the attacker made 80 successful Parameter Store reads and 6 Secrets Manager reads, including a Postgres credential and the platform's runtime secrets, and called Bedrock with every role. Four minutes after the first dump it signed in to Entra ID as two service principals using client secrets; one held tenant-wide calendar permissions and made 3,211 successful calendar reads across more than 1,000 mailboxes, about 779 MB, and downloaded 2 attachments. Mail reads failed, and no AWS writes appear in CloudTrail. Two days earlier the same operator had got into another cluster through a path traversal flaw in an unauthenticated test file server, took node credentials the same way, read more than 100 Kubernetes secrets and pushed branches to the company's GitOps repository, where branch protection held. Exaforce assesses the tooling as consistent with an ARTEX-derived agentic framework; that part is attribution of the attacker's tools, while the boundary that failed was the agent platform's sandbox. New launch templates still had a hop limit of 2, so new sandbox pools came up exposed after older ones were fixed.",
+      "date": null,
+      "agent": "Unidentified LLM agent",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "sandbox",
+        "least-privilege",
+        "access-control"
+      ],
+      "lesson": "A sandbox that isolates the kernel but not the network still hands every run the node's cloud identity; agent platforms that execute user code need the metadata service blocked at hop limit 1 or by network policy, and secrets reachable from that identity are the blast radius.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "An AI Agent Sandbox Handed Over Its Node's Cloud Keys. Four Minutes After the Secret Dump, the Attacker Signed In to Entra ID",
+          "publisher": "Exaforce",
+          "url": "https://www.exaforce.com/threat-intelligence/ai-agent-sandbox-imds-credential-theft-entra",
+          "sourceType": "threat intelligence report",
+          "accessedAt": "2026-12-27"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
     },
     {
       "id": "gemini-cli-fork-pr-api-key-leak-30958",
