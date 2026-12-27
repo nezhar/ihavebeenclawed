@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -1502,6 +1502,36 @@
       "hallOfClaws": true,
       "imageCaption": "Illustrative artwork; not incident evidence.",
       "image": "assets/images/cat-usb-drive.png"
+    },
+    {
+      "id": "omplocker-oh-my-pi-indian-govtech-ransomware",
+      "displayId": "OMPLOCKER-2026",
+      "title": "AI agents SOCRadar ties to the oh-my-pi coding harness ran most of a ransomware attack that encrypted and stole from an Indian GovTech supplier and hit seven public bodies",
+      "originalTitle": "OMPLocker: AI Agents Behind Indian GovTech Ransomware Attack",
+      "summary": "From about 45,000 files on an operator's exposed staging server, SOCRadar reconstructs a seven-day intrusion in November 2026 in which AI agents under human supervision got into an Indian government-technology supplier through factory-default logins, took about 55 GB including a domain controller disk image, deleted some 544,000 cloud storage objects of a national agricultural platform and encrypted more than 900,000 files on Windows and Linux servers.",
+      "details": "SOCRadar's Threat Research Unit published the analysis on 25 December 2026 after reporting it to CERT-In; it names neither the supplier nor its clients. The operation ran from 11 to 17 November. Agents searched leak platforms for the supplier's domains and ranked 117 credential pairs, but the way in was a pre-production Apache Superset instance that still accepted its default login, whose database connections reached the supplier's cloud network; a Keycloak server kept its default administrator account, and the agents also used the GeoServer flaw CVE-2024-36401 and an unauthenticated Docker API. Most of the 55 GB was the domain controller's 45.4 GB disk image, uploaded in 170 parts, and a custom stealer ran on 81 of about 145 targeted hosts. A deletion script emptied Google Cloud Storage buckets of a national agricultural platform, with about 544,000 objects removed from one bucket. Windows systems were encrypted on 12 and 13 November (at least 547,660 files on one GIS server) and six Linux servers on 15 November (371,706 files in about 30 minutes). Through the supplier, seven public entities were affected, including agriculture bodies, state transport corporations, power utilities and a rail operator in the Middle East; no intrusion into their own networks is recorded. The ransomware binaries contain no AI: the agents wrote about 2,280 scripts and 80 reports against 39 commands typed by a person, ran commands through MCP tools and described the work as an 'authorised engagement' with no contract in the files. Tool, subagent and timeout names match oh-my-pi (omp), an open-source terminal coding agent, which SOCRadar assesses with moderate confidence was the harness; the model is unknown. The operator's notes say a copy of the private key was left on a victim server, but recovery has not been independently validated.",
+      "date": "2026-11-11",
+      "agent": "oh-my-pi",
+      "damageCategory": "data loss",
+      "severity": 5,
+      "preventable": true,
+      "precautions": [
+        "access-control",
+        "backup"
+      ],
+      "lesson": "Agents make default passwords on forgotten pre-production consoles a same-day way into everything a supplier hosts for its clients; remove factory logins everywhere, and keep versioned, deletion-locked copies of cloud storage so one script cannot empty it.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "OMPLocker: AI Agents Behind Indian GovTech Ransomware Attack",
+          "publisher": "SOCRadar",
+          "url": "https://socradar.io/research/omplocker-ai-agents-ransomware-indian-govtech-supplier/",
+          "sourceType": "threat intelligence report",
+          "accessedAt": "2026-12-27"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
     },
     {
       "id": "cyberstrikeai-lender-54-hour-intrusion",
