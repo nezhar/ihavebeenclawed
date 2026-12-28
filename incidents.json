@@ -2701,6 +2701,63 @@
       "hallOfClaws": false
     },
     {
+      "id": "connectwise-cloud-backup-artex-tenant-signins",
+      "displayId": "AIID-1781",
+      "title": "Stolen ConnectWise Cloud Backup credentials let ARTEX agents try to sign in to more than 2,250 customer tenants",
+      "originalTitle": "Cloud Backup (formerly known as SkyKick) Service Interruption",
+      "summary": "ConnectWise confirmed unauthorized access to application credentials of its Cloud Backup service, which customers had authorized in Microsoft 365. Microsoft says the China state-aligned group Storm-0940 used ARTEX agents to try them on more than 2,250 tenants; the security firm Huntress counted over 300 successful sign-ins. ConnectWise suspended the service for all partners.",
+      "details": "ConnectWise says it discovered the problem on 14 October 2026 and posted its first advisory two days later. Someone had gained unauthorized access to application credentials of Cloud Backup, formerly SkyKick, and it believes a China state-aligned group was responsible, which 'used an openly available agentic AI framework to automate and speed up its operation'. Microsoft names the group Storm-0940 and the framework ARTEX. The sign-ins to customer tenants were seen on 15 October, the date used here. Because tenants already trusted the application, no user had to log in. Huntress saw attempts at almost 1,000 tenants, more than 300 of them successful, though some of those tenants did not have the application and gave the attacker nothing. In two tenants it examined, an application made itself Global Administrator and planted new secrets in other applications, in one of them within about five minutes. Microsoft reports follow-on activity in multiple environments, and secrets read at scale from several Azure Key Vaults, but adds that a successful sign-in does not prove that data was taken. How much of the work an AI agent did is less certain than the theft: Microsoft does not explain how it recognized ARTEX, and Huntress puts its confidence that a language model was involved at low to medium on its own data and medium to high with Microsoft's attribution. ConnectWise disabled seven application identities on 17 October and suspended the service for all partners. Backups resumed from 28 October and the last functions on 19 November, through a new application that stores no secrets. Backup archives show no sign of compromise. The advisory does not say how the credentials were obtained.",
+      "date": "2026-10-15",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "least-privilege"
+      ],
+      "lesson": "One vendor app trusted by thousands of tenants is a single key to all of them: grant such apps the fewest permissions that work, and raise an alert when one signs in from an address its vendor doesn't use.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Cloud Backup (formerly known as SkyKick) Service Interruption",
+          "publisher": "ConnectWise",
+          "url": "https://www.connectwise.com/company/trust/advisories#cloudbackup",
+          "sourceType": "vendor incident report",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise",
+          "publisher": "Microsoft",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+          "sourceType": "threat intelligence report",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "ConnectWise (SkyKick) Vendor Credentials Abused in M365 Attacks",
+          "publisher": "Huntress",
+          "url": "https://www.huntress.com/blog/vendor-credential-enables-unauthorized-access",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "AI, Scripts, Operator - Inside the ConnectWise Attack",
+          "publisher": "Huntress",
+          "url": "https://www.huntress.com/blog/connectwise-attack-ai",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "Incident 1781: ARTEX AI Agents Reportedly Used Stolen Cloud Backup Credentials to Access ConnectWise Customers' Microsoft 365 Environments",
+          "publisher": "AI Incident Database",
+          "url": "https://incidentdatabase.ai/cite/1781/",
+          "sourceType": "curated incident record",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "antigravity-turbo-drive-wipe",
       "displayId": "ANTIGRAVITY-2025",
       "title": "Google Antigravity reportedly wiped an entire drive while clearing a project cache",
