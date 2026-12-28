@@ -4138,6 +4138,43 @@
       "hallOfClaws": false
     },
     {
+      "id": "airbyte-cloud-mcp-connector-builder-credential-theft",
+      "displayId": "AIRBYTE-2026",
+      "title": "An attacker entered Airbyte Cloud through a weakly secured MCP server, putting stored credentials of about 20% of customers at risk",
+      "originalTitle": "What happened in our November cybersecurity incident",
+      "summary": "On 16 November 2026 an attacker used a poorly secured MCP server and a connector-building feature that could reach the internal network to get into Airbyte Cloud and its build pipeline. Airbyte confirmed or could not rule out that stored credentials of about 20% of its cloud customers were read, and on 25 November the attacker published tampered images that could send credentials out.",
+      "details": "Airbyte's chief executive published the account on 1 December 2026 and updated it on 3 December, based on the company's own investigation and one by IronGate Cybersecurity. It names two public weaknesses: one of its MCP servers had 'insufficient security controls', and the Connector Builder could reach the internal network. Probing of both began at 2:18 a.m. Pacific time on 16 November and looked like normal use; by 11 a.m. the attacker had the build system's secrets, and the first access to credentials came at 6:20 p.m. Airbyte escalated at 10:36 p.m. and had shut down the whole cloud service by 4:45 the next morning, later than it now thinks it should have. The web app, API and most sync jobs returned on 19 and 20 November; in early December some OAuth connectors were still being restored and the MCP server was still off. On 25 November the attacker, still able to publish on Docker Hub, replaced the platform's 2.5.0 images and nine connector images with versions that could send credentials to an outside server; all were replaced with clean builds by 1:40 p.m. that day. Airbyte found no evidence that customers' synced data was taken. That AI agents were involved is its assessment: it found evidence of an open-source attack framework, 'most likely Artex', and believes the incident was part of a wave of attacks by autonomous AI agents, but does not say how it recognized the tool or how many users installed the tampered images.",
+      "date": "2026-11-16",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control",
+        "least-privilege"
+      ],
+      "lesson": "An MCP server on the public internet is part of your perimeter: give it the same authentication and network limits as any admin interface, and decide beforehand who may pull the plug when an attack moves at machine speed.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "What happened in our November cybersecurity incident",
+          "publisher": "Airbyte",
+          "url": "https://airbyte.com/blog/what-happened-in-november",
+          "sourceType": "official incident report",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "Security advisory for open-source users: Java4Shell fix & compromised images",
+          "publisher": "Airbyte",
+          "url": "https://airbyte.com/blog/advisory-for-open-source",
+          "sourceType": "vendor security advisory",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "mandiant-accounting-agent-denial-of-wallet",
       "displayId": "MANDIANT-CASE-STUDY-6",
       "title": "An accounting agent stuck in a retry loop ran up about $50,000 in cloud charges in under an hour",
