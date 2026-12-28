@@ -5003,6 +5003,36 @@
       "hallOfClaws": false
     },
     {
+      "id": "claude-code-blocked-connector-tool-ran-121102",
+      "displayId": "CC-121102",
+      "title": "Claude Code ran a Zoho Books connector tool the user had set to Blocked in claude.ai, and ran Always-ask tools against live accounting records without a prompt",
+      "originalTitle": "[BUG] CLI still ignores claude.ai connector tool permissions: \"Blocked\" tools run, \"Always ask\" doesn't prompt (re-raising #64521, #65843)",
+      "summary": "A user who had set per-tool permissions for the Zoho Books connector in claude.ai reported that Claude Code ignored them: update_estimate, set to Blocked, was offered and ran twice, in sessions before and after a restart, and create_item and create_estimate, set to Always ask, ran with no prompt. The connector writes to the user's live accounting records.",
+      "details": "The user filed the report on 28 December 2026 against Claude Code 2.1.358 on macOS, running Claude Opus 5.6 in auto mode, and says it re-raises two earlier issues that were closed, one as a duplicate and one for inactivity, without a fix. The limits were set in claude.ai before Claude Code was restarted, and the user had no rules for the connector in ~/.claude/settings.json. In the CLI, the Blocked update_estimate tool ran twice and the other blocked create, update and delete tools were still offered to the model, though not called; the Always-ask create_item and create_estimate tools ran without asking. No error or warning showed that the claude.ai settings were not being applied. Adding permissions.deny rules for the connector's tools in the local settings file removed them at once, without a restart. The report does not describe which estimate changed or say that any record had to be repaired, so the damage recorded here is the failed control on a tool that writes live financial data rather than a known bad entry. The report was drafted with Claude Code from the session; the event dates are not given, so the date is left empty.",
+      "date": null,
+      "agent": "Claude Code",
+      "agentVersion": "2.1.358",
+      "damageCategory": "production incident",
+      "severity": 3,
+      "preventable": false,
+      "precautions": [
+        "least-privilege"
+      ],
+      "lesson": "A permission set in one client is only a control where that client enforces it: until a connector's limits are confirmed in the tool that actually calls it, also deny write tools in the agent's own local settings.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "[BUG] CLI still ignores claude.ai connector tool permissions: \"Blocked\" tools run, \"Always ask\" doesn't prompt (re-raising #64521, #65843)",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/121102",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "codex-child-agent-temp-cleanup-c-drive",
       "displayId": "REDDIT-1UYP0PP",
       "title": "A Codex child agent's temp-folder cleanup reportedly ran an rmdir across the C: drive during an overnight run",
