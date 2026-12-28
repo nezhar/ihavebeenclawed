@@ -6699,6 +6699,44 @@
       "hallOfClaws": false
     },
     {
+      "id": "mittwald-mcp-server-user-token-theft",
+      "displayId": "MITTWALD-2026",
+      "title": "A flaw in mittwald's MCP server let an attacker steal its users' login tokens and act in 56 hosting projects",
+      "originalTitle": "Postmortem: Wie ein Angreifer über unseren MCP-Server und Neos eindrang",
+      "summary": "The German web host mittwald ran an MCP server that let customers manage their hosting through AI assistants. From 27 October 2026 an attacker used a command injection in one of its tools to read the tokens of everyone using the server, staff included, and acted in their names in 56 projects for eight days before anyone noticed.",
+      "details": "mittwald's postmortem of 25 November 2026 puts the flaw in the tool for creating SSH keys, which passed user text to a shell. The server kept the access tokens of all its users in a session store that could be read from its container. The attacker first tested the flaw on 21 October, used it in earnest from the afternoon of 27 October and again on 3 November, and took several thousand tokens, of which a few hundred were still valid. With them it created SSH users and API tokens and started short-lived containers, mostly in mittwald's own projects, that collected configuration files, keys, database dumps and credentials. In several customers' n8n projects it took over the owner account. mittwald noticed on 4 November, when nobody could explain new keys in its accounts; the activity had run through its regular API with valid tokens. It switched the server off, revoked all tokens and closed customer logins and SSH from 5 to 7 November. A second phase began on 9 November: in the night to 12 November the attacker used an unknown flaw in the Neos CMS to read the configuration and database of mittwald.de, and logins were closed again until 13 November. Customer websites stayed online apart from locked projects, and mittwald has no evidence of access to its internal systems. It says it built the MCP server largely with AI coding agents and that a thorough review should have caught the flaw. From the speed of the attack it assumes that the attacker used AI tools too, which is an inference.",
+      "date": "2026-10-27",
+      "agent": "mittwald MCP server",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "output-review",
+        "sandbox",
+        "least-privilege"
+      ],
+      "lesson": "An MCP server that acts for its users holds all their keys: keep the token store out of reach of the tools, narrow the scopes people can grant, and review agent-written code line by line before it faces the internet.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Postmortem: Wie ein Angreifer über unseren MCP-Server und Neos eindrang",
+          "publisher": "mittwald",
+          "url": "https://www.mittwald.de/blog/mittwald/postmortem-wie-ein-angreifer-ueber-unseren-mcp-server-und-neos-eindrang",
+          "sourceType": "official company postmortem",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "Alleged AI-aided cyberattack exploits assistant interface to breach German web host",
+          "publisher": "The Record",
+          "url": "https://therecord.media/cyberattack-germany-ai-mittwald",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "opencode-windows-data-drive-deletion-66449",
       "displayId": "OPENCODE-66449",
       "title": "When Remove-Item failed on long paths, a mis-quoted rd fallback deleted about 270,000 files from drive D:",
