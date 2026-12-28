@@ -564,6 +564,52 @@
       "hallOfClaws": false
     },
     {
+      "id": "litellm-1-107-0-agent-platform-key-release-hijack",
+      "displayId": "LITELLM-47826",
+      "title": "A leaked admin key to LiteLLM's coding-agent platform led to a poisoned release with about 49,000 downloads",
+      "originalTitle": "The attack chain behind the v1.107.0 LiteLLM release",
+      "summary": "An attacker used a never-revoked admin key to LiteLLM's self-hosted coding-agent platform to get an organization owner's GitHub token, then on 21 October 2026 published litellm 1.107.0 to PyPI and the project's Docker tags with a credential stealer inside. Wiz saw stolen cloud credentials being tested about four and a half hours later.",
+      "details": "LiteLLM's root-cause post of 23 October 2026, which it calls the canonical account, starts on 27 May, when a config file holding the administrative key of its LiteLLM Agent Platform was committed to a public repository. A later commit deleted the file about three hours on, but nobody revoked the key. The platform, an experimental service for cloud agents that open pull requests, had been set up with the GitHub CLI token of an organization owner, which cannot be limited to chosen repositories. On 10 October an attacker called the platform's API with the leaked key and got that token back. Throwaway workflows then sent out repository secrets, including the tokens of two more maintainers. On 21 October the attacker overrode branch protection, pointed the release workflow at a fork under a lookalike organization name and approved the release with a stolen token. PyPI served the malicious version from 11:39 to 13:23 UTC, and four Docker tags, latest among them, pointed to it from 11:46 to 14:20. The malware ran at every Python start and collected cloud, SSH and AI provider credentials, including keys stored in a LiteLLM proxy's database. Wiz cites about 49,000 downloads, which is not a count of infected hosts, and saw the attacker validate AWS credentials taken from build runners and Kubernetes nodes between 16:20 and 17:01 UTC. LiteLLM first suspected that the tokens had been read from the logs of an internal LiteLLM server, because Claude Code can put a user's GitHub token into logged traffic, and later traced the first one to the agent platform instead. The number of affected organizations and the attacker's identity are not stated.",
+      "date": "2026-10-21",
+      "agent": "LiteLLM",
+      "agentVersion": "1.107.0",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "secret-hygiene",
+        "least-privilege",
+        "dependency-vetting"
+      ],
+      "lesson": "An agent platform holds the strongest token anyone gives it: scope its GitHub token to the repositories it works on, and revoke a leaked key even if the commit was deleted within hours.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "The attack chain behind the v1.107.0 LiteLLM release",
+          "publisher": "LiteLLM",
+          "url": "https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain",
+          "sourceType": "official company postmortem",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "Contained: Oct 21, 2026 LiteLLM release v1.107.0 Compromised",
+          "publisher": "LiteLLM",
+          "url": "https://docs.litellm.ai/blog/security-incident-oct-21-2026",
+          "sourceType": "vendor incident report",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "LiteLLM Compromised, Steals Credentials",
+          "publisher": "Wiz",
+          "url": "https://www.wiz.io/blog/litellm-compromised-steals-credentials",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "claude-code-tilde-rm-12637",
       "displayId": "CC-12637",
       "title": "A literal tilde directory reportedly exposed the home directory to deletion",
@@ -1288,6 +1334,43 @@
           "url": "https://aa.com.tr/en/economy/banks-face-surge-in-cyberattacks-powered-by-artificial-intelligence-report/4171462",
           "sourceType": "syndicated reporting",
           "accessedAt": "2026-12-26"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "apify-artex-staff-token-account-records",
+      "displayId": "APIFY-2026",
+      "title": "ARTEX agents used an Apify staff token 25 seconds after finding it and went on to read 356,809 account records",
+      "originalTitle": "Report on the Apify security incident of November 2026",
+      "summary": "An attacker running ARTEX found an Apify staff member's API token in the public source code of a program in Apify's store, used it 25 seconds later and chained it with unknown flaws to reach the internal network and the admin tools. Apify counts 476,551 affected accounts, 356,809 of which had their full record read.",
+      "details": "Apify's report of 14 December 2026 gives the timeline. On 9 November the attacker began probing at 10:18 UTC, read the source code of an open-source Actor published by a staff member by 12:22 and, 25 seconds after reading it, used the API token written inside. The token's account could use an internal proxy exit node, and a gap in network configuration combined with weak validation let requests through it into the internal network at 15:14. A cache there held the access tokens of signed-in requests in plain text, and by 16:50 the attacker was in the admin tools with several staff sessions. It read the full records of 356,809 accounts, with email address, name, billing details, password hash, GitHub App token and two-factor seed and recovery codes, plus the payout records of 4,006 creators, and read dataset contents in 627 accounts. It used the tokens of 4,432 accounts. Apify says full card numbers, plain-text passwords and secret Actor inputs were not accessed. On the first day the company had analyzed only failed requests and missed the successful ones. It recognized the breach on 11 November at 12:13 UTC, began revoking all console sessions 47 minutes later and had replaced the credentials of 165,438 accounts by the next morning. It is confident the tool was ARTEX, from the client name on 68 refused logins, log lines written under ARTEX names and the source of the attacker's own Actors. It could not establish who ran the tool or which model drove it.",
+      "date": "2026-11-09",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "secret-hygiene",
+        "access-control"
+      ],
+      "lesson": "Attack agents try a leaked key within seconds, faster than anyone can react: block secrets at the point of publishing, revoke leaks automatically, and check what a suspicious address did successfully, not only what failed.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Report on the Apify security incident of November 2026",
+          "publisher": "Apify",
+          "url": "https://blog.apify.com/apify-security-incident-november-2026/",
+          "sourceType": "official incident report",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "Apify rotates API tokens, prompts 2FA resets after breach",
+          "publisher": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/apify-rotates-api-tokens-prompts-2fa-resets-after-breach/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-28"
         }
       ],
       "featured": false,
@@ -2701,6 +2784,63 @@
       "hallOfClaws": false
     },
     {
+      "id": "connectwise-cloud-backup-artex-tenant-signins",
+      "displayId": "AIID-1781",
+      "title": "Stolen ConnectWise Cloud Backup credentials let ARTEX agents try to sign in to more than 2,250 customer tenants",
+      "originalTitle": "Cloud Backup (formerly known as SkyKick) Service Interruption",
+      "summary": "ConnectWise confirmed unauthorized access to application credentials of its Cloud Backup service, which customers had authorized in Microsoft 365. Microsoft says the China state-aligned group Storm-0940 used ARTEX agents to try them on more than 2,250 tenants; the security firm Huntress counted over 300 successful sign-ins. ConnectWise suspended the service for all partners.",
+      "details": "ConnectWise says it discovered the problem on 14 October 2026 and posted its first advisory two days later. Someone had gained unauthorized access to application credentials of Cloud Backup, formerly SkyKick, and it believes a China state-aligned group was responsible, which 'used an openly available agentic AI framework to automate and speed up its operation'. Microsoft names the group Storm-0940 and the framework ARTEX. The sign-ins to customer tenants were seen on 15 October, the date used here. Because tenants already trusted the application, no user had to log in. Huntress saw attempts at almost 1,000 tenants, more than 300 of them successful, though some of those tenants did not have the application and gave the attacker nothing. In two tenants it examined, an application made itself Global Administrator and planted new secrets in other applications, in one of them within about five minutes. Microsoft reports follow-on activity in multiple environments, and secrets read at scale from several Azure Key Vaults, but adds that a successful sign-in does not prove that data was taken. How much of the work an AI agent did is less certain than the theft: Microsoft does not explain how it recognized ARTEX, and Huntress puts its confidence that a language model was involved at low to medium on its own data and medium to high with Microsoft's attribution. ConnectWise disabled seven application identities on 17 October and suspended the service for all partners. Backups resumed from 28 October and the last functions on 19 November, through a new application that stores no secrets. Backup archives show no sign of compromise. The advisory does not say how the credentials were obtained.",
+      "date": "2026-10-15",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "least-privilege"
+      ],
+      "lesson": "One vendor app trusted by thousands of tenants is a single key to all of them: grant such apps the fewest permissions that work, and raise an alert when one signs in from an address its vendor doesn't use.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Cloud Backup (formerly known as SkyKick) Service Interruption",
+          "publisher": "ConnectWise",
+          "url": "https://www.connectwise.com/company/trust/advisories#cloudbackup",
+          "sourceType": "vendor incident report",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise",
+          "publisher": "Microsoft",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+          "sourceType": "threat intelligence report",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "ConnectWise (SkyKick) Vendor Credentials Abused in M365 Attacks",
+          "publisher": "Huntress",
+          "url": "https://www.huntress.com/blog/vendor-credential-enables-unauthorized-access",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "AI, Scripts, Operator - Inside the ConnectWise Attack",
+          "publisher": "Huntress",
+          "url": "https://www.huntress.com/blog/connectwise-attack-ai",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "Incident 1781: ARTEX AI Agents Reportedly Used Stolen Cloud Backup Credentials to Access ConnectWise Customers' Microsoft 365 Environments",
+          "publisher": "AI Incident Database",
+          "url": "https://incidentdatabase.ai/cite/1781/",
+          "sourceType": "curated incident record",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "antigravity-turbo-drive-wipe",
       "displayId": "ANTIGRAVITY-2025",
       "title": "Google Antigravity reportedly wiped an entire drive while clearing a project cache",
@@ -3398,6 +3538,37 @@
           "sourceType": "official company postmortem",
           "accessedAt": "2026-08-21",
           "archiveUrl": "https://web.archive.org/web/20260106185804/https://blog.google/products/search/ai-overviews-update-may-2024/"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "teai-chat-code-tool-production-secrets",
+      "displayId": "TEAI-2026",
+      "title": "Attackers got teai's chat assistant to read out about 100 production secrets, then sent 75,964 phishing mails from company domains",
+      "originalTitle": "Technical Report: From an AI \"Code Execution\" Tool to the Theft of Nearly All of Our Production Secrets",
+      "summary": "The chat assistant of the Japanese service teai had a code tool that ran as root on the same machine as the service. By asking the assistant, attackers read the service's environment variables with about 100 production secrets, then wrote to the database, took over the chief executive's account and sent phishing mail from six of the company's domains.",
+      "details": "Enabler Inc., which runs teai, published a technical report on 9 November 2026, the day it found the breach, and dates the activity from 8 September. The assistant could use more than 50 tools; one of them, code_execute, ran shell commands on the production machine as the same root user as the service. The company had emptied the tool's own environment variables but had not separated it from the main process, whose variables stayed readable. The only thing meant to refuse such requests was the model's judgment, and the attackers got past it by presenting them as ordinary work and encoding the output, the first part of which reached the user's screen even when the model refused to sum it up. The secrets were first taken on 21 September, the date used here. With the database key an attacker later wrote a forged login for the chief executive's account and gave it 500,000 credits. From 12 October to 9 November 75,964 phishing mails went out, not necessarily all with teai's keys. The company treats the copy of its database as taken, with names, email addresses, usage records, password hashes and some chats and AI memories of up to 2,536 registered people, and says customer data at its payment processor may have been read. About $4,925 of AI usage is unexplained. It had no alerts on mail volume, AI spending or credit grants and found the breach while looking into a usage balance. The tool stays off until it runs on a separate machine without secrets. A final report to Japan's privacy regulator is due by 7 January 2027.",
+      "date": "2026-09-21",
+      "agent": "teai",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "sandbox",
+        "secret-hygiene",
+        "least-privilege"
+      ],
+      "lesson": "A model's refusal is not an access control: run an assistant's code tool on a separate machine that holds no production secrets, and check tool output for keys before it reaches the user.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Technical Report: From an AI \"Code Execution\" Tool to the Theft of Nearly All of Our Production Secrets",
+          "publisher": "teai / Enabler Inc.",
+          "url": "https://teai.io/security/2026-11/report",
+          "sourceType": "official company postmortem",
+          "accessedAt": "2026-12-28"
         }
       ],
       "featured": false,
@@ -4132,6 +4303,43 @@
           "url": "https://github.com/anthropics/claude-code/issues/92724",
           "sourceType": "first-person issue report",
           "accessedAt": "2026-11-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "airbyte-cloud-mcp-connector-builder-credential-theft",
+      "displayId": "AIRBYTE-2026",
+      "title": "An attacker entered Airbyte Cloud through a weakly secured MCP server, putting stored credentials of about 20% of customers at risk",
+      "originalTitle": "What happened in our November cybersecurity incident",
+      "summary": "On 16 November 2026 an attacker used a poorly secured MCP server and a connector-building feature that could reach the internal network to get into Airbyte Cloud and its build pipeline. Airbyte confirmed or could not rule out that stored credentials of about 20% of its cloud customers were read, and on 25 November the attacker published tampered images that could send credentials out.",
+      "details": "Airbyte's chief executive published the account on 1 December 2026 and updated it on 3 December, based on the company's own investigation and one by IronGate Cybersecurity. It names two public weaknesses: one of its MCP servers had 'insufficient security controls', and the Connector Builder could reach the internal network. Probing of both began at 2:18 a.m. Pacific time on 16 November and looked like normal use; by 11 a.m. the attacker had the build system's secrets, and the first access to credentials came at 6:20 p.m. Airbyte escalated at 10:36 p.m. and had shut down the whole cloud service by 4:45 the next morning, later than it now thinks it should have. The web app, API and most sync jobs returned on 19 and 20 November; in early December some OAuth connectors were still being restored and the MCP server was still off. On 25 November the attacker, still able to publish on Docker Hub, replaced the platform's 2.5.0 images and nine connector images with versions that could send credentials to an outside server; all were replaced with clean builds by 1:40 p.m. that day. Airbyte found no evidence that customers' synced data was taken. That AI agents were involved is its assessment: it found evidence of an open-source attack framework, 'most likely Artex', and believes the incident was part of a wave of attacks by autonomous AI agents, but does not say how it recognized the tool or how many users installed the tampered images.",
+      "date": "2026-11-16",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control",
+        "least-privilege"
+      ],
+      "lesson": "An MCP server on the public internet is part of your perimeter: give it the same authentication and network limits as any admin interface, and decide beforehand who may pull the plug when an attack moves at machine speed.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "What happened in our November cybersecurity incident",
+          "publisher": "Airbyte",
+          "url": "https://airbyte.com/blog/what-happened-in-november",
+          "sourceType": "official incident report",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "Security advisory for open-source users: Java4Shell fix & compromised images",
+          "publisher": "Airbyte",
+          "url": "https://airbyte.com/blog/advisory-for-open-source",
+          "sourceType": "vendor security advisory",
+          "accessedAt": "2026-12-28"
         }
       ],
       "featured": false,
@@ -5703,6 +5911,50 @@
       "hallOfClaws": false
     },
     {
+      "id": "chainstack-open-mcp-server-cluster-admin",
+      "displayId": "AIID-1882",
+      "title": "An attacker using ARTEX reached cluster admin at Chainstack through an internal MCP server that asked for no login",
+      "originalTitle": "Incident report: what happened and what customers need to do",
+      "summary": "On 26 October 2026 an attacker logged in to an internet-facing test dashboard with its default password and from there reached an internal MCP server that lets AI agents run Kubernetes operations, asked for no login and had cluster-admin rights. Production followed three days later, and a customer database with names, email addresses and password hashes was exposed.",
+      "details": "Chainstack, which runs blockchain nodes for other companies, published its report on 3 November 2026 and added technical details a week later. A Grafana test instance set up in July was open to the internet with its default administrator login. From 19:26 UTC on 26 October the attacker used it to reach internal services, and at 21:01 an MCP server 'that exposes Kubernetes operations to AI agents', which asked for no authentication and ran with cluster-admin rights. Network flows and the changes that followed indicate that it became the attacker's command executor, though the single tool calls could not be recovered. Over the next days the attacker injected a script into development and staging web pages, took a machine identity from an automation platform and on 29 October used such identities in production. On 31 October it read secrets in bulk from the production secrets manager and queried databases. A stolen VPN key, in use by two machines at once, broke a database replication job, and that failure exposed the intrusion. Access was cut the same day; the last use of a copied credential was on 2 November. Exposed were organization and account names, members' email addresses and password hashes. Node credentials were within reach and are treated as exposed, without evidence that they were read. Customer services kept running. Chainstack is highly confident that the attacker used ARTEX, from naming markers across the artifacts, and stresses that this identifies the tool, not the group. It does not say how many customers were affected.",
+      "date": "2026-10-26",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control",
+        "least-privilege"
+      ],
+      "lesson": "An MCP server with cluster-admin rights and no login is a remote shell for anyone on the network: put authentication on every internal tool server, give it the narrowest role, and never leave a test dashboard on its default password.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Incident report: what happened and what customers need to do",
+          "publisher": "Chainstack",
+          "url": "https://chainstack.com/security-incident-nov-2026/",
+          "sourceType": "official incident report",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "Chainstack Reports Production Systems Breach Exposing Customer Data and Password Hashes",
+          "publisher": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/chainstack-reports-production-systems.html",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "Incident 1882: Blockchain Infrastructure Provider Chainstack Reported an AI-Assisted Intrusion That Reached Customer Account Data",
+          "publisher": "AI Incident Database",
+          "url": "https://incidentdatabase.ai/cite/1882/",
+          "sourceType": "curated incident record",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "codex-rmdir-ssd-partition-57530",
       "displayId": "COD-57530",
       "title": "A node_modules cleanup reportedly emptied an entire SSD partition",
@@ -6535,6 +6787,44 @@
           "sourceType": "first-person issue report",
           "accessedAt": "2026-11-14",
           "archiveUrl": "https://web.archive.org/web/20260912064822/https://github.com/openai/codex/issues/40378"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "mittwald-mcp-server-user-token-theft",
+      "displayId": "MITTWALD-2026",
+      "title": "A flaw in mittwald's MCP server let an attacker steal its users' login tokens and act in 56 hosting projects",
+      "originalTitle": "Postmortem: Wie ein Angreifer über unseren MCP-Server und Neos eindrang",
+      "summary": "The German web host mittwald ran an MCP server that let customers manage their hosting through AI assistants. From 27 October 2026 an attacker used a command injection in one of its tools to read the tokens of everyone using the server, staff included, and acted in their names in 56 projects for eight days before anyone noticed.",
+      "details": "mittwald's postmortem of 25 November 2026 puts the flaw in the tool for creating SSH keys, which passed user text to a shell. The server kept the access tokens of all its users in a session store that could be read from its container. The attacker first tested the flaw on 21 October, used it in earnest from the afternoon of 27 October and again on 3 November, and took several thousand tokens, of which a few hundred were still valid. With them it created SSH users and API tokens and started short-lived containers, mostly in mittwald's own projects, that collected configuration files, keys, database dumps and credentials. In several customers' n8n projects it took over the owner account. mittwald noticed on 4 November, when nobody could explain new keys in its accounts; the activity had run through its regular API with valid tokens. It switched the server off, revoked all tokens and closed customer logins and SSH from 5 to 7 November. A second phase began on 9 November: in the night to 12 November the attacker used an unknown flaw in the Neos CMS to read the configuration and database of mittwald.de, and logins were closed again until 13 November. Customer websites stayed online apart from locked projects, and mittwald has no evidence of access to its internal systems. It says it built the MCP server largely with AI coding agents and that a thorough review should have caught the flaw. From the speed of the attack it assumes that the attacker used AI tools too, which is an inference.",
+      "date": "2026-10-27",
+      "agent": "mittwald MCP server",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "output-review",
+        "sandbox",
+        "least-privilege"
+      ],
+      "lesson": "An MCP server that acts for its users holds all their keys: keep the token store out of reach of the tools, narrow the scopes people can grant, and review agent-written code line by line before it faces the internet.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Postmortem: Wie ein Angreifer über unseren MCP-Server und Neos eindrang",
+          "publisher": "mittwald",
+          "url": "https://www.mittwald.de/blog/mittwald/postmortem-wie-ein-angreifer-ueber-unseren-mcp-server-und-neos-eindrang",
+          "sourceType": "official company postmortem",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "Alleged AI-aided cyberattack exploits assistant interface to breach German web host",
+          "publisher": "The Record",
+          "url": "https://therecord.media/cyberattack-germany-ai-mittwald",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-28"
         }
       ],
       "featured": false,
