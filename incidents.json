@@ -5817,6 +5817,50 @@
       "hallOfClaws": false
     },
     {
+      "id": "chainstack-open-mcp-server-cluster-admin",
+      "displayId": "AIID-1882",
+      "title": "An attacker using ARTEX reached cluster admin at Chainstack through an internal MCP server that asked for no login",
+      "originalTitle": "Incident report: what happened and what customers need to do",
+      "summary": "On 26 October 2026 an attacker logged in to an internet-facing test dashboard with its default password and from there reached an internal MCP server that lets AI agents run Kubernetes operations, asked for no login and had cluster-admin rights. Production followed three days later, and a customer database with names, email addresses and password hashes was exposed.",
+      "details": "Chainstack, which runs blockchain nodes for other companies, published its report on 3 November 2026 and added technical details a week later. A Grafana test instance set up in July was open to the internet with its default administrator login. From 19:26 UTC on 26 October the attacker used it to reach internal services, and at 21:01 an MCP server 'that exposes Kubernetes operations to AI agents', which asked for no authentication and ran with cluster-admin rights. Network flows and the changes that followed indicate that it became the attacker's command executor, though the single tool calls could not be recovered. Over the next days the attacker injected a script into development and staging web pages, took a machine identity from an automation platform and on 29 October used such identities in production. On 31 October it read secrets in bulk from the production secrets manager and queried databases. A stolen VPN key, in use by two machines at once, broke a database replication job, and that failure exposed the intrusion. Access was cut the same day; the last use of a copied credential was on 2 November. Exposed were organization and account names, members' email addresses and password hashes. Node credentials were within reach and are treated as exposed, without evidence that they were read. Customer services kept running. Chainstack is highly confident that the attacker used ARTEX, from naming markers across the artifacts, and stresses that this identifies the tool, not the group. It does not say how many customers were affected.",
+      "date": "2026-10-26",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control",
+        "least-privilege"
+      ],
+      "lesson": "An MCP server with cluster-admin rights and no login is a remote shell for anyone on the network: put authentication on every internal tool server, give it the narrowest role, and never leave a test dashboard on its default password.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Incident report: what happened and what customers need to do",
+          "publisher": "Chainstack",
+          "url": "https://chainstack.com/security-incident-nov-2026/",
+          "sourceType": "official incident report",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "Chainstack Reports Production Systems Breach Exposing Customer Data and Password Hashes",
+          "publisher": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/chainstack-reports-production-systems.html",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "Incident 1882: Blockchain Infrastructure Provider Chainstack Reported an AI-Assisted Intrusion That Reached Customer Account Data",
+          "publisher": "AI Incident Database",
+          "url": "https://incidentdatabase.ai/cite/1882/",
+          "sourceType": "curated incident record",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "codex-rmdir-ssd-partition-57530",
       "displayId": "COD-57530",
       "title": "A node_modules cleanup reportedly emptied an entire SSD partition",
