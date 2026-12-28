@@ -1340,6 +1340,43 @@
       "hallOfClaws": false
     },
     {
+      "id": "apify-artex-staff-token-account-records",
+      "displayId": "APIFY-2026",
+      "title": "ARTEX agents used an Apify staff token 25 seconds after finding it and went on to read 356,809 account records",
+      "originalTitle": "Report on the Apify security incident of November 2026",
+      "summary": "An attacker running ARTEX found an Apify staff member's API token in the public source code of a program in Apify's store, used it 25 seconds later and chained it with unknown flaws to reach the internal network and the admin tools. Apify counts 476,551 affected accounts, 356,809 of which had their full record read.",
+      "details": "Apify's report of 14 December 2026 gives the timeline. On 9 November the attacker began probing at 10:18 UTC, read the source code of an open-source Actor published by a staff member by 12:22 and, 25 seconds after reading it, used the API token written inside. The token's account could use an internal proxy exit node, and a gap in network configuration combined with weak validation let requests through it into the internal network at 15:14. A cache there held the access tokens of signed-in requests in plain text, and by 16:50 the attacker was in the admin tools with several staff sessions. It read the full records of 356,809 accounts, with email address, name, billing details, password hash, GitHub App token and two-factor seed and recovery codes, plus the payout records of 4,006 creators, and read dataset contents in 627 accounts. It used the tokens of 4,432 accounts. Apify says full card numbers, plain-text passwords and secret Actor inputs were not accessed. On the first day the company had analyzed only failed requests and missed the successful ones. It recognized the breach on 11 November at 12:13 UTC, began revoking all console sessions 47 minutes later and had replaced the credentials of 165,438 accounts by the next morning. It is confident the tool was ARTEX, from the client name on 68 refused logins, log lines written under ARTEX names and the source of the attacker's own Actors. It could not establish who ran the tool or which model drove it.",
+      "date": "2026-11-09",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "secret-hygiene",
+        "access-control"
+      ],
+      "lesson": "Attack agents try a leaked key within seconds, faster than anyone can react: block secrets at the point of publishing, revoke leaks automatically, and check what a suspicious address did successfully, not only what failed.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Report on the Apify security incident of November 2026",
+          "publisher": "Apify",
+          "url": "https://blog.apify.com/apify-security-incident-november-2026/",
+          "sourceType": "official incident report",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "Apify rotates API tokens, prompts 2FA resets after breach",
+          "publisher": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/apify-rotates-api-tokens-prompts-2fa-resets-after-breach/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "copilot-whole-file-wipe-14108",
       "displayId": "COP-14108",
       "title": "Targeted edits reportedly caused repeated whole-file replacement",
