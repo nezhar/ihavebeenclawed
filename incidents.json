@@ -564,6 +564,52 @@
       "hallOfClaws": false
     },
     {
+      "id": "litellm-1-107-0-agent-platform-key-release-hijack",
+      "displayId": "LITELLM-47826",
+      "title": "A leaked admin key to LiteLLM's coding-agent platform led to a poisoned release with about 49,000 downloads",
+      "originalTitle": "The attack chain behind the v1.107.0 LiteLLM release",
+      "summary": "An attacker used a never-revoked admin key to LiteLLM's self-hosted coding-agent platform to get an organization owner's GitHub token, then on 21 October 2026 published litellm 1.107.0 to PyPI and the project's Docker tags with a credential stealer inside. Wiz saw stolen cloud credentials being tested about four and a half hours later.",
+      "details": "LiteLLM's root-cause post of 23 October 2026, which it calls the canonical account, starts on 27 May, when a config file holding the administrative key of its LiteLLM Agent Platform was committed to a public repository. A later commit deleted the file about three hours on, but nobody revoked the key. The platform, an experimental service for cloud agents that open pull requests, had been set up with the GitHub CLI token of an organization owner, which cannot be limited to chosen repositories. On 10 October an attacker called the platform's API with the leaked key and got that token back. Throwaway workflows then sent out repository secrets, including the tokens of two more maintainers. On 21 October the attacker overrode branch protection, pointed the release workflow at a fork under a lookalike organization name and approved the release with a stolen token. PyPI served the malicious version from 11:39 to 13:23 UTC, and four Docker tags, latest among them, pointed to it from 11:46 to 14:20. The malware ran at every Python start and collected cloud, SSH and AI provider credentials, including keys stored in a LiteLLM proxy's database. Wiz cites about 49,000 downloads, which is not a count of infected hosts, and saw the attacker validate AWS credentials taken from build runners and Kubernetes nodes between 16:20 and 17:01 UTC. LiteLLM first suspected that the tokens had been read from the logs of an internal LiteLLM server, because Claude Code can put a user's GitHub token into logged traffic, and later traced the first one to the agent platform instead. The number of affected organizations and the attacker's identity are not stated.",
+      "date": "2026-10-21",
+      "agent": "LiteLLM",
+      "agentVersion": "1.107.0",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "secret-hygiene",
+        "least-privilege",
+        "dependency-vetting"
+      ],
+      "lesson": "An agent platform holds the strongest token anyone gives it: scope its GitHub token to the repositories it works on, and revoke a leaked key even if the commit was deleted within hours.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "The attack chain behind the v1.107.0 LiteLLM release",
+          "publisher": "LiteLLM",
+          "url": "https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain",
+          "sourceType": "official company postmortem",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "Contained: Oct 21, 2026 LiteLLM release v1.107.0 Compromised",
+          "publisher": "LiteLLM",
+          "url": "https://docs.litellm.ai/blog/security-incident-oct-21-2026",
+          "sourceType": "vendor incident report",
+          "accessedAt": "2026-12-28"
+        },
+        {
+          "title": "LiteLLM Compromised, Steals Credentials",
+          "publisher": "Wiz",
+          "url": "https://www.wiz.io/blog/litellm-compromised-steals-credentials",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "claude-code-tilde-rm-12637",
       "displayId": "CC-12637",
       "title": "A literal tilde directory reportedly exposed the home directory to deletion",
