@@ -3487,6 +3487,37 @@
       "hallOfClaws": false
     },
     {
+      "id": "teai-chat-code-tool-production-secrets",
+      "displayId": "TEAI-2026",
+      "title": "Attackers got teai's chat assistant to read out about 100 production secrets, then sent 75,964 phishing mails from company domains",
+      "originalTitle": "Technical Report: From an AI \"Code Execution\" Tool to the Theft of Nearly All of Our Production Secrets",
+      "summary": "The chat assistant of the Japanese service teai had a code tool that ran as root on the same machine as the service. By asking the assistant, attackers read the service's environment variables with about 100 production secrets, then wrote to the database, took over the chief executive's account and sent phishing mail from six of the company's domains.",
+      "details": "Enabler Inc., which runs teai, published a technical report on 9 November 2026, the day it found the breach, and dates the activity from 8 September. The assistant could use more than 50 tools; one of them, code_execute, ran shell commands on the production machine as the same root user as the service. The company had emptied the tool's own environment variables but had not separated it from the main process, whose variables stayed readable. The only thing meant to refuse such requests was the model's judgment, and the attackers got past it by presenting them as ordinary work and encoding the output, the first part of which reached the user's screen even when the model refused to sum it up. The secrets were first taken on 21 September, the date used here. With the database key an attacker later wrote a forged login for the chief executive's account and gave it 500,000 credits. From 12 October to 9 November 75,964 phishing mails went out, not necessarily all with teai's keys. The company treats the copy of its database as taken, with names, email addresses, usage records, password hashes and some chats and AI memories of up to 2,536 registered people, and says customer data at its payment processor may have been read. About $4,925 of AI usage is unexplained. It had no alerts on mail volume, AI spending or credit grants and found the breach while looking into a usage balance. The tool stays off until it runs on a separate machine without secrets. A final report to Japan's privacy regulator is due by 7 January 2027.",
+      "date": "2026-09-21",
+      "agent": "teai",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "sandbox",
+        "secret-hygiene",
+        "least-privilege"
+      ],
+      "lesson": "A model's refusal is not an access control: run an assistant's code tool on a separate machine that holds no production secrets, and check tool output for keys before it reaches the user.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Technical Report: From an AI \"Code Execution\" Tool to the Theft of Nearly All of Our Production Secrets",
+          "publisher": "teai / Enabler Inc.",
+          "url": "https://teai.io/security/2026-11/report",
+          "sourceType": "official company postmortem",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "deloitte-dewr-fabricated-citations",
       "displayId": "DEWR-2025",
       "title": "Deloitte refunded the Australian government over AI-fabricated citations",
