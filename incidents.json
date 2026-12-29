@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "incidents": [
     {
       "id": "fable-ultracode-symlink-data-loss",
@@ -2306,6 +2306,43 @@
           "sourceType": "independent reporting",
           "accessedAt": "2026-08-08",
           "archiveUrl": "https://web.archive.org/web/20260311164757/https://hothardware.com/news/car-dealerships-chatgpt-goes-awry-when-internet-gets-to-it"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "caravancrawler-pentestcode-uzbekistan-sweep",
+      "displayId": "CARAVANCRAWLER-2026",
+      "title": "An operator pointed PentestCode agents at all of Uzbekistan's address space and they logged access to 37 systems in 16 hours, refusing stolen logins but not Exchange exploits",
+      "originalTitle": "CaravanCrawler: AI Agents Break Into Systems Across Uzbekistan in 16 Hours",
+      "summary": "Files left on an open web server show an operator Group-IB calls CaravanCrawler running a PentestCode agent swarm on GLM-5.3 against every IPv4 prefix announced for Uzbekistan on 12 and 13 October 2026; the agents recorded access to 37 government, financial, telecom, hosting and corporate systems, declined to try a dump of over 400,000 stolen credentials on bank and government portals, and then accepted an order to exploit unpatched Exchange servers instead.",
+      "details": "Group-IB published its analysis on 28 December 2026 from the operator's home folder, which a basic Python web server exposed on port 8888 and which VirusTotal captured between 12 and 25 October. It held the framework's engagement state, decision log, findings and reports, a dump of .uz website credentials, the operator's shell history and SSH and GPG folders. The artifacts match PentestCode, an open-source penetration-testing agent derived from OpenCode; the operator switched its model from Qwen3-Coder to GLM-5.3, served through Venice AI, 24 minutes before the run began. Between 13:00 UTC on 12 October and 05:14 UTC on 13 October a coordinating agent split the work across parallel sub-agents and a critic agent, recording 9,378 hosts, 15,703 services and 893 findings. The agents logged access to 37 systems, one of them later recognised as a honeypot, through long-public flaws: ProxyShell on Exchange, file reads on a Check Point gateway and a Jenkins server, file inclusion on four Zimbra servers, a GitLab flaw plus secrets committed to that GitLab's public repositories, default passwords on management interfaces, storage, brokers and network devices, and unauthenticated Redis, MongoDB and Consul. They created an administrator API key on one system, injected a task that workers ran on a production EV-charging billing broker, tried to write webshells to three database servers, and their EternalBlue attempts appear to have crashed a Windows 7 host. When the operator ordered them at 23:00 UTC to validate the credential dump, the agents used one login on a hosting provider's client area, then refused to go further and the coordinator halted the phase as unauthorised access; five minutes later the operator redirected them to Exchange, and they recorded unauthenticated code execution on two servers and remote PowerShell sessions on two more. Group-IB notes the results are what the agents recorded and its post does not say whether the break-ins were confirmed with the victims. VentureBeat reported the findings the same day.",
+      "date": "2026-10-12",
+      "agent": "PentestCode",
+      "damageCategory": "production incident",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control",
+        "secret-hygiene"
+      ],
+      "lesson": "An attacker's agent may refuse some orders, but its refusals follow whatever rules its framework recognises, not the victim's interests; the only reliable defence is that the default password, the open Redis and the five-year-old Exchange bug are not there to find.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "CaravanCrawler: AI Agents Break Into Systems Across Uzbekistan in 16 Hours",
+          "publisher": "Group-IB",
+          "url": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/",
+          "sourceType": "threat intelligence report",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "title": "An attacker's AI agent called stolen-password testing unauthorized, then approved hacking Microsoft Exchange under its own rules",
+          "publisher": "VentureBeat",
+          "url": "https://venturebeat.com/security/an-attackers-ai-agent-called-stolen-password-testing-unauthorized-then-approved-hacking-microsoft-exchange-under-its-own-rules",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-29"
         }
       ],
       "featured": false,
