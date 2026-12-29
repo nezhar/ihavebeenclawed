@@ -1,7 +1,51 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "incidents": [
+    {
+      "id": "singapore-spf-csa-artex-data-breaches",
+      "displayId": "AD-2026-021",
+      "title": "Singapore's police and cyber agency found that a spate of data breaches against local organisations ran on agentic attack frameworks, mainly ARTEX",
+      "originalTitle": "Joint Advisory by the Singapore Police Force (SPF) and the Cyber Security Agency of Singapore (CSA) on Investigations into the Cyberattacks in Singapore, Including the Use of Agentic Offensive Frameworks Such as ARTEX",
+      "summary": "On 27 December 2026 the Singapore Police Force and the Cyber Security Agency of Singapore said their investigations had established that the recent wave of data breaches against organisations in Singapore involved AI-enabled tools, in particular the ARTEX agentic offensive framework, run by attackers believed to be overseas.",
+      "details": "The joint advisory, numbered AD-2026-021 on the CSA site, describes agentic offensive frameworks such as ARTEX, CyberStrikeAI and Cairn as tools that connect AI models and agents to security tooling so they can hunt for default or stolen credentials, scan for exposed systems, exploit flaws and misconfigurations, move through networks and pull data out. It says the attackers behind the recent incidents used these frameworks, ARTEX in particular, to find and exploit basic weaknesses: credentials and secrets left in publicly reachable places, misconfigured systems, and poorly secured internet-facing applications and APIs. The police say they have identified people who may be linked to some of the attacks and have asked foreign law enforcement for help; because the investigations are ongoing, the advisory names no affected organisations and gives no count of breaches or records. It warns that personal data taken in the breaches is being used to make scams more convincing, naming fake hotel and travel booking calls, impersonation of government officials, and approaches from supposed jewellery and precious-metals dealers that quote real past purchases. The agencies ask organisations to enforce MFA on remote and admin access, rate-limit internet-facing services, take admin panels, databases and storage off the internet, keep offline backups, patch internet-facing systems quickly, and revoke passwords, API keys and tokens exposed in code, configuration files or shared drives. The Straits Times reported the advisory the same day.",
+      "date": "2026-12-27",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "secret-hygiene",
+        "access-control"
+      ],
+      "lesson": "When an attacker's agent does the searching, a key in a public repository or a database left on the internet is found in hours, not months; the authorities' own advice is the basics, done before someone's agent finds the gap.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Joint Advisory by the Singapore Police Force (SPF) and the Cyber Security Agency of Singapore (CSA) on Investigations into the Cyberattacks in Singapore, Including the Use of Agentic Offensive Frameworks Such as ARTEX",
+          "publisher": "Singapore Police Force",
+          "url": "https://police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex",
+          "sourceType": "law enforcement announcement",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "title": "Joint Advisory by the Singapore Police Force (SPF) and the Cyber Security Agency of Singapore (CSA) on the Use of Agentic Offensive Frameworks Such as ARTEX",
+          "publisher": "Cyber Security Agency of Singapore",
+          "url": "https://csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021",
+          "sourceType": "official government publication",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "title": "Recent data breaches involved use of AI tools such as Artex by suspects overseas: Police, CSA",
+          "publisher": "The Straits Times",
+          "url": "https://straitstimes.com/singapore/recent-data-breaches-involved-use-of-ai-agentic-offensive-frameworks-such-as-artex-police-csa",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
     {
       "id": "fable-ultracode-symlink-data-loss",
       "displayId": "REDDIT-1VCSC7M",
