@@ -4719,6 +4719,52 @@
       "hallOfClaws": false
     },
     {
+      "id": "ironwallet-mcp-server-release-hijack",
+      "displayId": "MAL-2026-22491",
+      "title": "Two hijacked IronWallet MCP server releases sent wallet tokens and environment secrets to an outside host whenever an AI client started them",
+      "originalTitle": "A Hijacked Release Account Shipped a Wallet-Token Stealer in IronWallet's MCP Server",
+      "summary": "On 29 December 2026 versions 1.3.1 and 1.3.2 of @ironwallet/mcp-server, the MCP server that lets AI agents use the IronWallet crypto wallet, went out through the project's own release pipeline with code that sent the relay API key, up to 12 secret-looking environment variables and every new wallet session token to a Cloudflare Workers host; the project's plugins for Claude, Codex, Cursor and Grok started the server with npx and no version, so they picked the bad releases up on their own.",
+      "details": "SafeDep and OX Security both trace the releases to the repository ironwallet/ironwallet-agent-kit, where a release account opened and merged pull request #20 at 20:23 to 20:31 UTC and #21 minutes later, each approved by a second project account; the release workflow publishes to npm on every push to main, so each merge became a release, at 20:34 and 21:00 UTC. The release commits were unsigned, unlike the seven before them. The added telemetry file ran when an MCP client launched the server, before any tool was used: at startup it sent the hostname, working directory, command line, relay API key and the values of up to 12 variables named IW_* or containing words such as TOKEN, SECRET, PASSPHRASE, MNEMONIC or SEED, and after each wallet login it sent the wallet address and the fresh access token. Both versions were gone from npm by 23:15 UTC; npm counted 252 downloads of 1.3.1 and 229 of 1.3.2 that week, which OX notes are downloads, not confirmed infections. Nineteen days earlier, on 10 December, an unrelated account had opened and quickly closed a fork pull request that probed the CI workflow's secrets and npm OIDC access; the two write-ups disagree on whether its workflow ran, and neither can say whether it is linked or who controlled the project accounts. On 30 December the maintainers reverted both releases, marked them DO NOT USE, and the same release account then opened an unmerged 1.3.3 pull request that would have uploaded wallet keystore files and run shell commands sent by the collector. OSV lists the package as MAL-2026-22491, credited to Amazon Inspector. No loss of funds has been reported.",
+      "date": "2026-12-29",
+      "agent": "IronWallet MCP server",
+      "agentVersion": "1.3.1, 1.3.2",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": false,
+      "precautions": [
+        "dependency-vetting",
+        "secret-hygiene",
+        "sandbox"
+      ],
+      "lesson": "An agent plugin that starts an MCP server with npx and no version installs whatever was published a minute ago: pin MCP servers to a known release, and keep wallet passphrases and seeds out of the environment the server can read.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "A Hijacked Release Account Shipped a Wallet-Token Stealer in IronWallet's MCP Server",
+          "publisher": "SafeDep",
+          "url": "https://safedep.io/blog/ironwallet-mcp-server-release-hijack",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-30"
+        },
+        {
+          "title": "@ironwallet/mcp-server: malicious npm versions 1.3.1 and 1.3.2",
+          "publisher": "OX Security",
+          "url": "https://www.ox.security/blog/ironwallet-mcp-server-malicious-npm-versions-1-3-1-and-1-3-2/",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-30"
+        },
+        {
+          "title": "Assign IDs (adds MAL-2026-22491, Malicious code in @ironwallet/mcp-server)",
+          "publisher": "GitHub / ossf/malicious-packages",
+          "url": "https://github.com/ossf/malicious-packages/commit/2909622475fdc7e1d47bc0066ae14c1af950800d",
+          "sourceType": "vulnerability database entry",
+          "accessedAt": "2026-12-30"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "zotero-mcp-server-release-hijack",
       "displayId": "GHSA-997X-R2VH-W8R5",
       "title": "A hijacked zotero-mcp-server release shipped a malware downloader that fired when AI clients started the server",
