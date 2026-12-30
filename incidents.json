@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "incidents": [
     {
       "id": "singapore-spf-csa-artex-data-breaches",
@@ -8129,6 +8129,52 @@
           "sourceType": "recovery lab case study",
           "accessedAt": "2026-11-25",
           "archiveUrl": "https://web.archive.org/web/20261125203553/https://www.datarecovery.ae/case-studies/cline-ai-coding-agent-accidental-deletion-ssd-recovery"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "spain-dgt-ai-tool-cyberattack",
+      "displayId": "DGT-2026",
+      "title": "An intruder using an offensive AI tool took Spain's traffic authority offline and copied data from its databases",
+      "summary": "Spain's traffic authority, the DGT, restricted its miDGT app and online portal on 21 December 2026 after a cyberattack that eventually stopped vehicle registrations, ownership transfers and fine payments nationwide; on 29 December the Guardia Civil arrested a suspect in Barcelona and said it had found signs he used an offensive AI tool that automated several stages of the attack and ran many operations at once.",
+      "details": "The DGT announced the incident on 21 December and suspended services on the advice of the National Cryptologic Centre (CCN) and the government's cybersecurity operations centre. EFE, citing people close to the investigation, reported that the intruder got in through a vulnerability in chats.dgt.es, reached internal systems and took more than 100 zip files from the database of traffic offences, and dated the intrusion to 6 December; that date is not official. On 29 December the whole DGT website went offline, and dealers could not register or deliver cars sold in the year-end rush; the DGT extended administrative deadlines. The Interior Ministry said the Guardia Civil arrested a 21-year-old man in Barcelona on 29 December in an operation called Gridlock, after the DGT quickly handed over data from the attacked systems that helped identify the connection used. elDiario.es reported that the search of his home found data extracted from DGT databases and the AI tool allegedly used. A Barcelona court remanded him in custody; he is investigated for unauthorised access to computer systems and disclosure of secrets. Police have not named the AI tool and have not ruled out links to other recent attacks on Spanish ministries, the tax agency, Aena, Renfe and Redsys. This record relies on press accounts of the ministry's statement; the statement itself was not read.",
+      "date": "2026-12-21",
+      "agent": "Unidentified LLM agent",
+      "damageCategory": "service disruption",
+      "severity": 5,
+      "preventable": null,
+      "lesson": "An AI tool lets one person run an intrusion at the pace of a team; a forgotten side service like a chat portal is still the way in, so inventory and patch every public endpoint and log enough to trace the connection afterwards.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Spain arrests man suspected of AI-powered cyberattack on traffic authority",
+          "publisher": "Reuters (via CNA)",
+          "url": "https://www.channelnewsasia.com/business/spain-arrests-man-suspected-ai-powered-cyberattack-traffic-authority-6742736",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-30"
+        },
+        {
+          "title": "La Guardia Civil detiene en Barcelona a un 'hacker' chino por el ciberataque contra la DGT",
+          "publisher": "elDiario.es",
+          "url": "https://www.eldiario.es/politica/guardia-civil-detiene-barcelona-hacker-chino-ciberataque-dgt_1_13765410.html",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-30"
+        },
+        {
+          "title": "La DGT interrumpe temporalmente sus servicios tras un ciberataque",
+          "publisher": "EFE",
+          "url": "https://efe.com/espana/2026-12-21/dgt-ciberataque-ciberseguridad-trafico/",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-30"
+        },
+        {
+          "title": "La Guardia Civil arresta en Barcelona a un sospechoso del ciberataque a la DGT y halla indicios de IA ofensiva",
+          "publisher": "Libertad Digital",
+          "url": "https://www.libertaddigital.com/ciencia-tecnologia/internet/2026-12-30/la-guardia-civil-arresta-en-barcelona-a-un-sospechoso-del-ciberataque-a-trafico-y-halla-indicios-de-ia-ofensiva-7511025/amp.html",
+          "sourceType": "independent reporting",
+          "accessedAt": "2026-12-30"
         }
       ],
       "featured": false,
