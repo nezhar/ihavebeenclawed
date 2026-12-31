@@ -5041,6 +5041,36 @@
       "hallOfClaws": false
     },
     {
+      "id": "claude-code-agy-userprofile-chrome-logins-121413",
+      "displayId": "CC-121413",
+      "title": "A multi-account sign-in Claude Code built ran with a swapped USERPROFILE and, by the user's account, cost their real Chrome profile its logins and extensions",
+      "originalTitle": "[BUG] Claude Code built a feature that likely wiped my real Chrome profile's logins (changed USERPROFILE on Windows)",
+      "summary": "Asked to add support for several Google accounts to a local Electron app on Windows 11, Claude Code ran the Antigravity CLI sign-in for each extra account with USERPROFILE pointed at a separate folder; when the sign-in opened the user's everyday Chrome, its main profile had lost its login cookies, and later that night Chrome reset its protected settings and removed the extensions, with no backup to restore from.",
+      "details": "The user filed the report on 29 December 2026 and dates the events to the evening of 23 December, Paris time, using Claude Code 2.1.355 in the Claude desktop app with an Opus model. At 21:25 the new feature added an extra account and created its separate home folder; at 21:26 the agy sign-in opened the default browser, Chrome, whose main profile was already signed out; at 21:28 a D3DSCache folder appeared inside the separate home folder, which suggests a graphical program such as Chrome had inherited the changed USERPROFILE; and at 23:50 Chrome reset its protected settings and removed the extensions. The user was logged out of several Google accounts and other sites and found no earlier copy of the profile. Claude had said the second-account sign-in was untested but did not warn that it could touch the real browser. The cause was worked out on 29 December by a second Claude Code session from file dates, Chrome history and the first session's log, and the user calls it the most likely cause, not a proven one: a throwaway Chrome profile kept its cookies in the same test, though it may not use the same app-bound encryption as a real profile, and the final step has not been reproduced. The report warns readers not to try it on a real profile. The user adds that Anthropic's support bot declined compensation; no Anthropic response appears on the issue yet.",
+      "date": "2026-12-23",
+      "agent": "Claude Code",
+      "agentVersion": "2.1.355",
+      "damageCategory": "data loss",
+      "severity": 3,
+      "preventable": null,
+      "precautions": [
+        "sandbox"
+      ],
+      "lesson": "Changing HOME, USERPROFILE or APPDATA for a program that can launch a browser reaches the user's real browser too: try agent-built sign-in flows in a spare account or VM first, and ask for a warning whenever a change can touch a real browser profile.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "[BUG] Claude Code built a feature that likely wiped my real Chrome profile's logins (changed USERPROFILE on Windows)",
+          "publisher": "GitHub / anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code/issues/121413",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2026-12-31"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "echoleak-m365-copilot-zero-click",
       "displayId": "CVE-2025-32711",
       "title": "EchoLeak: zero-click prompt injection could exfiltrate Microsoft 365 Copilot context",
