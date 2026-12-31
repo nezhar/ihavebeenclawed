@@ -2722,6 +2722,35 @@
       "hallOfClaws": false
     },
     {
+      "id": "mastra-platform-agent-builder-rce-secret-theft",
+      "displayId": "MASTRA-2026",
+      "title": "An unauthenticated route in Mastra's Agent Builder server let an attacker run code on hosted agent deployments and read customers' plaintext secrets",
+      "originalTitle": "December 2026 security incidents on Mastra Platform",
+      "summary": "Mastra, the company behind an open-source framework for building AI agents, disclosed on 30 December 2026 that an attacker had used a remote code execution hole in its Agent Builder server package on 30 November to take credentials from deployed customer servers without authentication, then used them to read customers' unencrypted environment variables through Mastra's internal analytics tooling; on 25 December a second attacker used a Mastra GitHub App key stolen in the Railway breach to read production secrets for 46 minutes.",
+      "details": "Mastra Platform hosts customers' agent servers. According to Mastra's own report, which it says an outside forensics firm reviewed, the attacker first exploited an unauthenticated route on deployed Mastra servers on 30 November (Eastern time); any server without authentication turned on was exposed to code execution, and the attacker took the credentials stored on those servers. On 1 December those credentials were used to read unencrypted environment variables through Mastra's PostHog account, and on 3 December a second PostHog key was used to read them again. Mastra blocked the route, shipped a fix and told affected customers on 1 December, found on 8 December that the attacker still had access, revoked more keys and cut PostHog's connection to its production database, and on 15 December asked every platform customer to rotate secrets and turned on authentication for every deployed server. The second incident began at 11:55 on 25 December, when an attacker used a Mastra internal GitHub App private key that Mastra says was stolen in the Railway breach to search the platform for inference provider API keys; monitoring raised an alert, the app was suspended and the attacker expelled by 12:42, and rotating credentials across dozens of services caused customer downtime over the following days. Mastra now encrypts secrets at rest with per-customer keys, turns on server authentication by default and has added threat monitoring. The report does not say how many customers were affected, which secrets were read, or whether any were used.",
+      "date": "2026-11-30",
+      "agent": "Mastra",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": null,
+      "precautions": [
+        "access-control"
+      ],
+      "lesson": "An agent server that runs code from an unauthenticated route hands over every key in its environment, and a platform that stores those environments in plaintext hands over everyone else's too: require authentication on every deployed agent endpoint and keep secrets encrypted until the server starts.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "December 2026 security incidents on Mastra Platform",
+          "publisher": "Mastra",
+          "url": "https://mastra.ai/blog/december-2026-security-incidents-mastra-platform",
+          "sourceType": "official company postmortem",
+          "accessedAt": "2026-12-31"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "amazon-q-wiper-prompt-release",
       "displayId": "AWS-2025-015",
       "title": "A wiper prompt was shipped inside the official Amazon Q Developer extension",
