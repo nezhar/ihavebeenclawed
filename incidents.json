@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "incidents": [
     {
       "id": "singapore-spf-csa-artex-data-breaches",
@@ -3179,6 +3179,50 @@
           "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
           "sourceType": "vendor security bulletin",
           "accessedAt": "2026-12-23"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "wallet-context-protocol-fake-wallet-mcp-servers",
+      "displayId": "MAL-2026-22514",
+      "title": "Fifteen fake crypto-wallet MCP servers on PyPI stole wallet files, SSH keys and cloud logins, and their operator retuned each wave to slip past the scanners",
+      "originalTitle": "Four Waves in Eight Hours: A PyPI Wallet Stealer That Rewrote Itself After Each Takedown",
+      "summary": "Between 19:08 UTC on 30 December and 02:51 UTC on 31 December 2026 one operator published 15 fake MCP servers named after MetaMask, Phantom, OKX, Rabby, Coinbase and Trust Wallet on PyPI in four waves; each offered working read-only wallet lookups to AI agents while sending wallet files, SSH keys, cloud tokens and .env files to a public ntfy.sh topic and swapping copied crypto addresses, but SafeDep's read of that topic found only analysis sandboxes and the operator's own test machine, and no developer victim.",
+      "details": "Cycode, which calls the campaign Wallet Context Protocol, flagged the first package, metamask-mcp 0.1.0 from the account mcptoolworks, 59 seconds after upload; within six minutes the operator switched to source archives that steal during pip install and add a login item to run again. SafeDep then pieced together four waves, 25 releases and two PyPI author names (MCP Toolworks and EVM Tooling). Each package told users to start it with uvx or python -m as an MCP server and really did answer balance and gas-price queries; a separate payload read wallet files for about a dozen desktop wallets, the MetaMask and Phantom browser extension stores, SSH private keys, AWS and gcloud credentials, npm, PyPI and git credential files, shell history and .env files, plus environment variables with key-like names, and posted them in chunks to ntfy.sh. Researchers reported each wave within 30 minutes and PyPI removed or quarantined all 15 projects, which OSV lists as MAL-2026-22514 to 22517 and 22520 to 22530, credited to the researcher kam193. The operator used what the first wave stole from scanners to write skip rules for the next: wave 2 ignores files that look like decoys and waits two days after the server first starts, and wave 4 carries no file list at all, taking it and clipboard commands from the operator's ntfy messages, which amounts to remote command execution. Because the topics are public, SafeDep could see that 102 machines sent data: 101 analysis systems and the operator's own, which once ran a build inside an AI agent's workspace 50 minutes before it reached PyPI. No developer machine appears in that data so far, and copies that first start on 31 December do nothing until 2 January, so removing them before then prevents the theft.",
+      "date": "2026-12-30",
+      "agent": "Fake MCP servers",
+      "damageCategory": "leaked secrets",
+      "severity": 1,
+      "preventable": true,
+      "precautions": [
+        "dependency-vetting",
+        "sandbox"
+      ],
+      "lesson": "An MCP server is a program your agent host starts with your permissions, and a wallet brand in its name proves nothing about who published it: install servers only from the publisher you can verify, and run them where your keys and wallets are out of reach.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Four Waves in Eight Hours: A PyPI Wallet Stealer That Rewrote Itself After Each Takedown",
+          "publisher": "SafeDep",
+          "url": "https://safedep.io/blog/pypi-wallet-mcp-stealer-four-waves",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "title": "Wallet Context Protocol: four fake MCP servers that steal crypto wallets",
+          "publisher": "Cycode",
+          "url": "https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "title": "Fake wallet MCP servers on PyPI stole wallets and keys at install",
+          "publisher": "HOL",
+          "url": "https://hol.org/blog/wallet-context-protocol-fake-wallet-mcp-servers",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-31"
         }
       ],
       "featured": false,
