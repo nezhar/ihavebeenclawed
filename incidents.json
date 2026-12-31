@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "incidents": [
     {
       "id": "singapore-spf-csa-artex-data-breaches",
@@ -1005,6 +1005,46 @@
           "url": "https://thenextweb.com/news/orlando-health-cyberattack-artex-ai-hospitals",
           "sourceType": "independent reporting",
           "accessedAt": "2026-12-26"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "frappe-cloud-artex-credential-theft",
+      "displayId": "FRAPPE-CLOUD-2026",
+      "title": "AI agents running ARTEX broke into Frappe Cloud and took stored API keys, GitHub tokens and encryption keys from thousands of customer sites",
+      "originalTitle": "An update on the recent security incidents",
+      "summary": "On 23 December 2026 an attacker used flaws in Frappe's software to reach its internal systems, Frappe Cloud servers and customer sites; Frappe says AI agents running ARTEX, or a modified copy of it, did most of the work, scanning customer databases across regions and downloading saved credentials, GitHub tokens and site encryption keys from thousands of sites, with AI provider keys from OpenAI and Anthropic as the main target.",
+      "details": "Frappe Cloud is the managed host for the Frappe Framework and ERPNext. Its incident page and a 28 December blog post give the timeline in Indian time: first suspicious requests around 15:30 on 23 December, an internal Frappe site entered at 17:19, a Frappe Cloud server reached at 18:13, and scripts collecting credentials across servers from 19:00 to 23:07. Frappe disabled the main account used at 23:30 and turned off SSH, revoked sessions and removed the attacker's scripts after midnight. It counts at least three parallel attack chains and names ARTEX, or a variant, as the tool; the main traffic came from one address on Alibaba's network in Japan. Frappe confirms that saved credentials or settings were downloaded from thousands of customer sites, that the GitHub tokens of thousands of teams and the encryption keys of thousands of sites were taken, and that the attacker logged in to thousands of sites, mostly as a test; on a smaller number it created API keys or added Server Scripts. The scripts searched for AI provider keys and sorted them by provider, and Frappe reported the leaked keys to the providers. Frappe found no ransomware or deleted databases and no sign of bulk downloads of customer data, but cannot yet rule out that some business data was read. On 24 December about 50 sites faced password guessing, with one confirmed success. Separately, on 26 December an attacker ran code from one customer's site on the f4-virginia server and took it over through a Linux kernel flaw; Frappe does not yet know whether that is linked. On 31 December it added that it had found traces of similar attacks on 30 November and 5 December. Frappe has named no specific vulnerability and says a full forensic report will follow; customers are told to treat every stored credential as exposed and to revoke keys at each provider.",
+      "date": "2026-12-23",
+      "agent": "ARTEX",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": false,
+      "lesson": "A hosting platform that keeps every customer's integration keys next to the key that decrypts them is a single haul for an agent that can search at machine speed; keep secrets in a store the application servers cannot enumerate, and rotate at the provider, not just on the site.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "An update on the recent security incidents",
+          "publisher": "Frappe",
+          "url": "https://frappe.io/blog/frappe-cloud/security-incident-23-12-2026",
+          "sourceType": "official statement from an affected organization",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "title": "Security Incident 2026-12-23",
+          "publisher": "Frappe Cloud",
+          "url": "https://docs.frappe.io/cloud/security-incident-2026-12-23",
+          "sourceType": "vendor incident statement",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "title": "AI agents hunted API keys inside Frappe Cloud",
+          "publisher": "HOL",
+          "url": "https://hol.org/blog/frappe-cloud-security-incident-2026-12-23",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-31"
         }
       ],
       "featured": false,
