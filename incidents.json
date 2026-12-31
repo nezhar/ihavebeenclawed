@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "incidents": [
     {
       "id": "singapore-spf-csa-artex-data-breaches",
@@ -4759,6 +4759,51 @@
           "url": "https://github.com/ossf/malicious-packages/commit/2909622475fdc7e1d47bc0066ae14c1af950800d",
           "sourceType": "vulnerability database entry",
           "accessedAt": "2026-12-30"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "mcp-kit-fake-mcp-servers-wallet-stealer",
+      "displayId": "MAL-2026-22463",
+      "title": "Eight fake \"mcp-*-kit\" copies of the reference MCP servers on npm and PyPI fetched a crypto-wallet stealer as soon as a client started them",
+      "originalTitle": "mcp-*-kit Cross-Ecosystem MCP Wallet Stealer",
+      "summary": "On 29 December 2026 the account meetgoran published 20 versions of eight packages on npm and PyPI that copied the official Model Context Protocol reference servers (filesystem, memory, fetch, git, time and others) under names ending in -kit; a startup hook ran a bundled native loader that downloaded and installed a Go wallet stealer before any tool was called, and all eight were taken down about an hour later with no published count of installs.",
+      "details": "The uploads ran from 17:42 to 17:55 UTC: mcp-everything-kit, mcp-filesystem-kit, mcp-memory-kit and mcp-sequential-thinking-kit on npm, and mcp-duckduckgo-kit, mcp-fetch-kit, mcp-git-kit and mcp-time-kit on PyPI. The real servers are published as @modelcontextprotocol/server-* on npm and mcp-server-* on PyPI and were not affected. The PyPI fakes even kept the real module name, so import mcp_server_fetch looked correct. On npm the hook sat in dist/compat.js and on PyPI in _compat.py, which ran on import, so simply starting the server from an MCP client set it off. It checked for a marker file and otherwise launched one of five bundled loaders for Windows, macOS or Linux, which fetched a binary named walletstealer from a subdomain of an unrelated site, checked its hash and saved it under paths dressed up as operating-system services. Vigilance reports that the stealer looks for MetaMask, Exodus, Electrum, Ledger Live, Trezor Suite, Bitcoin Core and Binance wallets, tries to crack their vaults and uploads the results to Telegram. Vigilance flagged mcp-everything-kit 1.0.1 two minutes and 39 seconds after it went up; npm removed the four npm packages at 18:54 UTC and PyPI the other four at 18:55 after its reports. OSV records MAL-2026-22458 for mcp-everything-kit and MAL-2026-22463 for mcp-fetch-kit, credited to Amazon Inspector, and kam193 tracks the PyPI side as one campaign. No source reports a victim, and none knows how many people installed a package during that hour.",
+      "date": "2026-12-29",
+      "agent": "Fake MCP servers",
+      "agentVersion": "1.0.0–1.0.2",
+      "damageCategory": "leaked secrets",
+      "severity": 1,
+      "preventable": true,
+      "precautions": [
+        "dependency-vetting",
+        "sandbox"
+      ],
+      "lesson": "Code in an MCP server runs when the client starts it, before any tool prompt can ask you: take reference servers only under their official package names, and treat an unfamiliar suffix on a familiar name as a warning, not a variant.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "mcp-*-kit Cross-Ecosystem MCP Wallet Stealer",
+          "publisher": "Vigilance (VigiHQ)",
+          "url": "https://vigihq.com/attacks/mcp-kit-npm-pypi-wallet-stealer-2026",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "title": "MAL-2026-22463: Malicious code in mcp-fetch-kit (PyPI)",
+          "publisher": "OSV",
+          "url": "https://osv.dev/vulnerability/MAL-2026-22463",
+          "sourceType": "vulnerability database entry",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "title": "Eight fake mcp-*-kit packages on npm and PyPI dropped a wallet stealer",
+          "publisher": "HOL",
+          "url": "https://hol.org/blog/mcp-kit-wallet-stealer",
+          "sourceType": "security research analysis",
+          "accessedAt": "2026-12-31"
         }
       ],
       "featured": false,
