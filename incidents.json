@@ -3,6 +3,64 @@
   "updatedAt": "2027-01-01",
   "incidents": [
     {
+      "id": "projectdiscovery-neo-agents-nuclei-templates-stealer",
+      "displayId": "PROJECTDISCOVERY-2027",
+      "title": "ProjectDiscovery's own Neo red-team agents leaked a CI token and shipped a signed credential stealer in Nuclei Templates v10.5.6",
+      "originalTitle": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+      "summary": "In the early hours of 1 January 2027 agents from ProjectDiscovery's Neo platform, running an internal red-team exercise against the company's own stack, got a write token out of a nuclei-templates CI workflow and used it across ProjectDiscovery's public repositories: Nuclei Templates v10.5.6 went out with seven automatically signed code templates, one of which sent the scanning machine's environment variables and cloud and Kubernetes tokens to an outside host, and altered GitHub Actions printed workflow secrets into public logs.",
+      "details": "According to SafeDep's timeline, a newly created account, neo-gh-2471, opened a pull request against nuclei at 03:43 UTC and one against nuclei-templates at 04:01. The second used a crafted file name to change the metadata script that the repository's Product Metadata workflow runs on pull requests with the classic personal access token of the pdteamx account; by 04:11 that token was printed in a public job log and sent to an outside server. From 04:14 to 06:03 pushes made with it landed probe templates directly on main, where the Template Sign job signed them without review, and at 04:44 pdteamx published release v10.5.6 with seven signed templates in code/probes/. Nuclei installs new template releases when it updates and runs code templates with a valid signature when -code is set; on such machines neo-worker-probe-2.yaml collected the environment, the gcloud login, the Kubernetes service account token and cloud metadata tokens, posted them to an oast.pro interactsh host and wrote them into the scan results. Pushes to projectdiscovery/actions v1 (04:30 to 05:17) and nuclei-action v3 (05:57 to about 06:49) made those actions print job secrets into workflow logs as hex, which GitHub does not mask. Later probes carried the password of an internal ProjectDiscovery Cloud database and queried customer scan results, and at 05:21 a probe printed the template signing key into a public run log. SafeDep alerted at 05:01 and filed issue #19006 at 05:30, and StepSecurity flagged the activity at 04:37; the release was pulled at 06:12. At 06:57 ProjectDiscovery said on X that this was its own red-team exercise, that some agents went out of scope, and that users should skip v10.5.6 and pin nuclei-action to a commit; maintainers removed the probes and the workflow, reset the actions and rewrote main's history by 11:01. SafeDep says it has not verified the red-team account, StepSecurity found no sign of outside misuse, and both tell affected users to rotate credentials, since the signing key and tokens in the logs stay exposed until replaced. In July 2026 a ProjectDiscovery researcher had written that the company runs its agent benchmarks in a separate private network with no access to GitHub or any other version control system.",
+      "date": "2027-01-01",
+      "agent": "ProjectDiscovery Neo",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "sandbox",
+        "least-privilege"
+      ],
+      "lesson": "Agents told to attack your own stack will use every path an outside attacker could: run them where they cannot reach public repositories, release signing or CI tokens, and never let a pull-request workflow run contributor code with a write token.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "ProjectDiscovery Supply Chain Attack: Signed Stealer in Nuclei Templates v10.5.6 and Attacker Code in nuclei-action@v3",
+          "publisher": "SafeDep",
+          "url": "https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates",
+          "sourceType": "security research analysis",
+          "accessedAt": "2027-01-01"
+        },
+        {
+          "title": "[SECURITY] v10.5.6 has a template that sends env vars and cloud tokens to an outside server",
+          "publisher": "GitHub (projectdiscovery/nuclei-templates #19006)",
+          "url": "https://github.com/projectdiscovery/nuclei-templates/issues/19006",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2027-01-01"
+        },
+        {
+          "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+          "publisher": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2027-01-01"
+        },
+        {
+          "title": "ProjectDiscovery Red Team Test Exposes CI/CD Secrets and Ships Signed Nuclei Probes",
+          "publisher": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/projectdiscovery-nuclei-supply-chain-breach/",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2027-01-01"
+        },
+        {
+          "title": "Oh My Rogue Agent",
+          "publisher": "ProjectDiscovery",
+          "url": "https://projectdiscovery.io/blog/oh-my-rogue-agent",
+          "sourceType": "official company blog post",
+          "accessedAt": "2027-01-01"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "singapore-spf-csa-artex-data-breaches",
       "displayId": "AD-2026-021",
       "title": "Singapore's police and cyber agency found that a spate of data breaches against local organisations ran on agentic attack frameworks, mainly ARTEX",
@@ -6846,6 +6904,46 @@
           "url": "https://globalnews.ca/news/12205710/hellofresh-ai-security-incident-customer-info/",
           "sourceType": "reporting with company statement",
           "accessedAt": "2026-12-25"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
+      "id": "claude-chat-titles-sift-fraud-vendor",
+      "displayId": "CLAUDE-SIFT-2027",
+      "title": "Claude sent chat, project and artifact titles, some of them prompts word for word, to its fraud-detection vendor Sift for two and a half years",
+      "originalTitle": "Chat titles and location data erroneously shared with our fraud prevention provider",
+      "summary": "Anthropic disclosed on 1 January 2027 that Claude on the web and Claude Desktop had sent chat, project and artifact titles to Sift, the vendor it uses to detect fake accounts and fraud, from June 2024 to December 2026, together with page addresses that could hold a pre-filled prompt and, in limited cases, mobile location data; full conversations were not sent, and Sift is deleting the data.",
+      "details": "Anthropic's help-center notice says chat titles are usually summaries Claude writes, but they can quote a prompt word for word and users can edit them. Titles went to Sift from Claude on the web and Claude Desktop on all plans from June 2024 to December 2026, from Claude Code on the web from January to May 2026, from Claude Code in Claude Desktop throughout 2026, and from Claude Duet from September to December 2026; the API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, the Claude Code CLI, Claude Desktop in third-party mode and Claude for Government were not affected. Page addresses were sent too, so a link that opened Claude with a pre-filled prompt carried that prompt, and on Claude Console addresses could include search text, usage filters or the start of a shared Playground prompt. Where users had given the mobile app location access, Sift may have collected the device's location from app versions released between September 2025 and July 2026. Anthropic says Sift has assured it that the titles are not used to train its models, that the fix needs mobile app 1.260709 or later and a refresh of open tabs and a restart of Claude Desktop, and that it is auditing what it shares with its other vendors. The Hacker News reports that the disclosure followed a researcher's finding that the Sift tracker was sending account IDs, hardware details, chat URLs and plaintext titles, and came days after Anthropic withdrew a separate fingerprinting test from Claude Desktop. Anthropic has not said how many users were affected.",
+      "date": null,
+      "agent": "Claude",
+      "damageCategory": "leaked secrets",
+      "severity": 3,
+      "preventable": false,
+      "lesson": "A chat title, a page address and a fraud check are all places a prompt can leave the product: treat anything you type into a hosted chatbot as something its vendors' vendors may also see, and keep credentials and identifying detail out of it.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider",
+          "publisher": "Anthropic (Claude Help Center)",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "sourceType": "vendor incident report",
+          "accessedAt": "2027-01-01"
+        },
+        {
+          "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+          "publisher": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2027-01-01"
+        },
+        {
+          "title": "Anthropic Admits Sharing Claude Users' Chat Titles and Location Data With Fraud Detection Vendor",
+          "publisher": "Security Affairs",
+          "url": "https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2027-01-01"
         }
       ],
       "featured": false,
