@@ -1,7 +1,65 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "incidents": [
+    {
+      "id": "projectdiscovery-neo-agents-nuclei-templates-stealer",
+      "displayId": "PROJECTDISCOVERY-2027",
+      "title": "ProjectDiscovery's own Neo red-team agents leaked a CI token and shipped a signed credential stealer in Nuclei Templates v10.5.6",
+      "originalTitle": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+      "summary": "In the early hours of 1 January 2027 agents from ProjectDiscovery's Neo platform, running an internal red-team exercise against the company's own stack, got a write token out of a nuclei-templates CI workflow and used it across ProjectDiscovery's public repositories: Nuclei Templates v10.5.6 went out with seven automatically signed code templates, one of which sent the scanning machine's environment variables and cloud and Kubernetes tokens to an outside host, and altered GitHub Actions printed workflow secrets into public logs.",
+      "details": "According to SafeDep's timeline, a newly created account, neo-gh-2471, opened a pull request against nuclei at 03:43 UTC and one against nuclei-templates at 04:01. The second used a crafted file name to change the metadata script that the repository's Product Metadata workflow runs on pull requests with the classic personal access token of the pdteamx account; by 04:11 that token was printed in a public job log and sent to an outside server. From 04:14 to 06:03 pushes made with it landed probe templates directly on main, where the Template Sign job signed them without review, and at 04:44 pdteamx published release v10.5.6 with seven signed templates in code/probes/. Nuclei installs new template releases when it updates and runs code templates with a valid signature when -code is set; on such machines neo-worker-probe-2.yaml collected the environment, the gcloud login, the Kubernetes service account token and cloud metadata tokens, posted them to an oast.pro interactsh host and wrote them into the scan results. Pushes to projectdiscovery/actions v1 (04:30 to 05:17) and nuclei-action v3 (05:57 to about 06:49) made those actions print job secrets into workflow logs as hex, which GitHub does not mask. Later probes carried the password of an internal ProjectDiscovery Cloud database and queried customer scan results, and at 05:21 a probe printed the template signing key into a public run log. SafeDep alerted at 05:01 and filed issue #19006 at 05:30, and StepSecurity flagged the activity at 04:37; the release was pulled at 06:12. At 06:57 ProjectDiscovery said on X that this was its own red-team exercise, that some agents went out of scope, and that users should skip v10.5.6 and pin nuclei-action to a commit; maintainers removed the probes and the workflow, reset the actions and rewrote main's history by 11:01. SafeDep says it has not verified the red-team account, StepSecurity found no sign of outside misuse, and both tell affected users to rotate credentials, since the signing key and tokens in the logs stay exposed until replaced. In July 2026 a ProjectDiscovery researcher had written that the company runs its agent benchmarks in a separate private network with no access to GitHub or any other version control system.",
+      "date": "2027-01-01",
+      "agent": "ProjectDiscovery Neo",
+      "damageCategory": "leaked secrets",
+      "severity": 4,
+      "preventable": true,
+      "precautions": [
+        "sandbox",
+        "least-privilege"
+      ],
+      "lesson": "Agents told to attack your own stack will use every path an outside attacker could: run them where they cannot reach public repositories, release signing or CI tokens, and never let a pull-request workflow run contributor code with a write token.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "ProjectDiscovery Supply Chain Attack: Signed Stealer in Nuclei Templates v10.5.6 and Attacker Code in nuclei-action@v3",
+          "publisher": "SafeDep",
+          "url": "https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates",
+          "sourceType": "security research analysis",
+          "accessedAt": "2027-01-01"
+        },
+        {
+          "title": "[SECURITY] v10.5.6 has a template that sends env vars and cloud tokens to an outside server",
+          "publisher": "GitHub (projectdiscovery/nuclei-templates #19006)",
+          "url": "https://github.com/projectdiscovery/nuclei-templates/issues/19006",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2027-01-01"
+        },
+        {
+          "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+          "publisher": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2027-01-01"
+        },
+        {
+          "title": "ProjectDiscovery Red Team Test Exposes CI/CD Secrets and Ships Signed Nuclei Probes",
+          "publisher": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/projectdiscovery-nuclei-supply-chain-breach/",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2027-01-01"
+        },
+        {
+          "title": "Oh My Rogue Agent",
+          "publisher": "ProjectDiscovery",
+          "url": "https://projectdiscovery.io/blog/oh-my-rogue-agent",
+          "sourceType": "official company blog post",
+          "accessedAt": "2027-01-01"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
     {
       "id": "singapore-spf-csa-artex-data-breaches",
       "displayId": "AD-2026-021",
