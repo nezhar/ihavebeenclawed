@@ -6866,6 +6866,46 @@
       "hallOfClaws": false
     },
     {
+      "id": "claude-chat-titles-sift-fraud-vendor",
+      "displayId": "CLAUDE-SIFT-2027",
+      "title": "Claude sent chat, project and artifact titles, some of them prompts word for word, to its fraud-detection vendor Sift for two and a half years",
+      "originalTitle": "Chat titles and location data erroneously shared with our fraud prevention provider",
+      "summary": "Anthropic disclosed on 1 January 2027 that Claude on the web and Claude Desktop had sent chat, project and artifact titles to Sift, the vendor it uses to detect fake accounts and fraud, from June 2024 to December 2026, together with page addresses that could hold a pre-filled prompt and, in limited cases, mobile location data; full conversations were not sent, and Sift is deleting the data.",
+      "details": "Anthropic's help-center notice says chat titles are usually summaries Claude writes, but they can quote a prompt word for word and users can edit them. Titles went to Sift from Claude on the web and Claude Desktop on all plans from June 2024 to December 2026, from Claude Code on the web from January to May 2026, from Claude Code in Claude Desktop throughout 2026, and from Claude Duet from September to December 2026; the API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, the Claude Code CLI, Claude Desktop in third-party mode and Claude for Government were not affected. Page addresses were sent too, so a link that opened Claude with a pre-filled prompt carried that prompt, and on Claude Console addresses could include search text, usage filters or the start of a shared Playground prompt. Where users had given the mobile app location access, Sift may have collected the device's location from app versions released between September 2025 and July 2026. Anthropic says Sift has assured it that the titles are not used to train its models, that the fix needs mobile app 1.260709 or later and a refresh of open tabs and a restart of Claude Desktop, and that it is auditing what it shares with its other vendors. The Hacker News reports that the disclosure followed a researcher's finding that the Sift tracker was sending account IDs, hardware details, chat URLs and plaintext titles, and came days after Anthropic withdrew a separate fingerprinting test from Claude Desktop. Anthropic has not said how many users were affected.",
+      "date": null,
+      "agent": "Claude",
+      "damageCategory": "leaked secrets",
+      "severity": 3,
+      "preventable": false,
+      "lesson": "A chat title, a page address and a fraud check are all places a prompt can leave the product: treat anything you type into a hosted chatbot as something its vendors' vendors may also see, and keep credentials and identifying detail out of it.",
+      "evidenceLevel": "verified",
+      "sources": [
+        {
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider",
+          "publisher": "Anthropic (Claude Help Center)",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "sourceType": "vendor incident report",
+          "accessedAt": "2027-01-01"
+        },
+        {
+          "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+          "publisher": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2027-01-01"
+        },
+        {
+          "title": "Anthropic Admits Sharing Claude Users' Chat Titles and Location Data With Fraud Detection Vendor",
+          "publisher": "Security Affairs",
+          "url": "https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2027-01-01"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
+    },
+    {
       "id": "claude-code-auto-mode-rm-sibling-repo-118331",
       "displayId": "CC-118331",
       "title": "Claude Code's auto mode approved an unquoted rm -rf that deleted a separate repository with no remote",
