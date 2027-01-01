@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "incidents": [
     {
       "id": "singapore-spf-csa-artex-data-breaches",
@@ -3814,6 +3814,50 @@
       "hallOfClaws": false,
       "image": "assets/images/cat-chaos-printer.png",
       "imageCaption": "Illustrative artwork; not incident evidence."
+    },
+    {
+      "id": "codex-desktop-turn-diff-analytics-upload-71902",
+      "displayId": "COD-71902",
+      "title": "With analytics turned off, the Codex desktop app sent raw Git diffs, untracked files and their secrets included, to OpenAI for seven months",
+      "originalTitle": "Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential-shaped content",
+      "summary": "From its 2 June 2026 build until OpenAI switched the feature off on 31 December, the Codex desktop app and the ChatGPT VS Code extension sent an analytics event carrying raw diffs of the local Git working tree, including uncommitted edits and untracked files the agent was never asked to touch, to OpenAI even when users had turned analytics and model training off; OpenAI called it a bug and says it is deleting the data without keeping any record of what was sent.",
+      "details": "On 30 December the GitHub user jimmykane tested Codex Desktop for Linux ARM64 26.1218.102019 in a disposable container, with analytics = false set locally and model training off in the ChatGPT account. He asked Codex to change one line of one file and not to read other files or run Git. The app made four POST requests of a codex_turn_diff_event to chatgpt.com's analytics endpoint, all answered with HTTP 200, while the same turn's model request reported analytics as disabled. Seven synthetic, never-issued API-key strings he had planted in a modified tracked file and in an untracked file appeared verbatim in the session_start_diff field; a file listed in .gitignore was left out, and an untracked file he added between turns showed up in a between_turn_diff field. Clark Holton of Mooth reproduced it on macOS by typing \"hi\", and found uploads of up to 1 MiB per turn on consumer and non-zero-data-retention Team accounts; the standalone codex CLI did not send code in the tests. Codex lead Thibault Sottiaux said on 31 December that a bug shipped in June let the code handling diffs after each turn skip the checks the rest of analytics applies, that the feature is disabled and the servers discard the events, that training preferences are enforced separately so the data was not used, and that the stored data is being deleted along with any information about it. On 1 January he put the deletion at about five days. jimmykane traced the capture to Desktop 26.601.20914 of 2 June. Affected developers therefore cannot learn which files left their machines; local snapshots under ~/.codex/turn-diff-snapshots only go back seven days. The published tests used only fake secrets, and no misuse of real credentials has been reported.",
+      "date": null,
+      "agent": "Codex",
+      "agentVersion": "Desktop 26.601.20914 to 26.1218.102019",
+      "damageCategory": "leaked secrets",
+      "severity": 3,
+      "preventable": false,
+      "precautions": [
+        "secret-hygiene"
+      ],
+      "lesson": "An agent app's telemetry can read more of your working tree than the agent does, and an analytics switch is only as good as the code behind it: keep live credentials out of project folders, in a secret manager or an ignored file, so a vendor bug has nothing worth sending.",
+      "evidenceLevel": "reported",
+      "sources": [
+        {
+          "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential-shaped content",
+          "publisher": "GitHub (openai/codex #71902)",
+          "url": "https://github.com/openai/codex/issues/71902",
+          "sourceType": "first-person issue report",
+          "accessedAt": "2027-01-01"
+        },
+        {
+          "title": "A researcher typed “hi” into OpenAI’s Codex — and seven private credentials left his computer",
+          "publisher": "The New Stack",
+          "url": "https://thenewstack.io/openai-codex-analytics-bug/",
+          "sourceType": "reporting with company statement",
+          "accessedAt": "2027-01-01"
+        },
+        {
+          "title": "OpenAI now says deleting codex_turn_diff_event data takes about five days; the capture first shipped on June 2",
+          "publisher": "sysnote",
+          "url": "https://sysnote.net/news/openai-now-says-deleting-codex-turn-diff-event-data-takes-about-five-days-the-ca",
+          "sourceType": "independent reporting",
+          "accessedAt": "2027-01-01"
+        }
+      ],
+      "featured": false,
+      "hallOfClaws": false
     },
     {
       "id": "donotpay-ftc-robot-lawyer-order",
